@@ -1,0 +1,8 @@
+﻿# ESP32-S3 device results
+
+- Primitive: `rm_approx_max_error_q` (SPECIALIZED), returns the maximum absolute raw-Q difference between equally scaled reference and approximation blocks.
+- Target: ESP32-S3 at 240 MHz, Arduino-ESP32 3.3.10, USB Serial/JTAG, OPI PSRAM enabled (`PSRAM=opi`). Harness stores the maximum-size pair of int32 arrays in PSRAM (512 KiB total); firmware globals: 21,916 bytes; sketch flash: 283,845 bytes.
+- Three runs checked 114 array pairs each (342 total), including the public maximum count of 65,536 values in PSRAM, exact equal arrays, endpoint extremes, 100 seeded arrays/run through 4,096 values, null pointer cases, empty count, and count 65,537 rejection. All results matched Python arbitrary-precision `max(abs(a-b))`; invalid calls preserved the output sentinel.
+- Repeat validation on 2026-11-06: mean latency across the mixed corpus was 363.27343, 334.92431, and 339.99660 us/call. Maximum observed: 3,458,302, 3,459,160, and 3,458,209 cycles (about 14.4 ms) for the 65,536-element scan; all three runs had zero mismatches. These are observed timings, not WCET bounds; runtime is linear in count and memory location affects performance.
+- Compile, flash verification, PSRAM allocation, and device comparisons passed. The full documented count is practical only when the caller can provide about 512 KiB for both arrays; ordinary internal SRAM is insufficient.
+- Useful for validating large precomputed fixed-point approximation tables when the samples already reside in PSRAM or external memory. For smaller arrays, internal SRAM is faster; if an error bound rather than the exact maximum is needed, a sampling strategy may cost less. Both arrays must share a scale and remain readable for the full count.

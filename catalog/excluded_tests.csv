@@ -1,0 +1,20 @@
+candidate_id,primitive_name,test,reason
+1008,q_shift_sat,test_q_shift_sat.c,broken relative include in source package
+1009,q_headroom,test_q_headroom.c,broken relative include in source package
+1014,q_norm_linf,test_norm_linf.c,broken relative include in source package
+1016,q_unit_interval_map,test_unit_map.c,broken relative include in source package
+1017,q_signed_unit_map,test_signed_unit_map.c,broken relative include in source package
+1018,q_centered_map,test_centered_map.c,broken relative include in source package
+1081,softclip_q,test_softclip.c,broken relative include in source package
+1093,s_curve_map_q,test_s_curve.c,broken relative include in source package
+1097,root_shaper_q,test_root.c,broken relative include in source package
+1125,jaccard_bits_q,test_jaccard_bits.c,broken relative include in source package
+1126,dice_bits_q,test_dice_bits.c,broken relative include in source package
+1127,overlap_coefficient_bits_q,test_overlap_bits.c,broken relative include in source package
+1201,p2_quantile_step_i32,test_p2.c,broken relative include in source package
+1203,frugal_quantile_step_i32,test_frugal.c,broken relative include in source package
+3298,cpx_clamp_mag_q,compare_normalize.c,broken relative include in source package
+3298,cpx_clamp_mag_q,test_clamp.c,broken relative include in source package
+3304,cpx_correlate2_q,test_correlate2.c,broken relative include in source package
+591,q_leaky_relu_q16,0591_q-leaky-relu_clang_expression.c,composition translation unit has no main and is not an executable test
+592,q_hard_sigmoid_q16,0592_q-hard-sigmoid_clang_expression.c,composition translation unit has no main and is not an executable test
