@@ -45,22 +45,22 @@ int main(void)
 
     for(i=0;i<100000u;++i){
         int32_t sx,sy,cx,cy;
-        uint32_t elapsed;
+        uint32_t random_elapsed;
         state=state*UINT32_C(1664525)+UINT32_C(1013904223);sx=(int32_t)state;
         state=state*UINT32_C(1664525)+UINT32_C(1013904223);sy=(int32_t)state;
         state=state*UINT32_C(1664525)+UINT32_C(1013904223);cx=(int32_t)state;
         state=state*UINT32_C(1664525)+UINT32_C(1013904223);cy=(int32_t)state;
-        state=state*UINT32_C(1664525)+UINT32_C(1013904223);elapsed=(state|1u);
+        state=state*UINT32_C(1664525)+UINT32_C(1013904223);random_elapsed=(state|1u);
         {
-            int64_t qx=oracle_rate(sx,cx,elapsed), qy=oracle_rate(sy,cy,elapsed);
+            int64_t qx=oracle_rate(sx,cx,random_elapsed), qy=oracle_rate(sy,cy,random_elapsed);
             int valid_x=qx>=INT32_MIN&&qx<=INT32_MAX;
             int valid_y=qy>=INT32_MIN&&qy<=INT32_MAX;
             vx=111;vy=222;
             if(valid_x&&valid_y){
-                assert(pc_touch_velocity_q(sx,sy,cx,cy,0,elapsed,&vx,&vy));
+                assert(pc_touch_velocity_q(sx,sy,cx,cy,0,random_elapsed,&vx,&vy));
                 assert(vx==qx&&vy==qy);
             }else{
-                assert(!pc_touch_velocity_q(sx,sy,cx,cy,0,elapsed,&vx,&vy));
+                assert(!pc_touch_velocity_q(sx,sy,cx,cy,0,random_elapsed,&vx,&vy));
                 assert(vx==111&&vy==222);
             }
         }

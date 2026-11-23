@@ -3,7 +3,7 @@
 #include <math.h>
 #include "pc_q_cbrt_q16.h"
 static uint32_t s=583;static uint32_t rng(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}static int64_t even(long double v){long double f=floorl(v),r=v-f;int64_t q=(int64_t)f;if(r>0.5L||(r==0.5L&&q%2!=0))++q;return q;}
-static int check(int32_t x){int32_t y=pc_q_cbrt_q16(x);int64_t ref=even(cbrtl((long double)x/65536.0L)*65536.0L);if(y!=ref){printf("mismatch %d got %d ref %lld\\n",x,y,(long long)ref);return 0;}if(pc_q_cbrt_q16(-x)!=-y&&x!=INT32_MIN){printf("oddness %d\\n",x);return 0;}return 1;}
+static int check(int32_t x){int32_t y=pc_q_cbrt_q16(x);int64_t ref=even(cbrtl((long double)x/65536.0L)*65536.0L);if(y!=ref){printf("mismatch %d got %d ref %lld\\n",x,y,(long long)ref);return 0;}if(x!=INT32_MIN && pc_q_cbrt_q16(-x)!=-y){printf("oddness %d\\n",x);return 0;}return 1;}
 #ifndef PC_TEST_RANDOM_CASES
 #ifdef PC_EMBEDDED_TEST
 #define PC_TEST_RANDOM_CASES 100u
