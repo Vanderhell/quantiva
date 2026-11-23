@@ -1,7 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/centered_map.h"
+#include "pc_centered_map.h"
 static uint32_t s=0x18183a0bu;static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static int32_t ref(int32_t x,int32_t c,uint32_t r){int64_t d=(int64_t)x-c;if(d>=(int64_t)r)return 32768;if(d<=-(int64_t)r)return -32768;int64_t n=d*32768;int neg=n<0;uint64_t m=neg?(uint64_t)-n:(uint64_t)n,q=m/r,rem=m%r;if(rem>r-rem||(rem==r-rem&&(q&1u)))q++;return neg?-(int32_t)q:(int32_t)q;}
 static int check(int32_t x,int32_t c,uint32_t r){int32_t o=7;if(!r)return !pc_q_centered_map_experiment(x,c,r,&o)&&o==7;return !pc_q_centered_map_experiment(x,c,r,&o)||o!=ref(x,c,r)||o< -32768||o>32768;}

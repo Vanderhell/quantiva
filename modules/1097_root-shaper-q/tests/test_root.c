@@ -1,6 +1,7 @@
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/root_shaper_q.h"
+#include "pc_root_shaper_q.h"
 int main(void){const uint32_t S=65536u;uint32_t previous=0u,y;unsigned long long n=0;
 for(uint32_t x=0u;x<=S;++x){if(!pc_root_shaper_q16_experiment(x,&y)||y>S||y<previous)return 1;previous=y;++n;}
 if(!pc_root_shaper_q16_experiment(0u,&y)||y!=0u)return 2;

@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/overlap_bits.h"
+#include "pc_overlap_bits.h"
 static unsigned pc(uint32_t x){unsigned n=0;while(x){n+=(unsigned)(x&1u);x>>=1u;}return n;}
 static uint32_t ref(uint32_t a,uint32_t b,unsigned n){uint32_t m=n==32u?UINT32_MAX:((UINT32_C(1)<<n)-1u);a&=m;b&=m;unsigned x=pc(a),y=pc(b),d=x<y?x:y,i=pc(a&b);if(!d)return x==0u&&y==0u?65536u:0u;uint32_t z=i*65536u,q=z/d,r=z%d;if(r>d-r||(r==d-r&&(q&1u)))++q;return q;}
 static uint32_t jaccard(uint32_t a,uint32_t b){unsigned i=pc(a&b),u=pc(a|b);return u? (uint32_t)i*65536u/u:65536u;}

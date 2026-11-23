@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_cpx_power_q.h"
 #include <limits.h>
 #include <stdint.h>

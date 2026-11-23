@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -20,4 +21,4 @@ static void check(uint32_t ref,uint8_t raw){uint32_t got=UINT32_C(0xa55aa55a),ex
 int main(void){static const uint32_t refs[]={0u,1u,127u,128u,255u,256u,257u,65535u,65536u,UINT32_MAX-256u,UINT32_MAX-127u,UINT32_MAX};unsigned i;uint32_t n=0;
  for(i=0;i<sizeof refs/sizeof refs[0];++i){unsigned raw;for(raw=0;raw<256u;++raw){check(refs[i],(uint8_t)raw);++n;}}
  for(i=0;i<1000000u;++i){check(next_u32(),(uint8_t)next_u32());++n;}
- assert(!pc_tick8_expand_u32(0u,0u,NULL));printf("PASS: %u tick8 expansions vs independent epoch enumeration\n",(unsigned)n);return 0;}\n
+ assert(!pc_tick8_expand_u32(0u,0u,NULL));printf("PASS: %u tick8 expansions vs independent epoch enumeration\n",(unsigned)n);return 0;}

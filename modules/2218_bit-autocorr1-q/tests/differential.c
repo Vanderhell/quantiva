@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_bit_autocorr1_q.h"
 #include <stdint.h>
 #include <stdio.h>

@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_ultimate_gain_q.h"
 
 #include <limits.h>

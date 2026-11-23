@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_cubic_hermite_monotone_q.h"
 #include <assert.h>
 #include <limits.h>

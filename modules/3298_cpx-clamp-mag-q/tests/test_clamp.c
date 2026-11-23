@@ -1,5 +1,6 @@
+#include <stddef.h>
 #include "roundmath/pc_cpx_clamp_mag_q.h"
-#include "../../3289_rm_cpx_normalize_q/implementation/pc_cpx_normalize_q.h"
+#include "pc_cpx_clamp_mag_q.h"
 #include "roundmath/pc_cpx_mul_q.h"
 #include <limits.h>
 #include <stdint.h>

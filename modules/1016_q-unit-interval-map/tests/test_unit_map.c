@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/unit_map.h"
+#include "pc_unit_map.h"
 static uint32_t s=0x123f9a65u;static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static uint32_t ref(int32_t x,int32_t lo,int32_t hi){if(x<=lo)return 0;if(x>=hi)return 65536;uint64_t n=(uint64_t)((int64_t)x-lo)*65536u,d=(uint64_t)((int64_t)hi-lo),q=n/d,r=n%d;if(r>d-r||(r==d-r&&(q&1u)))q++;return (uint32_t)q;}
 static int check(int32_t x,int32_t lo,int32_t hi){uint32_t q=123;if(lo>=hi)return 0;return !pc_q_unit_interval_map_experiment(x,lo,hi,&q)||q!=ref(x,lo,hi)||q>65536u;}

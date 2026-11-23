@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_touch_calibrate3_q.h"
 
 #include <assert.h>

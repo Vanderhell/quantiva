@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_cpx_rotate_q.h"
 #include <limits.h>
 #include <math.h>

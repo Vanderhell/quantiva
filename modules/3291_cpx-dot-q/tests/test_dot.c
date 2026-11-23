@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_cpx_dot_q.h"
 #include "roundmath/pc_cpx_conj_q.h"
 #include "roundmath/pc_cpx_mul_q.h"

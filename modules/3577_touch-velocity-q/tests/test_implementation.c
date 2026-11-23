@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_touch_velocity_q.h"
 
 #include <assert.h>

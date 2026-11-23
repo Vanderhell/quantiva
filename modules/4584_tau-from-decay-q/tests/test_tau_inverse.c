@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_tau_from_decay_q.h"
 #include <assert.h>
 #include <stdint.h>

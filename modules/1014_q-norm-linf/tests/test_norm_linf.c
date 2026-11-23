@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/norm_linf.h"
+#include "pc_norm_linf.h"
 static uint32_t s=0x5c179b23u;static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static uint64_t mag(int32_t x){return x<0?(uint64_t)(-(int64_t)x):(uint64_t)x;}
 static int check(const int32_t*v,size_t n){uint64_t b=0;for(size_t i=0;i<n;i++)if(mag(v[i])>b)b=mag(v[i]);uint32_t o=77;return !pc_q_norm_linf_i32_experiment(v,n,&o)||o!=b;}

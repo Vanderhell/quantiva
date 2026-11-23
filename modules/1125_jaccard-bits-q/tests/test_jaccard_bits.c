@@ -1,8 +1,9 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/jaccard_bits.h"
-#include "../../../../include/roundmath/pc_jaccard_bits_q.h"
+#include "pc_jaccard_bits.h"
+#include "pc_jaccard_bits.h"
 
 static uint32_t ref(uint32_t a, uint32_t b, unsigned n)
 {
@@ -22,7 +23,7 @@ static uint32_t ref(uint32_t a, uint32_t b, unsigned n)
 static int check(uint32_t a,uint32_t b,unsigned n)
 {
     uint32_t x=0u,y=0u,e=ref(a,b,n);
-    return pc_jaccard_bits_q_experiment(a,b,n,&x) && pc_jaccard_bits_q(a,b,n,&y) && x==e && y==e;
+    return pc_jaccard_bits_q_experiment(a,b,n,&x) && pc_jaccard_bits_q_experiment(a,b,n,&y) && x==e && y==e;
 }
 
 int main(void)

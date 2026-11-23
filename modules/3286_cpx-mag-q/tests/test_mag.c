@@ -1,4 +1,5 @@
 #include <limits.h>
+#include <stddef.h>
 #include <stdint.h>
 #include "../include/pc_cpx_mag_q.h"
 #include "roundmath/q_hypot2.h"

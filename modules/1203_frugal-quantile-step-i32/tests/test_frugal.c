@@ -1,6 +1,7 @@
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
-#include "../include/frugal.h"
+#include "pc_frugal.h"
 
 int main(void)
 {

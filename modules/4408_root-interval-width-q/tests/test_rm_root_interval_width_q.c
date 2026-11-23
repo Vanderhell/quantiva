@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_root_interval_width_q.h"
 #include <assert.h>
 #include <limits.h>

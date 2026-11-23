@@ -1,5 +1,5 @@
 #include "../include/pc_cpx_correlate2_q.h"
-#include "../../3291_rm_cpx_dot_q/implementation/pc_cpx_dot_q.h"
+#include "pc_cpx_dot_q.h"
 #include <limits.h>
 #include <stddef.h>
 

@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_root_secant_bounded_q.h"
 #include <assert.h>
 #include <limits.h>

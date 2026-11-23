@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/dice_bits.h"
+#include "pc_dice_bits.h"
 static unsigned pc(uint32_t x){unsigned n=0;while(x){n+=(unsigned)(x&1u);x>>=1u;}return n;}
 static uint32_t ref(uint32_t a,uint32_t b,unsigned n)
 {

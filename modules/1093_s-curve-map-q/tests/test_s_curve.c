@@ -1,6 +1,7 @@
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/s_curve_map_q.h"
+#include "pc_s_curve_map_q.h"
 
 int main(void)
 {

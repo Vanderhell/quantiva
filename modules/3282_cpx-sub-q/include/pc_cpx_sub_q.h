@@ -1,5 +1,6 @@
 #ifndef PRIMITIVECORE_RM_CPX_SUB_Q_H
 #define PRIMITIVECORE_RM_CPX_SUB_Q_H
+#include <stdbool.h>
 #include "roundmath/pc_cpx_q.h"
 
 /* Exact componentwise subtraction; overflow/null fails without changing result.
