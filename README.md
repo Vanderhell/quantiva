@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Quantiva — Fixed-point numeric operations, interpolation and approximations"></p>
+<p align="center"><img src="assets/banner.svg" alt="Quantiva"></p>
 
 # Quantiva
 
-**Fixed-point numeric operations, interpolation and approximations.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
