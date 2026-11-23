@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_RM_CPX_SUB_Q_H
-#define PRIMITIVECORE_RM_CPX_SUB_Q_H
+#ifndef QUANTIVA_RM_CPX_SUB_Q_H
+#define QUANTIVA_RM_CPX_SUB_Q_H
 #include <stdbool.h>
 #include "roundmath/pc_cpx_q.h"
 

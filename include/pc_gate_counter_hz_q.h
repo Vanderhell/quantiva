@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_RM_GATE_COUNTER_HZ_Q_H
-#define PRIMITIVECORE_RM_GATE_COUNTER_HZ_Q_H
+#ifndef QUANTIVA_RM_GATE_COUNTER_HZ_Q_H
+#define QUANTIVA_RM_GATE_COUNTER_HZ_Q_H
 #include <stdbool.h>
 #include <stdint.h>
 
