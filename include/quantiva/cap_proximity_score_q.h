@@ -1,0 +1,21 @@
+﻿#ifndef QUANTIVA_API_CAP_PROXIMITY_SCORE_Q_H
+#define QUANTIVA_API_CAP_PROXIMITY_SCORE_Q_H
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+bool quantiva_cap_proximity_score_q(int32_t touch_delta,
+                              int32_t detect_threshold,
+                              int32_t full_contact_threshold,
+                              uint32_t *score_q16_16);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* QUANTIVA_API_CAP_PROXIMITY_SCORE_Q_H */
+

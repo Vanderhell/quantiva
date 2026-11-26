@@ -1,34 +1,48 @@
 # Quantiva Testing
 
-## Reproduce the strict C99 host checks
+## Reproducible host checks
+
+The tests are opt-in for consumers and remain active in Release (`-UNDEBUG` for GCC/Clang and `/UNDEBUG` for MSVC). Configure each build separately:
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DQUANTIVA_BUILD_TESTS=ON -DQUANTIVA_BUILD_ARCHIVED_TESTS=ON -DQUANTIVA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release.
 
-- GCC 16.1.0 Debug/Release: PASS (246 / 246 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (246 / 246 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 119.
-- Direct-call inventory: 111/157 names occur in root CTest source files; 128 have a direct call in preserved module test sources; 27 have no located direct call.
+## Current local results
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+Executed on 2026-11-26 from this source tree, with strict target warnings enabled:
 
-## ESP32-S3 evidence
+| Toolchain | Configuration | CTest result | Notes |
+|---|---|---:|---|
+| GCC 16.1.0 (MinGW-w64 UCRT) | Debug | PASS, 412/412 | `__int128` oracle tests enabled |
+| GCC 16.1.0 (MinGW-w64 UCRT) | Release | PASS, 412/412 | Release test checks explicitly active |
+| Clang 22.1.8, Windows GNU target | Debug | PASS, 412/412 | `__int128` oracle tests enabled |
+| Clang 22.1.8, Windows GNU target | Release | PASS, 412/412 | Release test checks explicitly active |
+| MSVC 19.42.34444 | Debug | PASS, 395/395 | 17 optional `__int128` oracle test programs are unsupported and skipped by compiler capability check |
+| MSVC 19.42.34444 | Release | PASS, 395/395 | Same optional-test limitation |
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
+The suite includes 154 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A direct-call inventory finds a test call for all 157 implemented public functions (157/157). This is direct-call evidence, not proof of complete branch coverage or exhaustive correctness. The additional `tests/direct_coverage_gaps.c` provides simple deterministic expected-value checks for 27 functions that previously had no located direct test call.
 
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `QUANTIVA_ALL105_PASS` — 105 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+One prior declaration had no implementation and no test or module use. It was not carried into the product API; Quantiva currently has 157 implemented callable APIs.
+
+## Integration checks
+
+- Installed CMake package: C consumer configured, built, and ran successfully using `find_package(Quantiva)` and `Quantiva::Quantiva`.
+- Direct selected-source integration: strict C99 build and run passed using `q_to_i32_round.c` with its public header.
+- Production-only CMake configure/build passed with GCC and an intentionally unavailable C++ compiler, confirming that C++ is not required when tests are disabled.
+- Whole-archive link: passed; 157 external `quantiva_` definitions were found and all 157 names were unique.
+- All installed headers compile independently as C; all headers together compile and link from C++.
+
+## Sanitizers
+
+- AddressSanitizer: NOT RUN. The available Windows ClangCL Debug runtime rejected `/MDd`; a Release link then lacked the Clang ASan runtime symbols. The installed GCC distribution does not provide `libasan`.
+- UndefinedBehaviorSanitizer: NOT RUN locally. The installed GCC distribution does not provide `libubsan`; no supported local Linux runtime was available.
+- Remote CI status for the final source commit is recorded after the commit is pushed; local compiler passes do not replace it.
+
+## Hardware
+
+**HW NOT VERIFIED** for the current namespaced source revision. No current 157-API hardware run or per-operation timing was performed. A historical test-suite marker is described separately in `PERFORMANCE.md` and does not establish API-level hardware coverage.

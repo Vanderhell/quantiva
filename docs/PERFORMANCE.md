@@ -1,10 +1,17 @@
 # Quantiva Performance and memory
 
-## Measured project-level evidence
+## Current revision
 
-- ESP32-S3 project marker: `QUANTIVA_ALL105_PASS`; project test firmware binary: 428704 bytes.
-- Static RAM reported by the toolchain: 22368 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
+For the current namespaced source revision:
 
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+- Per-function cycles or elapsed time: **NOT MEASURED**.
+- Isolated library flash contribution: **NOT MEASURED**.
+- Isolated static RAM contribution: **NOT MEASURED**.
+- Stack usage: **NOT MEASURED**.
+- ESP32-S3 API validation: **HW NOT VERIFIED**.
+
+## Historical project-suite report
+
+A historical ESP32-S3 project test run dated 2026-11-19 reported `QUANTIVA_ALL105_PASS` for 105 test programs. The report listed a 428,704-byte test firmware image and 22,368 bytes of static RAM for the `WHOLE_SKETCH` scope. Those figures include the test harness and framework/runtime; they are not library-only measurements. This historical run did not test every current namespaced API individually and is not current-revision hardware evidence.
+
+No timing, memory, stack, or worst-case execution guarantee is inferred from the historical project-suite result.

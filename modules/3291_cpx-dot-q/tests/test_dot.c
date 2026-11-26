@@ -49,7 +49,7 @@ static int check(pc_cpx_q a, pc_cpx_q b, unsigned bits)
     const pc_cpx_q sentinel = output;
     const int128_t real = (int128_t)a.real * b.real + (int128_t)a.imag * b.imag;
     const int128_t imag = (int128_t)a.real * b.imag - (int128_t)a.imag * b.real;
-    int32_t expected_real, expected_imag;
+    int32_t expected_real = 0, expected_imag = 0;
     const int expected_ok = expected_component(real, bits, &expected_real) &&
                             expected_component(imag, bits, &expected_imag);
     const int ok = pc_cpx_dot_q(&a, &b, bits, &output);

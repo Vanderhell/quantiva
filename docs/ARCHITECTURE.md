@@ -1,20 +1,15 @@
 # Quantiva Architecture and integration
 
-## Project layout
+Quantiva is built as a C99 static library from an explicit source list. The public include tree is `include/quantiva/`; implementation units are in `src/`. Each implementation file is separately selectable, subject to its direct helper dependencies.
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+The CMake target is `Quantiva::Quantiva`. Tests, archived oracle programs, and examples are opt-in and are not built by a default dependency build. Installation exports a `QuantivaConfig.cmake` package for `find_package(Quantiva CONFIG REQUIRED)`. A consumer may alternatively use `add_subdirectory()` or compile selected C files directly with the public include directory.
 
-## CMake integration
+The current repository still retains migrated module test/source packages and legacy-name compatibility material to keep the original oracle suite executable during transition. These are not installed as public headers or linked into the production target. Their removal from the product working tree is not yet complete; original test/provenance preservation must be verified first.
 
-```cmake
-add_subdirectory(path/to/quantiva)
-target_link_libraries(your_target PRIVATE quantiva)
-```
+No operating-system services, heap allocation, or third-party libraries are required by the production target. Individual operations still have distinct input ranges, stack requirements, and helper dependencies; consult the public header and implementation before selecting an operation for a constrained target.
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+## Language interoperability
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+Every public header is compiled independently as C99. The complete public header set is also compiled and linked from C++. The library implementation remains C99 and uses `extern "C"` declarations for C++ consumers.
+
+See `API_REFERENCE.md`, `TESTING.md`, `PERFORMANCE.md`, and `AUDIT.md` for current evidence and limitations.
