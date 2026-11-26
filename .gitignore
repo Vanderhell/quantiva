@@ -5,3 +5,9 @@ CMakeUserPresets.json
 *.obj
 *.o
 *.exe
+/install-*/
+/build-whole-archive-main.c
+/build-whole-archive-symbols.txt
+/install-*/
+/build-whole-archive-main.c
+/build-whole-archive-symbols.txt
