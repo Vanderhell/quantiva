@@ -24,7 +24,7 @@
 - GCC 16.1.0 Debug/Release: PASS, 412/412 each.
 - Clang 22.1.8 Windows GNU target Debug/Release: PASS, 412/412 each.
 - MSVC 19.42.34444 Debug/Release: PASS, 395/395 each. Seventeen optional `__int128` oracle programs are not available in this compiler configuration.
-- ASan and UBSan: NOT RUN locally; available Windows compiler/runtime combinations did not provide a usable runtime. See `TESTING.md`.
+- ASan and UBSan: NOT RUN locally; available Windows compiler/runtime combinations did not provide a usable runtime. Remote Actions run 45823526283 also did not start any test steps because of the account billing/spending-limit restriction. See `TESTING.md`.
 - Current ESP32-S3 source/API validation: **HW NOT VERIFIED**.
 - Per-operation performance and isolated library memory: **NOT MEASURED**.
 
