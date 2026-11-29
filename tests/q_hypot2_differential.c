@@ -2,6 +2,7 @@
 
 #include <limits.h>
 #include <stdint.h>
+#include <stddef.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 

@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 157 callable functions in 154 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
+Quantiva exposes 155 callable functions in 152 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
 
 ## API index
 
@@ -120,16 +120,6 @@ Header: [`include/quantiva/bit_autocorr2_q.h`](../include/quantiva/bit_autocorr2
 
 ```c
 quantiva_bit_autocorr2_q(uint32_t word, int32_t *autocorrelation_q16);
-```
-
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
-
-### `quantiva_bitset_count_ones_u32`
-
-Header: [`include/quantiva/bitset_count_ones_u32.h`](../include/quantiva/bitset_count_ones_u32.h)
-
-```c
-quantiva_bitset_count_ones_u32(uint32_t word);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.

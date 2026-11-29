@@ -5,7 +5,6 @@
 #include <quantiva/approx_merge_error_q.h>
 #include <quantiva/approx_relative_error_q.h>
 #include <quantiva/approx_rms_error_q.h>
-#include <quantiva/bitset_count_ones_u32.h>
 #include <quantiva/ctz_u64.h>
 #include <quantiva/dewpoint_hint_q.h>
 #include <quantiva/harvest_storage_margin.h>
@@ -63,7 +62,6 @@ int main(void)
     CHECK(quantiva_approx_relative_error_q(ref, approx, 2u, &relative));
     CHECK((uint64_t)relative.numerator * 2u == (uint64_t)relative.denominator);
     CHECK(quantiva_approx_rms_error_q(rms_ref, rms_approx, 2u, &rms_error) && rms_error == 1u);
-    CHECK(quantiva_bitset_count_ones_u32(UINT32_C(0x80000001)) == 2u);
     CHECK(quantiva_ctz_u64(0u) == 64u && quantiva_ctz_u64(UINT64_C(8)) == 3u);
     CHECK(quantiva_dewpoint_hint_q(5000u, 2000, &temperature));
     CHECK(temperature <= 2000 && temperature >= -2000);

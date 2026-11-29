@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Quantiva VERSION 0.1.0 LANGUAGES C)
+project(Quantiva VERSION 0.2.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -26,7 +26,6 @@ set(QUANTIVA_SOURCES
     src/bezier_eval3_q.c
     src/bit_autocorr1_q.c
     src/bit_autocorr2_q.c
-    src/bitset_count_ones_u32.c
     src/cap_from_charge_time_q.c
     src/cap_proximity_score_q.c
     src/compress_savings_q.c
@@ -303,7 +302,6 @@ if(QUANTIVA_BUILD_TESTS)
       pc_bezier_eval3_q=quantiva_bezier_eval3_q
       pc_bit_autocorr1_q=quantiva_bit_autocorr1_q
       pc_bit_autocorr2_q=quantiva_bit_autocorr2_q
-      pc_bitset_count_ones_u32=quantiva_bitset_count_ones_u32
       pc_cap_from_charge_time_q=quantiva_cap_from_charge_time_q
       pc_cap_proximity_score_q=quantiva_cap_proximity_score_q
       pc_charge_balance_need_q=quantiva_charge_balance_need_q

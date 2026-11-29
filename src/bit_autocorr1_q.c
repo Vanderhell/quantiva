@@ -1,12 +1,12 @@
 #include "quantiva/bit_autocorr1_q.h"
-#include "quantiva/bitset_count_ones_u32.h"
+#include "internal/bitset_count_ones_u32.h"
 #include <stddef.h>
 
 bool quantiva_bit_autocorr1_q(uint32_t word, int32_t *autocorrelation_q16)
 {
     const int64_t sample_count = INT64_C(32);
-    const uint32_t ones = quantiva_bitset_count_ones_u32(word);
-    const uint32_t adjacent_ones = quantiva_bitset_count_ones_u32(
+    const uint32_t ones = quantiva_internal_bitset_count_ones_u32(word);
+    const uint32_t adjacent_ones = quantiva_internal_bitset_count_ones_u32(
         (word & (word >> 1u)) & UINT32_C(0x7fffffff));
     const uint32_t endpoints = (word & UINT32_C(1)) + (word >> 31u);
     int64_t numerator;
