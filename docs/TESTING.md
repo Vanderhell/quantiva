@@ -14,7 +14,9 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release.
 
 ## Current local results
 
-Executed on 2026-11-26 from this source tree, with strict target warnings enabled:
+The following full-suite results were executed on 2026-11-26 before `q_hypot2_differential.c` was added. On the current tree, that new test was separately built and run in GCC 16.1.0 and MSVC 19.42.34444 Debug and Release; all four targeted runs passed. The full 413-test suite has not yet been rerun on this exact source revision.
+
+Previously executed full-suite matrix (412 CTest entries before the added test), with strict target warnings enabled:
 
 | Toolchain | Configuration | CTest result | Notes |
 |---|---|---:|---|
@@ -25,7 +27,7 @@ Executed on 2026-11-26 from this source tree, with strict target warnings enable
 | MSVC 19.42.34444 | Debug | PASS, 395/395 | 17 optional `__int128` oracle test programs are unsupported and skipped by compiler capability check |
 | MSVC 19.42.34444 | Release | PASS, 395/395 | Same optional-test limitation |
 
-The suite includes 154 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A direct-call inventory finds a test call for all 157 implemented public functions (157/157). This is direct-call evidence, not proof of complete branch coverage or exhaustive correctness. The additional `tests/direct_coverage_gaps.c` provides simple deterministic expected-value checks for 27 functions that previously had no located direct test call.
+The suite includes 154 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. Direct-call coverage is checked against the current public inventory; `tests/q_hypot2_differential.c` now directly exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness. The additional `tests/direct_coverage_gaps.c` provides deterministic expected-value checks for APIs that previously had no located direct test call.
 
 One prior declaration had no implementation and no test or module use. It was not carried into the product API; Quantiva currently has 157 implemented callable APIs.
 

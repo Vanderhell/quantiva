@@ -972,7 +972,7 @@ Header: [`include/quantiva/q_hypot2.h`](../include/quantiva/q_hypot2.h)
 quantiva_q_hypot2(int32_t x, int32_t y, int32_t *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+The inputs are signed Q16.16 Cartesian components. The function returns the rounded Euclidean norm in the same raw scale; rounding is to nearest integer (exact half ties are impossible for an integer sum of squares). It returns `false` for a null output or when the rounded result exceeds `INT32_MAX`, preserving the output on failure. Inputs span the full `int32_t` range. Direct test: `tests/q_hypot2_differential.c`, including sign/limit cases and 100,000 fixed-seed comparisons against an independent restoring-square-root oracle.
 
 ### `quantiva_q_inv_sigmoid_q0_16`
 
