@@ -74,4 +74,6 @@ For commit 60cd9919c16ca59e14aa0d112acf2a05a63f4596, GCC 16.1.0 MinGW UCRT Relea
 
 `tests/quantiva_sine_lut_interp_q_differential.c` adds 100,000 fixed-seed cases against a separate long-double interpolation oracle, plus phase wrap, signed extrema, nearest-even positive/negative ties, NULL/zero-count errors, and unchanged-output checks. In the current GCC 16.1 strict C99 Release configuration, the full registered suite passed **411/411** (70.83 s). This test observed exact agreement on its cases; this is corpus evidence, not a proven global error bound. Current-revision Debug, Clang, MSVC, sanitizers, remote CI, and ESP32-S3 have not been rerun for this addition.
 
+The pushed commit `bdb680926f898e77f7cc124e84331872c300de08` triggered [GitHub Actions run 46444733168](https://github.com/Vanderhell/quantiva/actions/runs/46444733168). All eight jobs failed before starting any steps (zero steps), so remote CI is blocked and did not execute tests.
+
 
