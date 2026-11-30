@@ -692,7 +692,7 @@ Header: [`include/quantiva/newton_step_q.h`](../include/quantiva/newton_step_q.h
 quantiva_newton_step_q(int32_t x_q16,int32_t fx_q16,int32_t dfx_q16,int32_t*out_x_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the unbounded Q16.16 Newton proposal `x - round_even(f*65536/df)`. A zero derivative, NULL output, or result outside int32_t fails without writing output. Inputs and output share the Q16.16 coordinate/residual convention specified by the caller. Direct test: `tests/newton_step_q_test_candidate.c`.
 
 ### `quantiva_overlap_coefficient_bits_q_experiment`
 
@@ -1252,7 +1252,7 @@ Header: [`include/quantiva/root_bisect_step_q.h`](../include/quantiva/root_bisec
 quantiva_root_bisect_step_q(const quantiva_root_bisect_state_q *current, int32_t f_mid_q, quantiva_root_bisect_state_q *next, quantiva_root_bisect_status_q *status);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Consumes the residual at the lower integer midpoint of an ordered bracket. The bracket must have a strict endpoint sign change unless an endpoint is already a root; caller must ensure continuity and consistent Q scales. Returns the updated bracket and CONTINUE, ROOT_FOUND, or GRID_EXHAUSTED status. Invalid input fails with both outputs unchanged. Direct test: `tests/root_bisect_step_q_test_bisect_step.c`.
 
 ### `quantiva_root_endpoint_choose_q`
 
@@ -1262,7 +1262,7 @@ Header: [`include/quantiva/root_endpoint_choose_q.h`](../include/quantiva/root_e
 quantiva_root_endpoint_choose_q(int32_t lo_q, int32_t hi_q, int32_t f_lo_q, int32_t f_hi_q, int32_t *chosen_q);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Chooses the endpoint with smaller absolute residual, requiring `lo < hi` and either a zero endpoint residual or a strict sign change. Ties choose `lo`. NULL output or invalid bracket fails unchanged, including safe handling of `INT32_MIN` residuals. Direct test: `tests/root_endpoint_choose_q_test_rm_root_endpoint_choose_q.c`.
 
 ### `quantiva_root_interval_width_q`
 
@@ -1272,7 +1272,7 @@ Header: [`include/quantiva/root_interval_width_q.h`](../include/quantiva/root_in
 quantiva_root_interval_width_q(int32_t lo_q, int32_t hi_q, uint32_t *width_q);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the exact unsigned raw-coordinate width `hi-lo` for ordered signed endpoints, including the full `INT32_MIN..INT32_MAX` span. Reversed endpoints or NULL output fail without modifying output. Direct test: `tests/root_interval_width_q_test_rm_root_interval_width_q.c`.
 
 ### `quantiva_root_newton_bounded_q`
 
@@ -1282,7 +1282,7 @@ Header: [`include/quantiva/root_newton_bounded_q.h`](../include/quantiva/root_ne
 quantiva_root_newton_bounded_q(int32_t lo_q, int32_t hi_q, int32_t x_q, int32_t f_q, int32_t derivative_q, uint8_t q_bits, int32_t *next_q, quantiva_root_newton_bounded_q_status *status);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Proposes a Newton step constrained to the open interval `(lo,hi)`. `x` must lie within the inclusive bracket; `q_bits` is 0..31. A zero residual reports ROOT_FOUND at `x`; zero derivative for nonzero residual is invalid. Out-of-bracket or unchanged Newton proposals use a midpoint fallback, with explicit GRID_EXHAUSTED status when no interior integer exists. Invalid input preserves both outputs. Direct test: `tests/root_newton_bounded_q_test_rm_root_newton_bounded_q.c`.
 
 ### `quantiva_root_secant_bounded_q`
 
@@ -1292,7 +1292,7 @@ Header: [`include/quantiva/root_secant_bounded_q.h`](../include/quantiva/root_se
 quantiva_root_secant_bounded_q(int32_t lo_q, int32_t hi_q, int32_t f_lo_q, int32_t f_hi_q, int32_t *x_next_q, quantiva_root_secant_bounded_q_status *status);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Proposes a secant coordinate inside an ordered bracket. For nonzero endpoint residuals they must have opposite signs; an endpoint zero is returned with its corresponding status. A rounded secant endpoint falls back to midpoint, and adjacent integer endpoints report GRID_EXHAUSTED. Invalid input preserves both outputs. Direct test: `tests/root_secant_bounded_q_test_rm_root_secant_bounded_q.c`.
 
 ### `quantiva_root_shaper_q16_experiment`
 
@@ -1382,7 +1382,7 @@ Header: [`include/quantiva/secant_step_q.h`](../include/quantiva/secant_step_q.h
 quantiva_secant_step_q(int16_t x0_q15,int16_t f0_q15,int16_t x1_q15,int16_t f1_q15,int32_t*out_x_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes an unbounded secant coordinate from Q15 inputs using nearest-even rounding; the returned coordinate is stored in int32_t because extrapolation can exceed the int16_t input range. Equal residuals, NULL output, or an unrepresentable result fails without modifying output. Direct test: `tests/secant_step_q_test_candidate.c`.
 
 ### `quantiva_sine_lut_interp_q`
 
