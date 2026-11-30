@@ -15,7 +15,7 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release.
 ## Current local results
 
 The 144 original module packages (559 files) are preserved under
-`tests/oracle/legacy_modules/`; the exact archive is also stored in PrimitiveCore.
+`tests/oracle/legacy_modules/`.
 CMake archived-test targets now read from this test-only path and exclude these
 sources from the production library and installation.
 
