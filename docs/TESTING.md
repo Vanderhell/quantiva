@@ -52,7 +52,7 @@ One prior declaration had no implementation and no test or module use. It was no
 - AddressSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, current source suite **PASS 408/408**.
 - UndefinedBehaviorSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, `-fno-sanitize-recover=all`, current source suite **PASS 408/408**.
 - The Windows GCC distribution does not provide `libasan` or `libubsan`; those configurations were run in WSL instead. Test executables on Unix link `m` where archived/test oracle sources require math-library symbols; the production static target has no `libm` dependency.
-- The current local source changes have not yet been pushed, so remote validation of them is **NOT RUN**. Previous pushed revisions had Actions runs that ended before runner assignment (`runner_id=0`, no steps/logs); therefore remote CI remains **NOT VERIFIED**.
+- For implementation commit `729afb7ce3240ede451963fb3a6a577c6e53a7e8`, GitHub Actions run [46424509130](https://github.com/Vanderhell/quantiva/actions/runs/46424509130) concluded failure across all eight jobs. GitHub reports `runner_id=0`, no runner names, zero steps, and no logs for every job. Thus the workflow was triggered but no CI job actually executed; remote CI is **NOT VERIFIED**. Local test results above are separate evidence.
 
 ## Hardware
 
