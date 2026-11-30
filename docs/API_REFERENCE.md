@@ -192,7 +192,7 @@ Header: [`include/quantiva/cpx_add_q.h`](../include/quantiva/cpx_add_q.h)
 quantiva_cpx_add_q(const quantiva_cpx_q *a, const quantiva_cpx_q *b, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Adds real and imaginary components independently without rescaling. Both operands use the same caller-defined Q scale. NULL pointers or an exact sum outside int32_t fail without changing output. Inputs may alias output.
 
 ### `quantiva_cpx_clamp_mag_q`
 
@@ -202,7 +202,7 @@ Header: [`include/quantiva/cpx_clamp_mag_q.h`](../include/quantiva/cpx_clamp_mag
 quantiva_cpx_clamp_mag_q(const quantiva_cpx_q *input, uint32_t max_magnitude, quantiva_cpx_q *result);
 ```
 
-Verified contract: leave an input unchanged when its exact integer norm is within `max_magnitude`; otherwise scale each component by `max_magnitude / ceil(sqrt(real²+imag²))` and truncate toward zero. This conservative rescale keeps the output within the requested magnitude. NULL pointers fail without writing; in-place input/output is supported. Direct test: `tests/cpx_clamp_mag_q_differential.c` (100,000 fixed-seed cases versus an independent `sqrtl`/checked integer-root reference, plus boundary and alias vectors).
+If the integer norm is within max_magnitude, copies the input; otherwise rescales by max_magnitude / ceil(sqrt(real^2+imag^2)) and truncates components toward zero. NULL pointers fail unchanged; in-place use is supported. Direct test: tests/cpx_clamp_mag_q_differential.c (100,000 fixed-seed cases).
 
 ### `quantiva_cpx_conj_q`
 
@@ -212,7 +212,7 @@ Header: [`include/quantiva/cpx_conj_q.h`](../include/quantiva/cpx_conj_q.h)
 quantiva_cpx_conj_q(const quantiva_cpx_q *input, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns (real, -imag). NULL pointers or imag == INT32_MIN fail because the conjugated component is not representable; output remains unchanged. Exact in-place use is supported.
 
 ### `quantiva_cpx_correlate2_q`
 
@@ -222,7 +222,7 @@ Header: [`include/quantiva/cpx_correlate2_q.h`](../include/quantiva/cpx_correlat
 quantiva_cpx_correlate2_q(const quantiva_cpx_q a[2], const quantiva_cpx_q b[2], unsigned fractional_bits, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the two-term sum a[k]*conjugate(b[k]) for k=0,1 and rounds each final component once to nearest-even after division by 2^fractional_bits. fractional_bits must be 0..31. Invalid pointers/scale or unrepresentable result fail unchanged; caller supplies two elements per input array.
 
 ### `quantiva_cpx_div_q`
 
@@ -232,7 +232,7 @@ Header: [`include/quantiva/cpx_div_q.h`](../include/quantiva/cpx_div_q.h)
 quantiva_cpx_div_q(const quantiva_cpx_q *a, const quantiva_cpx_q *b, unsigned fractional_bits, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Divides same-scale complex values into the same Q scale with nearest-even rounding. fractional_bits must be 0..31. NULL, invalid scale, zero divisor, or unrepresentable result fails without changing output. Inputs are read before assignment, supporting output aliasing either input.
 
 ### `quantiva_cpx_dot_q`
 
@@ -242,7 +242,7 @@ Header: [`include/quantiva/cpx_dot_q.h`](../include/quantiva/cpx_dot_q.h)
 quantiva_cpx_dot_q(const quantiva_cpx_q *a, const quantiva_cpx_q *b, unsigned fractional_bits, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the Hermitian product conjugate(a)*b, rounding each result component once to nearest-even after division by 2^fractional_bits. fractional_bits must be 0..31. NULL, invalid scale or unrepresentable result fails unchanged.
 
 ### `quantiva_cpx_mag2_q`
 
@@ -252,7 +252,7 @@ Header: [`include/quantiva/cpx_mag2_q.h`](../include/quantiva/cpx_mag2_q.h)
 quantiva_cpx_mag2_q(const quantiva_cpx_q *value, unsigned fractional_bits, uint32_t *magnitude_squared_q);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns nearest-even rounding of (real^2+imag^2)/2^fractional_bits in uint32_t. fractional_bits must be 0..31. NULL, invalid scale, or rounded result above UINT32_MAX fails without writing output.
 
 ### `quantiva_cpx_mag_q`
 
@@ -262,7 +262,7 @@ Header: [`include/quantiva/cpx_mag_q.h`](../include/quantiva/cpx_mag_q.h)
 quantiva_cpx_mag_q(const quantiva_cpx_q *value, uint32_t *magnitude_q);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the Euclidean magnitude of the raw components rounded to the nearest integer; an exact half tie cannot occur for integer squared magnitudes. Result is raw component units and fits uint32_t over all int32_t inputs. NULL pointers fail without writing.
 
 ### `quantiva_cpx_mul_q`
 
@@ -272,7 +272,7 @@ Header: [`include/quantiva/cpx_mul_q.h`](../include/quantiva/cpx_mul_q.h)
 quantiva_cpx_mul_q(const quantiva_cpx_q *a, const quantiva_cpx_q *b, unsigned fractional_bits, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Multiplies same-scale complex values and returns the product in that scale. fractional_bits must be 0..31. Each exact component numerator is rounded once to nearest-even after division by 2^fractional_bits. NULL, invalid scale, or int32_t output overflow fails unchanged; output may alias either input.
 
 ### `quantiva_cpx_normalize_q`
 
@@ -282,7 +282,7 @@ Header: [`include/quantiva/cpx_normalize_q.h`](../include/quantiva/cpx_normalize
 quantiva_cpx_normalize_q(const quantiva_cpx_q *input, quantiva_cpx_q *output);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Normalizes components into signed Q1.30. A zero vector or NULL pointer fails unchanged. The implementation rescales by the largest magnitude, rounds the integer norm to nearest, and rounds component division to nearest-even. Exact input/output aliasing is supported.
 
 ### `quantiva_cpx_peak_power_q`
 
@@ -292,7 +292,7 @@ Header: [`include/quantiva/cpx_peak_power_q.h`](../include/quantiva/cpx_peak_pow
 quantiva_cpx_peak_power_q(const quantiva_cpx_q *samples, size_t count, uint64_t *peak_power);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the maximum exact raw real^2+imag^2 power across count samples; uint64_t output has twice the component fractional-bit scale. NULL pointers or zero count fail without changing output. Caller supplies a valid count-element array.
 
 ### `quantiva_cpx_power_q`
 
@@ -302,7 +302,7 @@ Header: [`include/quantiva/cpx_power_q.h`](../include/quantiva/cpx_power_q.h)
 quantiva_cpx_power_q(const quantiva_cpx_q *base, uint32_t exponent, unsigned fractional_bits, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes a nonnegative integer power by exponentiation by squaring; each internal product uses cpx_mul nearest-even rounding. fractional_bits must be 0..31. Exponent zero returns (1<<fractional_bits,0), except Q31 where unity is not representable. Any failure leaves output unchanged.
 
 ### `quantiva_cpx_recip_q`
 
@@ -312,7 +312,7 @@ Header: [`include/quantiva/cpx_recip_q.h`](../include/quantiva/cpx_recip_q.h)
 quantiva_cpx_recip_q(const quantiva_cpx_q *input, unsigned fractional_bits, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the reciprocal in the input's same Q scale using nearest-even rounding. fractional_bits must be 0..31. NULL, invalid scale, zero input, or unrepresentable output fails unchanged. Exact in-place use is supported.
 
 ### `quantiva_cpx_rms_q`
 
@@ -322,7 +322,7 @@ Header: [`include/quantiva/cpx_rms_q.h`](../include/quantiva/cpx_rms_q.h)
 quantiva_cpx_rms_q(const quantiva_cpx_q *samples, uint32_t count, uint32_t *rms);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns nearest-integer rounding of sqrt(sum(real^2+imag^2)/count), in raw component units. NULL pointers or count zero fail without writing. Caller supplies a valid array of count samples.
 
 ### `quantiva_cpx_rotate_q`
 
@@ -332,7 +332,7 @@ Header: [`include/quantiva/cpx_rotate_q.h`](../include/quantiva/cpx_rotate_q.h)
 quantiva_cpx_rotate_q(const quantiva_cpx_q *input, uint32_t angle_turns_q0_32, quantiva_cpx_q *output);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Rotates raw signed components counterclockwise by an unsigned Q0.32 turn angle (modulo 2^32). Uses a fixed 30-iteration integer CORDIC and nearest-even output conversion; this is approximate and no global error bound is claimed here. NULL or an unrepresentable result fails unchanged; exact in-place use is supported.
 
 ### `quantiva_cpx_sub_q`
 
@@ -342,7 +342,7 @@ Header: [`include/quantiva/cpx_sub_q.h`](../include/quantiva/cpx_sub_q.h)
 quantiva_cpx_sub_q(const quantiva_cpx_q *a, const quantiva_cpx_q *b, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Subtracts real and imaginary components independently without rescaling. Same caller-defined Q scale is required. NULL pointers or an exact difference outside int32_t fail unchanged. Inputs may alias output.
 
 ### `quantiva_cpx_symbol_slicer_q`
 
@@ -352,7 +352,7 @@ Header: [`include/quantiva/cpx_symbol_slicer_q.h`](../include/quantiva/cpx_symbo
 quantiva_cpx_symbol_slicer_q(quantiva_cpx_q sample, const quantiva_cpx_q *constellation, size_t count, size_t *selected_index);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Selects the entry with minimum exact squared Euclidean distance; ties select the lowest index. NULL pointers or zero count fail without changing selected_index. Caller owns an array containing count entries.
 
 ### `quantiva_cubic_hermite_monotone_q`
 

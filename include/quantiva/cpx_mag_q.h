@@ -10,6 +10,9 @@ extern "C" {
 #endif
 
 
+/* Return the raw-component Euclidean magnitude rounded to the nearest integer.
+ * Every int32_t component pair is representable in uint32_t. NULL fails
+ * without modifying the output. */
 bool quantiva_cpx_mag_q(const quantiva_cpx_q *value, uint32_t *magnitude_q);
 
 
