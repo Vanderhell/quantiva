@@ -36,6 +36,8 @@ Previously recorded full-suite matrix for the 151-function public surface at com
 
 At the earlier 4af60d9 revision, the suite included 148 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 151/151 current APIs, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
 
+The added `tests/surprisal_q_differential.c` directly checks both `quantiva_surprisal_q` and `quantiva_surprisal_q_experiment` over every valid Q16.16 probability code (1..65536), compares with long-double `logl`, and checks monotonicity and invalid-output preservation. GCC 16.1.0 strict C99 Release CTest passed this test 1/1. The full suite was not rerun after adding it; existing matrix counts above remain historical for their recorded revisions.
+
 One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and five duplicate support operations, it currently exposes 151 public APIs in 148 headers.
 
 ## Integration checks
