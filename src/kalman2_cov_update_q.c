@@ -2,7 +2,7 @@
 
 #include <limits.h>
 #include <stddef.h>
-#include "quantiva/q_mul_round_even.h"
+#include "internal/q_arithmetic_support.h"
 
 static bool covariance_is_psd(const quantiva_kalman2_cov_q *p)
 {
@@ -13,7 +13,7 @@ static bool covariance_is_psd(const quantiva_kalman2_cov_q *p)
 
 static bool qmul(int32_t a, int32_t b, int32_t *out)
 {
-    return quantiva_q_mul_round_even(a, b, 16u, out);
+    return quantiva_internal_q_mul_round_even(a, b, 16u, out);
 }
 
 static bool narrow_sum(int64_t value, int32_t *out)

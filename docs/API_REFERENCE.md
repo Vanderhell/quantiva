@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 156 callable functions in 153 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
+Quantiva exposes 154 callable functions in 151 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
 
 ## API index
 
@@ -994,16 +994,6 @@ quantiva_q_lorentzian_q16(int32_t z, int32_t *density);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_q_mul_round_even`
-
-Header: [`include/quantiva/q_mul_round_even.h`](../include/quantiva/q_mul_round_even.h)
-
-```c
-quantiva_q_mul_round_even(int32_t a, int32_t b, unsigned fractional_bits, int32_t *product);
-```
-
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
-
 ### `quantiva_q_norm_linf_i32_experiment`
 
 Header: [`include/quantiva/norm_linf.h`](../include/quantiva/norm_linf.h)
@@ -1090,16 +1080,6 @@ Header: [`include/quantiva/q_softplus_q16.h`](../include/quantiva/q_softplus_q16
 
 ```c
 quantiva_q_softplus_q16(int32_t x, int32_t *out);
-```
-
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
-
-### `quantiva_q_to_i32_round`
-
-Header: [`include/quantiva/q_to_i32_round.h`](../include/quantiva/q_to_i32_round.h)
-
-```c
-quantiva_q_to_i32_round(int32_t raw, unsigned fractional_bits, int32_t *integer);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.

@@ -15,9 +15,9 @@
 #include <quantiva/lut_compression_ratio_q.h>
 #include <quantiva/lut_quantize_values_i32.h>
 #include <quantiva/q_decimal_error.h>
+#include <quantiva/q_convert_sat.h>
 #include <quantiva/q_ppm_to_ratio.h>
 #include <quantiva/q_ratio_to_ppm.h>
-#include <quantiva/q_to_i32_round.h>
 #include <quantiva/range_expand_i32.h>
 #include <quantiva/ring_epoch_expand_u32.h>
 #include <quantiva/saturating_cast_i64_i32.h>
@@ -81,7 +81,7 @@ int main(void)
     CHECK(decimal.numerator == 0 && decimal.denominator == 65536u);
     CHECK(quantiva_q_ppm_to_ratio(INT64_C(1000000), &ratio) && ratio == 1);
     CHECK(quantiva_q_ratio_to_ppm(65536, 16u, &ppm) && ppm == 1000000u);
-    CHECK(quantiva_q_to_i32_round(98304, 16u, &integer) && integer == 2);
+    CHECK(quantiva_q_convert_sat(98304, 16u, 0u, &integer) && integer == 2);
     CHECK(quantiva_range_expand_i32(10, 20, 3u, &lo, &hi) && lo == 7 && hi == 23);
     CHECK(quantiva_ring_epoch_expand_u32((UINT64_C(1) << 32) + 100u, 110u, &expanded));
     CHECK(expanded == (UINT64_C(1) << 32) + 110u);

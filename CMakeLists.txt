@@ -108,7 +108,6 @@ set(QUANTIVA_SOURCES
     src/q_inv_sigmoid_q0_16.c
     src/q_log1p_q16.c
     src/q_lorentzian_q16.c
-    src/q_mul_round_even.c
     src/q_norm_linf_i32_experiment.c
     src/q_percent_to_ratio.c
     src/q_permille_to_ratio.c
@@ -118,7 +117,6 @@ set(QUANTIVA_SOURCES
     src/q_shift_sat_i32_experiment.c
     src/q_signed_unit_map_experiment.c
     src/q_softplus_q16.c
-    src/q_to_i32_round.c
     src/q_unit_interval_map_experiment.c
     src/q64_reciprocal.c
     src/q64_sqrt.c
@@ -393,7 +391,6 @@ if(QUANTIVA_BUILD_TESTS)
       pc_q_inv_sigmoid_q0_16=quantiva_q_inv_sigmoid_q0_16
       pc_q_log1p_q16=quantiva_q_log1p_q16
       pc_q_lorentzian_q16=quantiva_q_lorentzian_q16
-      pc_q_mul_round_even=quantiva_q_mul_round_even
       pc_q_norm_linf_i32_experiment=quantiva_q_norm_linf_i32_experiment
       pc_q_percent_to_ratio=quantiva_q_percent_to_ratio
       pc_q_permille_to_ratio=quantiva_q_permille_to_ratio
@@ -403,7 +400,6 @@ if(QUANTIVA_BUILD_TESTS)
       pc_q_shift_sat_i32_experiment=quantiva_q_shift_sat_i32_experiment
       pc_q_signed_unit_map_experiment=quantiva_q_signed_unit_map_experiment
       pc_q_softplus_q16=quantiva_q_softplus_q16
-      pc_q_to_i32_round=quantiva_q_to_i32_round
       pc_q_unit_interval_map_experiment=quantiva_q_unit_interval_map_experiment
       pc_quantize_log2_u32=quantiva_quantize_log2_u32
       pc_quantize_pow2_u32=quantiva_quantize_pow2_u32
@@ -485,6 +481,9 @@ if(QUANTIVA_BUILD_TESTS)
       string(SUBSTRING "${test_hash}" 0 12 test_id)
       set(test_target "quantiva_archived_${test_id}")
       add_executable(${test_target} "${test_source}")
+      if(relative_test MATCHES "^0591_q-leaky-relu/tests/experiment[.]c$")
+        target_sources(${test_target} PRIVATE tests/oracle_support/q_mul_round_even_compat.c)
+      endif()
       target_link_libraries(${test_target} PRIVATE Quantiva::Quantiva)
       target_include_directories(${test_target} BEFORE PRIVATE
           "${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_include_migration"

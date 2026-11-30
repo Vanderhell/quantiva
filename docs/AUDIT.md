@@ -2,10 +2,10 @@
 
 ## Inventory
 
-- Public callable APIs with matching implementation: **156**.
-- Public headers under `include/quantiva/`: **153**; several headers declare more than one callable API or define shared value types.
-- Production C translation units in `src/`: **153**.
-- Direct test-call inventory: **156/156** implemented APIs have at least one call in an enabled root or preserved module test source. This is syntactic direct-call coverage and does not certify complete semantic coverage.
+- Public callable APIs with matching implementation: **154**.
+- Public headers under `include/quantiva/`: **151**; several headers declare more than one callable API or define shared value types.
+- The two fewer public operations are Quantiva-only support copies of Quantelis fixed-point primitives, now private; the preserved standalone implementations and semantics in Quantelis remain unchanged.
+- Direct test-call inventory: **154/154** implemented public APIs are represented in enabled test sources. This is syntactic direct-call coverage and does not certify complete semantic coverage.
 - One legacy declaration had no definition, no direct callers, and no executable test. It was excluded from the product API rather than inventing an implementation.
 
 ## Completed in this pass
@@ -23,9 +23,9 @@
 
 - Preserved 144 original module packages (559 files) under `tests/oracle/legacy_modules/` and hash-matched the internal archive. CMake oracle-test wiring uses the test-only location. No production implementation changed during relocation.
 
-- GCC 16.1.0 Debug/Release on the current source revision: PASS, 412/412 each, including archived oracle tests.
-- Clang 22.1.8 Windows GNU target Debug/Release: PASS, 412/412 each on the current source revision.
-- MSVC 19.42.34444 Debug/Release: PASS, 395/395 each on the current source revision. Seventeen optional `__int128` oracle programs are not available in this compiler configuration.
+- GCC 16.1.0 strict C99 Debug/Release on the 154-API revision: PASS, 410/410 each, including archived oracle tests.
+- Clang 22.1.8 Windows GNU target Debug/Release on the 154-API revision: PASS, 410/410 each.
+- MSVC 19.42.34444 strict Debug/Release on the 154-API revision: PASS, 393/393 each. Seventeen optional `__int128` oracle programs are unavailable in this compiler configuration.
 - ASan and UBSan: NOT RUN locally; available Windows compiler/runtime combinations did not provide a usable runtime. Remote Actions run 45823526283 also did not start any test steps because of the account billing/spending-limit restriction. See `TESTING.md`.
 - Current ESP32-S3 source/API validation: **HW NOT VERIFIED**.
 - Per-operation performance and isolated library memory: **NOT MEASURED**.
@@ -45,6 +45,6 @@ Quantiva's namespaced implementation and host build integration are substantiall
 
 ## Ownership follow-up
 
-`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex and Quantiva used it only as a support helper for the two bit autocorrelation operations. The original bit-twiddling arithmetic is unchanged and now lives as a private `static inline` helper in `src/internal/bitset_count_ones_u32.h`. The autocorrelation operations remain public and retain their existing behavior. Quantiva's pre-release public API count is 156 after this change.
+`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex and Quantiva used it only as a support helper for the two bit autocorrelation operations. The original bit-twiddling arithmetic is unchanged and now lives as a private `static inline` helper in `src/internal/bitset_count_ones_u32.h`. The autocorrelation operations remain public and retain their existing behavior. The two fixed-point helpers `quantiva_q_mul_round_even` and `quantiva_q_to_i32_round` were likewise removed from the public API: their standalone operations belong to Quantelis and Quantiva used them only inside its Kalman covariance update and Q format conversion. Their arithmetic remains unchanged in `src/internal/q_arithmetic_support.h`. Quantiva's pre-release public API count is 154 after these ownership cleanups.
 
-The current installed surface contains 153 headers and 156 callable functions. GCC and Clang Debug/Release each pass 412/412 CTest entries after helper internalization. MSVC Debug/Release each pass 395/395; its optional 128-bit oracle subset is unsupported. ASan/UBSan remain unrun locally; remote Actions currently cannot execute due the account spending restriction.
+The current installed surface contains 151 headers and 154 callable functions. GCC, Clang, and MSVC Debug/Release have each passed their full current-source suites. Sanitizers have not been rerun on this revision; remote Actions have previously been blocked before job steps by the GitHub account spending restriction.

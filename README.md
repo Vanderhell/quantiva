@@ -14,13 +14,13 @@ Quantiva is a modular C99 library for fixed-point arithmetic, scaling, interpola
 ## Quick start
 
 ```c
-#include <quantiva/q_to_i32_round.h>
+#include <quantiva/q_convert_sat.h>
 
 int main(void)
 {
     int32_t rounded;
     /* 1.5 in Q16.16 rounds to the nearest even integer, 2. */
-    if (!quantiva_q_to_i32_round(98304, 16u, &rounded)) return 1;
+    if (!quantiva_q_convert_sat(98304, 16u, 0u, &rounded)) return 1;
     return rounded == 2 ? 0 : 1;
 }
 ```
@@ -45,7 +45,7 @@ For direct source integration, include the selected `<quantiva/...>` headers and
 
 ## Validation status
 
-The current tree contains 156 public callable functions, each with an enabled direct test. This count reflects direct-call coverage, not complete semantic or branch coverage. GCC 16.1.0 and Clang 22.1.8 strict C99 Debug/Release pass 412/412 CTest entries each; MSVC 19.42 Debug/Release pass 395/395 each (17 optional `__int128` tests are unsupported there). Local ASan/UBSan are not run, current ESP32-S3 verification is **HW NOT VERIFIED**, and per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Quantiva is still under contract and provenance review; this is not a release-readiness claim.
+The current tree exposes 154 public callable functions across 151 headers. Direct-call coverage must be read with the current `docs/TESTING.md`; it does not imply complete semantic or branch coverage. This revision's GCC 16.1.0 strict C99 Release suite passes 410/410 tests. GCC Debug and other compiler/sanitizer matrices are pending for this change. Current ESP32-S3 verification is **HW NOT VERIFIED**, and per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Quantiva remains under contract and provenance review; this is not a release-readiness claim.
 
 See the [API reference](docs/API_REFERENCE.md), [functional guide](docs/FAMILY_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [testing report](docs/TESTING.md), [audit](docs/AUDIT.md), and [performance report](docs/PERFORMANCE.md).
 
