@@ -82,7 +82,7 @@ Header: [`include/quantiva/bezier_eval2_q.h`](../include/quantiva/bezier_eval2_q
 quantiva_bezier_eval2_q(int16_t p0,int16_t p1,int16_t p2,uint32_t t_q0_16,int16_t*out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the quadratic Bezier polynomial for int16 control points and `t` in Q0.16 `[0,65536]`. Uses widened integer evaluation and one nearest-even rounding to the output code. NULL output or invalid `t` fails without changing output. Direct test: `tests/bezier_eval2_q_test_candidate.c`, deterministic systematic grid and seeded cases against a long-double polynomial reference; the test also checks the convex-hull property.
 
 ### `quantiva_bezier_eval3_q`
 
@@ -92,7 +92,7 @@ Header: [`include/quantiva/bezier_eval3_q.h`](../include/quantiva/bezier_eval3_q
 quantiva_bezier_eval3_q(int16_t p0,int16_t p1,int16_t p2,int16_t p3,uint32_t t,int16_t*out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the cubic Bezier curve by staged de Casteljau interpolation for int16 controls and Q0.16 `t` in `[0,65536]`; each interpolation rounds nearest-even, so results can differ from a single final rounding of the exact cubic polynomial. NULL output or invalid `t` fails unchanged. Direct test: `tests/bezier_eval3_q_test_candidate.c`, deterministic systematic and seeded cases against an independent long-double polynomial reference with a 3-code test tolerance and convex-hull check.
 
 ### `quantiva_bit_autocorr1_q`
 
@@ -102,7 +102,7 @@ Header: [`include/quantiva/bit_autocorr1_q.h`](../include/quantiva/bit_autocorr1
 quantiva_bit_autocorr1_q(uint32_t word, int32_t *autocorrelation_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the centered binary autocorrelation of a 32-bit sample sequence at lag 1, scaled to Q16.16 and rounded nearest-even. Constant all-zero/all-one words are rejected because variance is zero; NULL output also fails without writing. `tests/bit_autocorr1_q_differential.c` compares against direct centered-sample covariance/energy for all 16-bit low-word values and 1,000,000 seeded words, plus boundaries.
 
 ### `quantiva_bit_autocorr2_q`
 
@@ -112,7 +112,7 @@ Header: [`include/quantiva/bit_autocorr2_q.h`](../include/quantiva/bit_autocorr2
 quantiva_bit_autocorr2_q(uint32_t word, int32_t *autocorrelation_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the centered binary autocorrelation at lag 2 for the 32-bit sequence, scaled to Q16.16 and rounded nearest-even; the denominator is the full-word variance. Constant words and NULL output fail without writing. `tests/bit_autocorr2_q_differential.c` uses an independent direct centered-sample reference for all 16-bit low-word values and 1,000,000 seeded words, plus boundaries.
 
 ### `quantiva_cap_from_charge_time_q`
 

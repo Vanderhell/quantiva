@@ -10,6 +10,10 @@ extern "C" {
 
 
 
+/* Return the centered binary-sample autocorrelation at lag 1 in Q16.16.
+ * Bits 0..31 are the sample sequence; the denominator uses the full 32-sample
+ * variance even though only 31 lag pairs contribute. Rounded nearest-even.
+ * Constant words and NULL output fail without modifying the output. */
 bool quantiva_bit_autocorr1_q(uint32_t word, int32_t *autocorrelation_q16);
 
 
