@@ -1,14 +1,17 @@
-#include "quantiva/q_div_round_even.h"
-#include <stddef.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <limits.h>
 
-bool quantiva_q_div_round_even(int32_t a, int32_t b, unsigned fractional_bits,
-                        int32_t *quotient)
+/* Test-only bridge for preserved archived modules; not part of Quantiva. */
+bool quantiva_test_q_div_round_even(int32_t a, int32_t b,
+                                    unsigned fractional_bits,
+                                    int32_t *quotient)
 {
     int64_t numerator, result;
     uint64_t magnitude, denominator, q, remainder;
     bool negative;
 
-    if (quotient == NULL || b == 0 || fractional_bits > 31u) return false;
+    if (quotient == 0 || b == 0 || fractional_bits > 31u) return false;
     numerator = (int64_t)a * (INT64_C(1) << fractional_bits);
     negative = (numerator < 0) != (b < 0);
     magnitude = numerator < 0 ? (uint64_t)(-numerator)

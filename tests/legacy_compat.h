@@ -109,7 +109,7 @@
 #define pc_q_db_from_ratio_q16 quantiva_q_db_from_ratio_q16
 #define pc_q_decimal_error quantiva_q_decimal_error
 #define pc_q_decimal_places quantiva_q_decimal_places
-#define pc_q_div_round_even quantiva_q_div_round_even
+#define pc_q_div_round_even quantiva_test_q_div_round_even
 #define pc_q_erf_approx_q16 quantiva_q_erf_approx_q16
 #define pc_q_expm1_q16 quantiva_q_expm1_q16
 #define pc_q_gaussian_q16 quantiva_q_gaussian_q16

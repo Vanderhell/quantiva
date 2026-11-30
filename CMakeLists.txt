@@ -97,7 +97,6 @@ set(QUANTIVA_SOURCES
     src/q_db_from_ratio_q16.c
     src/q_decimal_error.c
     src/q_decimal_places.c
-    src/q_div_round_even.c
     src/q_erf_approx_q16.c
     src/q_expm1_q16.c
     src/q_gaussian_q16.c
@@ -232,7 +231,7 @@ if(QUANTIVA_BUILD_TESTS)
          "#include <quantiva/${header_name}>\n")
   endforeach()
   file(APPEND "${CMAKE_CURRENT_BINARY_DIR}/generated/all_headers.cpp"
-       "int main() { int32_t q = 0; return quantiva_q_div_round_even(1, 1, 0, &q) && q == 1 ? 0 : 1; }\n")
+       "int main() { return 0; }\n")
   add_executable(quantiva_all_headers_cpp "${CMAKE_CURRENT_BINARY_DIR}/generated/all_headers.cpp")
   target_link_libraries(quantiva_all_headers_cpp PRIVATE Quantiva::Quantiva)
   if(QUANTIVA_STRICT_WARNINGS)
@@ -259,6 +258,9 @@ if(QUANTIVA_BUILD_TESTS)
     set(test_target "quantiva_test_${test_id}")
     add_executable(${test_target} "${test_source}")
     target_link_libraries(${test_target} PRIVATE Quantiva::Quantiva)
+    if(UNIX)
+      target_link_libraries(${test_target} PRIVATE m)
+    endif()
     target_compile_features(${test_target} PRIVATE c_std_99)
     if(QUANTIVA_STRICT_WARNINGS)
       if(MSVC)
@@ -379,7 +381,7 @@ if(QUANTIVA_BUILD_TESTS)
       pc_q_db_from_ratio_q16=quantiva_q_db_from_ratio_q16
       pc_q_decimal_error=quantiva_q_decimal_error
       pc_q_decimal_places=quantiva_q_decimal_places
-      pc_q_div_round_even=quantiva_q_div_round_even
+      pc_q_div_round_even=quantiva_test_q_div_round_even
       pc_q_erf_approx_q16=quantiva_q_erf_approx_q16
       pc_q_expm1_q16=quantiva_q_expm1_q16
       pc_q_gaussian_q16=quantiva_q_gaussian_q16
@@ -482,7 +484,13 @@ if(QUANTIVA_BUILD_TESTS)
       if(relative_test MATCHES "^0591_q-leaky-relu/tests/experiment[.]c$")
         target_sources(${test_target} PRIVATE tests/oracle_support/q_mul_round_even_compat.c)
       endif()
+      if(relative_test MATCHES "^0592_q-hard-sigmoid/tests/.*[.]c$")
+        target_sources(${test_target} PRIVATE tests/oracle_support/q_div_round_even_compat.c)
+      endif()
       target_link_libraries(${test_target} PRIVATE Quantiva::Quantiva)
+      if(UNIX)
+        target_link_libraries(${test_target} PRIVATE m)
+      endif()
       target_include_directories(${test_target} BEFORE PRIVATE
           "${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_include_migration"
           "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules")

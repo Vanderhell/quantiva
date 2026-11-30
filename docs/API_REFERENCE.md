@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 153 callable functions in 150 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
+Quantiva exposes 152 callable functions in 149 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in adjacent header comments when present. Headers without a descriptive contract remain under review; no guarantees are inferred from names. See `AUDIT.md` for the current review status.
 
 ## API index
 
@@ -880,16 +880,6 @@ Header: [`include/quantiva/q_decimal_places.h`](../include/quantiva/q_decimal_pl
 
 ```c
 quantiva_q_decimal_places(int64_t raw, unsigned fractional_bits, unsigned *places);
-```
-
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
-
-### `quantiva_q_div_round_even`
-
-Header: [`include/quantiva/q_div_round_even.h`](../include/quantiva/q_div_round_even.h)
-
-```c
-quantiva_q_div_round_even(int32_t a, int32_t b, unsigned fractional_bits, int32_t *quotient);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
