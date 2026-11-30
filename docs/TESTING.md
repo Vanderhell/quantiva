@@ -70,4 +70,8 @@ The bit-count implementation is private supporting code used by `bit_autocorr1_q
 
 For commit 60cd9919c16ca59e14aa0d112acf2a05a63f4596, GCC 16.1.0 MinGW UCRT Release with strict warnings built and ran the complete enabled CTest suite: **PASS 410/410** (68.32 seconds). This is the only full host configuration rerun after adding the new test. GitHub Actions run [46432962703](https://github.com/Vanderhell/quantiva/actions/runs/46432962703) failed all eight jobs before any steps were executed; remote CI is **NOT VERIFIED**. Debug, Clang, MSVC, ASan, and UBSan for commit 60cd991 remain NOT RUN.
 
+### Current continuation validation: periodic sine-table interpolation
+
+`tests/quantiva_sine_lut_interp_q_differential.c` adds 100,000 fixed-seed cases against a separate long-double interpolation oracle, plus phase wrap, signed extrema, nearest-even positive/negative ties, NULL/zero-count errors, and unchanged-output checks. In the current GCC 16.1 strict C99 Release configuration, the full registered suite passed **411/411** (70.83 s). This test observed exact agreement on its cases; this is corpus evidence, not a proven global error bound. Current-revision Debug, Clang, MSVC, sanitizers, remote CI, and ESP32-S3 have not been rerun for this addition.
+
 

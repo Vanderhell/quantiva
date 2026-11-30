@@ -1392,7 +1392,9 @@ Header: [`include/quantiva/sine_lut_interp_q.h`](../include/quantiva/sine_lut_in
 quantiva_sine_lut_interp_q(const int32_t *table,uint32_t count,uint32_t phase_q0_32,int32_t *value);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Contract: uniformly sample the periodic table at Q0.32 phase, wrap the final sample to the first, round nearest/ties-to-even; zero count and NULL pointers fail without writing output.
+
+Direct test: `tests/direct_coverage_gaps.c`, `tests/quantiva_sine_lut_interp_q_differential.c`
 
 ### `quantiva_softclip_q_experiment`
 
