@@ -26,7 +26,7 @@
 - GCC 16.1.0 strict C99 Debug/Release on the current local 151-API source: PASS, 409/409 each, including archived oracle tests.
 - Clang 22.1.8 Windows GNU target Debug/Release on the current local source: PASS, 409/409 each.
 - MSVC 19.42.34444 strict Debug/Release on the current local source: PASS, 392/392 each. Seventeen optional `__int128` oracle programs are unavailable in this compiler configuration.
-- ASan and UBSan: GCC 13.3.0 in Ubuntu 24.04 under WSL, each PASS 409/409. Actions for prior pushed commit `450a60a6ff697cefd78fa68265b1cb34808dd5c0` reported eight job failures before runner assignment (`runner_id=0`, zero steps, no logs). Remote CI is NOT VERIFIED for the current local test update; see `TESTING.md`.
+- ASan and UBSan: GCC 13.3.0 in Ubuntu 24.04 under WSL, each PASS 409/409. Actions run [46428695575](https://github.com/Vanderhell/quantiva/actions/runs/46428695575) for test commit `cd1866e054f526d2b980ac0c56a017f974fd9e9f` reported eight job failures before runner assignment (`runner_id=0`, zero steps, no logs). No remote tests executed; remote CI is NOT VERIFIED. See `TESTING.md`.
 - Current ESP32-S3 source/API validation: **HW NOT VERIFIED**.
 - Per-operation performance and isolated library memory: **NOT MEASURED**.
 
@@ -47,4 +47,4 @@ Quantiva's namespaced implementation and host build integration are substantiall
 
 `quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex. Q multiply-round and Q-to-integer helpers belong to Quantelis and remain private. The safe-magnitude duplicate belonged to Claudaris; its sole caller computes widened magnitudes directly. Q division-round-even is private to hard sigmoid (primary owner Quantelis). Trailing-zero count is private to decimal-place conversion (primary owner Binavex); its original staged algorithm is preserved and the added 100,000-case test compares results against an independent loop oracle. The current Quantiva public API count is 151.
 
-The current local surface contains 148 headers and 151 callable functions. GCC, Clang, and MSVC Debug/Release and GCC ASan/UBSan pass on the current source. Per-operation performance and isolated memory remain unmeasured; ESP32-S3 is HW NOT VERIFIED. Remote Actions did not reach runners or execute steps on prior pushed commits; the current local test update remains unverified remotely.
+The current local surface contains 148 headers and 151 callable functions. GCC, Clang, and MSVC Debug/Release and GCC ASan/UBSan pass on the current source. Per-operation performance and isolated memory remain unmeasured; ESP32-S3 is HW NOT VERIFIED. Remote Actions run 46428695575 did not reach runners or execute steps; remote CI is NOT VERIFIED.

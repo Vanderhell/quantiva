@@ -52,7 +52,7 @@ One prior declaration had no implementation and no test or module use. It was no
 - AddressSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, current source suite **PASS 409/409**.
 - UndefinedBehaviorSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, `-fno-sanitize-recover=all`, current source suite **PASS 409/409**.
 - The Windows GCC distribution does not provide `libasan` or `libubsan`; those configurations were run in WSL instead. Test executables on Unix link `m` where archived/test oracle sources require math-library symbols; the production static target has no `libm` dependency.
-- For prior pushed commit `450a60a6ff697cefd78fa68265b1cb34808dd5c0`, GitHub Actions run [46424698138](https://github.com/Vanderhell/quantiva/actions/runs/46424698138) concluded failure across all eight jobs. GitHub reports `runner_id=0`, no runner names, zero steps, and no logs for every job. Thus no CI job actually executed. The local ratio-interpolation test update is not yet remotely verified; local results above are separate evidence.
+- For test commit `cd1866e054f526d2b980ac0c56a017f974fd9e9f`, GitHub Actions run [46428695575](https://github.com/Vanderhell/quantiva/actions/runs/46428695575) concluded failure across all eight jobs. GitHub reports `runner_id=0`, no runner names, zero steps, and no logs for every job. Thus no CI job actually executed; remote validation is **NOT VERIFIED**. The complete local matrix above is separate evidence.
 
 ## Hardware
 
