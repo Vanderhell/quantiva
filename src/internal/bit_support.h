@@ -1,6 +1,10 @@
-#include "quantiva/ctz_u64.h"
+#ifndef QUANTIVA_INTERNAL_BIT_SUPPORT_H
+#define QUANTIVA_INTERNAL_BIT_SUPPORT_H
 
-uint32_t quantiva_ctz_u64(uint64_t value)
+#include <stdint.h>
+
+/* Private trailing-zero count support; zero maps to the word width. */
+static inline uint32_t quantiva_internal_ctz_u64(uint64_t value)
 {
     uint32_t count = 0u;
     if (value == UINT64_C(0)) return 64u;
@@ -12,3 +16,5 @@ uint32_t quantiva_ctz_u64(uint64_t value)
     if ((value & UINT64_C(0x1)) == 0u) ++count;
     return count;
 }
+
+#endif

@@ -4,7 +4,6 @@
 #include <quantiva/approx_merge_error_q.h>
 #include <quantiva/approx_relative_error_q.h>
 #include <quantiva/approx_rms_error_q.h>
-#include <quantiva/ctz_u64.h>
 #include <quantiva/dewpoint_hint_q.h>
 #include <quantiva/harvest_storage_margin.h>
 #include <quantiva/heat_index_hint_q.h>
@@ -14,6 +13,7 @@
 #include <quantiva/lut_compression_ratio_q.h>
 #include <quantiva/lut_quantize_values_i32.h>
 #include <quantiva/q_decimal_error.h>
+#include <quantiva/q_decimal_places.h>
 #include <quantiva/q_convert_sat.h>
 #include <quantiva/q_ppm_to_ratio.h>
 #include <quantiva/q_ratio_to_ppm.h>
@@ -45,6 +45,7 @@ int main(void)
     uint16_t codes[3] = {99, 99, 99};
     uint64_t expanded = 99;
     uint32_t value = 99, max_error = 99, rms_error = 99;
+    unsigned decimal_places = 99u;
     int32_t signed_value = 99, lo = 99, hi = 99, gain = 99, integer = 99;
     int16_t temperature = 99;
     int64_t margin = 99, ratio = 99, ppm = 99;
@@ -60,7 +61,12 @@ int main(void)
     CHECK(quantiva_approx_relative_error_q(ref, approx, 2u, &relative));
     CHECK((uint64_t)relative.numerator * 2u == (uint64_t)relative.denominator);
     CHECK(quantiva_approx_rms_error_q(rms_ref, rms_approx, 2u, &rms_error) && rms_error == 1u);
-    CHECK(quantiva_ctz_u64(0u) == 64u && quantiva_ctz_u64(UINT64_C(8)) == 3u);
+    CHECK(quantiva_q_decimal_places(INT64_C(8), 16u, &decimal_places));
+    CHECK(decimal_places == 13u);
+    CHECK(quantiva_q_decimal_places(-INT64_C(8), 16u, &decimal_places));
+    CHECK(decimal_places == 13u);
+    CHECK(quantiva_q_decimal_places(INT64_MIN, 16u, &decimal_places));
+    CHECK(decimal_places == 0u);
     CHECK(quantiva_dewpoint_hint_q(5000u, 2000, &temperature));
     CHECK(temperature <= 2000 && temperature >= -2000);
     CHECK(quantiva_experiment_harvest_storage_margin_uJ(1000u, 5000u, 3000u,

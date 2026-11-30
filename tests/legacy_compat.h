@@ -52,7 +52,7 @@
 #define pc_cpx_rotate_q quantiva_cpx_rotate_q
 #define pc_cpx_sub_q quantiva_cpx_sub_q
 #define pc_cpx_symbol_slicer_q quantiva_cpx_symbol_slicer_q
-#define pc_ctz_u64 quantiva_ctz_u64
+#define pc_ctz_u64 quantiva_test_ctz_u64
 #define pc_cubic_hermite_monotone_q quantiva_cubic_hermite_monotone_q
 #define pc_decimal_error quantiva_decimal_error
 #define pc_decimal_is_power10_u32 quantiva_decimal_is_power10_u32

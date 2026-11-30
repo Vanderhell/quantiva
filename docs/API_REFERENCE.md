@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 152 callable functions in 149 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in adjacent header comments when present. Headers without a descriptive contract remain under review; no guarantees are inferred from names. See `AUDIT.md` for the current review status.
+Quantiva exposes 151 callable functions in 148 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in adjacent header comments when present. Headers without a descriptive contract remain under review; no guarantees are inferred from names. See `AUDIT.md` for the current review status.
 
 ## API index
 
@@ -350,16 +350,6 @@ Header: [`include/quantiva/cpx_symbol_slicer_q.h`](../include/quantiva/cpx_symbo
 
 ```c
 quantiva_cpx_symbol_slicer_q(quantiva_cpx_q sample, const quantiva_cpx_q *constellation, size_t count, size_t *selected_index);
-```
-
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
-
-### `quantiva_ctz_u64`
-
-Header: [`include/quantiva/ctz_u64.h`](../include/quantiva/ctz_u64.h)
-
-```c
-quantiva_ctz_u64(uint64_t value);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.

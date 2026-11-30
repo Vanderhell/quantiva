@@ -47,7 +47,6 @@ set(QUANTIVA_SOURCES
     src/cpx_rotate_q.c
     src/cpx_sub_q.c
     src/cpx_symbol_slicer_q.c
-    src/ctz_u64.c
     src/cubic_hermite_monotone_q.c
     src/decimal_is_power10_u32.c
     src/decimal_next_power10_u32.c
@@ -324,7 +323,7 @@ if(QUANTIVA_BUILD_TESTS)
       pc_cpx_rotate_q=quantiva_cpx_rotate_q
       pc_cpx_sub_q=quantiva_cpx_sub_q
       pc_cpx_symbol_slicer_q=quantiva_cpx_symbol_slicer_q
-      pc_ctz_u64=quantiva_ctz_u64
+      pc_ctz_u64=quantiva_test_ctz_u64
       pc_cubic_hermite_monotone_q=quantiva_cubic_hermite_monotone_q
       pc_decimal_error=quantiva_decimal_error
       pc_decimal_is_power10_u32=quantiva_decimal_is_power10_u32
@@ -486,6 +485,9 @@ if(QUANTIVA_BUILD_TESTS)
       endif()
       if(relative_test MATCHES "^0592_q-hard-sigmoid/tests/.*[.]c$")
         target_sources(${test_target} PRIVATE tests/oracle_support/q_div_round_even_compat.c)
+      endif()
+      if(relative_test MATCHES "^4326_q-decimal-places/tests/.*[.]c$")
+        target_sources(${test_target} PRIVATE tests/oracle_support/ctz_u64_compat.c)
       endif()
       target_link_libraries(${test_target} PRIVATE Quantiva::Quantiva)
       if(UNIX)
