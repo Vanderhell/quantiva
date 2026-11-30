@@ -53,6 +53,13 @@ signed threshold extremes, rounding ties, overflow rejection and unchanged
 outputs. The final source passed targeted strict GCC 16.1 C99 Release and
 Debug CTest (1/1 each). The suite was not rerun in full after this addition.
 
+`tests/cpx_clamp_mag_q_differential.c` checks 100,000 fixed-seed full-range
+complex inputs and boundary magnitudes against a `sqrtl`-based independent
+reference, corrected with integer square comparisons. It also checks in-place
+operation and NULL-input output preservation. Strict GCC 16.1 C99 Debug and
+Release each pass the header check and direct test (2/2); no production defect
+was found and the whole test suite was not rerun.
+
 One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and five duplicate support operations, it currently exposes 150 public APIs in 148 headers.
 
 ## Integration checks

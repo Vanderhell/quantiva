@@ -202,7 +202,7 @@ Header: [`include/quantiva/cpx_clamp_mag_q.h`](../include/quantiva/cpx_clamp_mag
 quantiva_cpx_clamp_mag_q(const quantiva_cpx_q *input, uint32_t max_magnitude, quantiva_cpx_q *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: leave an input unchanged when its exact integer norm is within `max_magnitude`; otherwise scale each component by `max_magnitude / ceil(sqrt(real²+imag²))` and truncate toward zero. This conservative rescale keeps the output within the requested magnitude. NULL pointers fail without writing; in-place input/output is supported. Direct test: `tests/cpx_clamp_mag_q_differential.c` (100,000 fixed-seed cases versus an independent `sqrtl`/checked integer-root reference, plus boundary and alias vectors).
 
 ### `quantiva_cpx_conj_q`
 
