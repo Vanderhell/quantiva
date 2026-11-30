@@ -14,6 +14,11 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release.
 
 ## Current local results
 
+The 144 original module packages (559 files) are preserved under
+`tests/oracle/legacy_modules/`; the exact archive is also stored in PrimitiveCore.
+CMake archived-test targets now read from this test-only path and exclude these
+sources from the production library and installation.
+
 The current tree has been configured, built and executed with GCC 16.1.0 (MinGW-w64 UCRT), Clang 22.1.8 (Windows GNU target), and MSVC 19.42.34444, with strict target warnings and archived oracle tests enabled. GCC and Clang Debug/Release each passed all **412/412** registered CTest entries; MSVC Debug/Release each passed **395/395**. MSVC omits 17 optional test executables requiring `__int128`, unsupported by that compiler. The `q_hypot2` differential test is included. Making the generic bit-count operation private reduced the public API/header and direct-coverage inventory by one; CTest count stayed constant because one header-smoke test was removed while the `q_hypot2` differential test was added.
 
 Current full-suite matrix for the 156-function public surface, with strict target warnings enabled:

@@ -21,6 +21,8 @@
 
 ## Current validation
 
+- Preserved 144 original module packages (559 files) under `tests/oracle/legacy_modules/` and hash-matched the internal archive. CMake oracle-test wiring uses the test-only location. No production implementation changed during relocation.
+
 - GCC 16.1.0 Debug/Release on the current source revision: PASS, 412/412 each, including archived oracle tests.
 - Clang 22.1.8 Windows GNU target Debug/Release: PASS, 412/412 each on the current source revision.
 - MSVC 19.42.34444 Debug/Release: PASS, 395/395 each on the current source revision. Seventeen optional `__int128` oracle programs are not available in this compiler configuration.
@@ -31,7 +33,7 @@
 ## Open items
 
 - Review and complete precise normative contracts for each API; do not infer ranges, rounding, aliasing, or failure-output guarantees from names alone.
-- Preserve and independently revalidate every original oracle after legacy module packages and migration snapshots are moved out of the product tree. The current CMake suite executes compatible preserved oracle tests, but package/provenance cleanup is not complete.
+- Reconcile the 144 preserved package records against successful candidates and verify each legacy oracle's semantic mapping to the current public API. Relocation preserves files; it does not prove each test's independence or correctness.
 - Run sanitizer jobs and verify the actual remote workflow on the final commit.
 - Perform current-revision authorized ESP32-S3 testing and isolated performance/footprint measurements when available.
 - Complete cross-library integration, symbol and target-collision checks for the complete collection.

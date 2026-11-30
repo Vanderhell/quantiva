@@ -4,7 +4,10 @@ Quantiva is built as a C99 static library from an explicit source list. The publ
 
 The CMake target is `Quantiva::Quantiva`. Tests, archived oracle programs, and examples are opt-in and are not built by a default dependency build. Installation exports a `QuantivaConfig.cmake` package for `find_package(Quantiva CONFIG REQUIRED)`. A consumer may alternatively use `add_subdirectory()` or compile selected C files directly with the public include directory.
 
-The current repository still retains migrated module test/source packages and legacy-name compatibility material to keep the original oracle suite executable during transition. These are not installed as public headers or linked into the production target. Their removal from the product working tree is not yet complete; original test/provenance preservation must be verified first.
+`tests/oracle/legacy_modules/` retains the original module source and oracle
+packages for optional testing. CMake reads the preserved tests from this
+test-only path; the archive is excluded from production and installation. An
+exact internal copy is retained in PrimitiveCore.
 
 No operating-system services, heap allocation, or third-party libraries are required by the production target. Individual operations still have distinct input ranges, stack requirements, and helper dependencies; consult the public header and implementation before selecting an operation for a constrained target.
 
