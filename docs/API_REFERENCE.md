@@ -122,7 +122,7 @@ Header: [`include/quantiva/cap_from_charge_time_q.h`](../include/quantiva/cap_fr
 quantiva_cap_from_charge_time_q(uint32_t current_uA, uint32_t elapsed_us, uint32_t delta_voltage_mV, uint64_t *capacitance_nF);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: estimates capacitance in nF as `current_uA * elapsed_us / delta_voltage_mV`, nearest integer with ties to even. The full uint32 product fits uint64. A zero voltage delta or NULL output fails unchanged. Direct test: `tests/sensor_metric_differential.c`, 100,000 fixed-seed cases plus maximum product and rounding ties.
 
 ### `quantiva_cap_proximity_score_q`
 
@@ -132,7 +132,7 @@ Header: [`include/quantiva/cap_proximity_score_q.h`](../include/quantiva/cap_pro
 quantiva_cap_proximity_score_q(int32_t touch_delta, int32_t detect_threshold, int32_t full_contact_threshold, uint32_t *score_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: clamps touch delta to a Q16.16 score in `[0,65536]` between strictly increasing signed thresholds; interior points are linearly mapped and rounded nearest-even. Invalid thresholds or NULL output fail unchanged. Direct test: `tests/sensor_metric_differential.c`, 100,000 fixed-seed cases plus full `int32_t` threshold span.
 
 ### `quantiva_charge_balance_need_q`
 
@@ -162,7 +162,7 @@ Header: [`include/quantiva/compress_savings_q.h`](../include/quantiva/compress_s
 quantiva_compress_savings_q(uint32_t original_bytes, uint32_t compressed_bytes, int32_t *savings_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns signed Q16.16 `(original_bytes-compressed_bytes)/original_bytes`, with nearest-even rounding. `original_bytes` must be nonzero; values outside `int32_t` representation are rejected and output is unchanged on failure. Direct test: `tests/sensor_metric_differential.c`, 100,000 fixed-seed cases and representation boundaries.
 
 ### `quantiva_constant_accel_predict_q`
 
@@ -172,7 +172,7 @@ Header: [`include/quantiva/constant_accel_predict_q.h`](../include/quantiva/cons
 quantiva_constant_accel_predict_q(int32_t position_q16_16, int32_t velocity_q16_16_per_s, int32_t acceleration_q16_16_per_s2, uint32_t dt_us, int32_t *predicted_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: predicts Q16.16 position as current position plus separately nearest-even-rounded velocity and half-acceleration displacement terms. `dt_us` must be at most 65,535; result overflow or NULL output fails without changing output. Direct test: `tests/sensor_metric_differential.c`, 100,000 fixed-seed moderate-range cases and boundary/error checks. The time limit bounds each input product; it does not claim model accuracy for a physical system.
 
 ### `quantiva_control_output_clamp_i32`
 

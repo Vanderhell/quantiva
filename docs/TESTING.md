@@ -45,6 +45,14 @@ cases per operation, independent widened or long-double references, and
 source passed as a targeted GCC 16.1 strict C99 Release CTest (1/1) and Debug
 CTest (1/1). A full-suite run is not claimed for this last test-only revision.
 
+`tests/sensor_metric_differential.c` checks capacitance estimation,
+capacitive-proximity scaling, compression savings, and constant-acceleration
+prediction with 100,000 fixed-seed cases per API. Long-double references cover
+representable random domains; explicit vectors cover maximum uint32 products,
+signed threshold extremes, rounding ties, overflow rejection and unchanged
+outputs. The final source passed targeted strict GCC 16.1 C99 Release and
+Debug CTest (1/1 each). The suite was not rerun in full after this addition.
+
 One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and five duplicate support operations, it currently exposes 150 public APIs in 148 headers.
 
 ## Integration checks
