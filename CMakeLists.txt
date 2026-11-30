@@ -15,7 +15,6 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 set(QUANTIVA_SOURCES
     src/aabb3_expand_i32.c
-    src/abs_i64_safe_u64.c
     src/altitude_pressure_hint_q.c
     src/approx_convexity_check_q.c
     src/approx_max_error_q.c
@@ -287,7 +286,6 @@ if(QUANTIVA_BUILD_TESTS)
       RM_ROOT_SECANT_BOUNDED_Q_ROOT_AT_LO=QUANTIVA_ROOT_SECANT_BOUNDED_Q_ROOT_AT_LO
       RM_ROOT_SECANT_BOUNDED_Q_SECANT_POINT=QUANTIVA_ROOT_SECANT_BOUNDED_Q_SECANT_POINT
       pc_aabb3_expand_i32=quantiva_aabb3_expand_i32
-      pc_abs_i64_safe_u64=quantiva_abs_i64_safe_u64
       pc_altitude_pressure_hint_q=quantiva_altitude_pressure_hint_q
       pc_approx_convexity_check_q=quantiva_approx_convexity_check_q
       pc_approx_max_error_q=quantiva_approx_max_error_q

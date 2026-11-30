@@ -2,10 +2,10 @@
 
 ## Inventory
 
-- Public callable APIs with matching implementation: **154**.
-- Public headers under `include/quantiva/`: **151**; several headers declare more than one callable API or define shared value types.
-- The two fewer public operations are Quantiva-only support copies of Quantelis fixed-point primitives, now private; the preserved standalone implementations and semantics in Quantelis remain unchanged.
-- Direct test-call inventory: **154/154** implemented public APIs are represented in enabled test sources. This is syntactic direct-call coverage and does not certify complete semantic coverage.
+- Public callable APIs with matching implementation: **153**.
+- Public headers under `include/quantiva/`: **150**; several headers declare more than one callable API or define shared value types.
+- Three standalone duplicates were removed from Quantiva's public surface: Q multiply-round and Q-to-integer rounding are owned by Quantelis, while safe absolute magnitude is owned by Claudaris. The safe-magnitude operation is now computed privately over the actual int32 endpoint domain of its only caller.
+- Direct test-call inventory: **153/153** implemented public APIs are represented in enabled test sources. This is syntactic direct-call coverage and does not certify complete semantic coverage.
 - One legacy declaration had no definition, no direct callers, and no executable test. It was excluded from the product API rather than inventing an implementation.
 
 ## Completed in this pass
@@ -23,9 +23,9 @@
 
 - Preserved 144 original module packages (559 files) under `tests/oracle/legacy_modules/` and hash-matched the internal archive. CMake oracle-test wiring uses the test-only location. No production implementation changed during relocation.
 
-- GCC 16.1.0 strict C99 Debug/Release on the 154-API revision: PASS, 410/410 each, including archived oracle tests.
-- Clang 22.1.8 Windows GNU target Debug/Release on the 154-API revision: PASS, 410/410 each.
-- MSVC 19.42.34444 strict Debug/Release on the 154-API revision: PASS, 393/393 each. Seventeen optional `__int128` oracle programs are unavailable in this compiler configuration.
+- GCC 16.1.0 strict C99 Debug/Release on the 153-API revision: PASS, 409/409 each, including archived oracle tests.
+- Clang 22.1.8 Windows GNU target Debug/Release on the 153-API revision: PASS, 409/409 each.
+- MSVC 19.42.34444 strict Debug/Release on the 153-API revision: PASS, 392/392 each. Seventeen optional `__int128` oracle programs are unavailable in this compiler configuration.
 - ASan and UBSan: NOT RUN locally; available Windows compiler/runtime combinations did not provide a usable runtime. Remote Actions run 45823526283 also did not start any test steps because of the account billing/spending-limit restriction. See `TESTING.md`.
 - Current ESP32-S3 source/API validation: **HW NOT VERIFIED**.
 - Per-operation performance and isolated library memory: **NOT MEASURED**.
@@ -45,6 +45,6 @@ Quantiva's namespaced implementation and host build integration are substantiall
 
 ## Ownership follow-up
 
-`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex and Quantiva used it only as a support helper for the two bit autocorrelation operations. The original bit-twiddling arithmetic is unchanged and now lives as a private `static inline` helper in `src/internal/bitset_count_ones_u32.h`. The autocorrelation operations remain public and retain their existing behavior. The two fixed-point helpers `quantiva_q_mul_round_even` and `quantiva_q_to_i32_round` were likewise removed from the public API: their standalone operations belong to Quantelis and Quantiva used them only inside its Kalman covariance update and Q format conversion. Their arithmetic remains unchanged in `src/internal/q_arithmetic_support.h`. Quantiva's pre-release public API count is 154 after these ownership cleanups.
+`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex and Quantiva used it only as a support helper for the two bit autocorrelation operations. Its original arithmetic remains private in `src/internal/bitset_count_ones_u32.h`. The fixed-point helpers `quantiva_q_mul_round_even` and `quantiva_q_to_i32_round` belong to Quantelis and Quantiva used them only inside Kalman covariance update and Q format conversion; unchanged calculations remain private in `src/internal/q_arithmetic_support.h`. The generic safe-magnitude copy belonged to Claudaris and was used only for int32 endpoint comparisons, so the one caller now computes the exact widened magnitudes directly. The current pre-release Quantiva API count is 153.
 
-The current installed surface contains 151 headers and 154 callable functions. GCC, Clang, and MSVC Debug/Release have each passed their full current-source suites. Sanitizers have not been rerun on this revision; remote Actions have previously been blocked before job steps by the GitHub account spending restriction.
+The current installed surface contains 150 headers and 153 callable functions. GCC, Clang, and MSVC Debug/Release have each passed their full current-source suites. Sanitizers have not been rerun on this revision; remote Actions have previously been blocked before job steps by the GitHub account spending restriction.

@@ -19,24 +19,24 @@ The 144 original module packages (559 files) are preserved under
 CMake archived-test targets now read from this test-only path and exclude these
 sources from the production library and installation.
 
-The prior tree had 156 public functions in 153 headers. Quantiva's Q multiply-round and Q-to-integer helpers have now been moved to private support because their only Quantiva callers are the Kalman covariance update and Q format conversion; the standalone mathematical operations belong to Quantelis. The public surface is now 154 functions in 151 headers. The preserved archived leaky-ReLU oracle uses a test-only bridge to exercise the same private arithmetic.
+The prior tree had 156 public functions in 153 headers. Quantiva's Q multiply-round and Q-to-integer helpers were moved to private support because their callers are the Kalman covariance update and Q format conversion; the standalone operations belong to Quantelis. The generic safe-magnitude function was also removed because its only Quantiva caller needed magnitude of int32 values, which it now computes with an explicit int64 widening step; the general operation belongs to Claudaris. The current public surface is 153 functions in 150 headers. The preserved archived leaky-ReLU oracle uses a test-only bridge for the private Q multiplication.
 
-Current revision results: GCC 16.1.0 strict C99 Debug and Release **PASS, 410/410 each**; Clang 22.1.8 Windows GNU strict Debug and Release **PASS, 410/410 each**; MSVC 19.42.34444 strict Debug and Release **PASS, 393/393 each**. MSVC does not support 17 optional `__int128` oracles.
+Current revision results: GCC 16.1.0 strict C99 Debug and Release **PASS, 409/409 each**; Clang 22.1.8 Windows GNU strict Debug and Release **PASS, 409/409 each**; MSVC 19.42.34444 strict Debug and Release **PASS, 392/392 each**. MSVC does not support 17 optional `__int128` oracles.
 
-Current full-suite matrix for the 154-function public surface, with strict target warnings enabled:
+Current full-suite matrix for the 153-function public surface, with strict target warnings enabled:
 
 | Toolchain | Configuration | CTest result | Notes |
 |---|---|---:|---|
-| GCC 16.1.0 (MinGW-w64 UCRT) | Debug | PASS, 410/410 | Current source revision; `__int128` oracle tests enabled |
-| GCC 16.1.0 (MinGW-w64 UCRT) | Release | PASS, 410/410 | Current source revision; Release checks remain active |
-| Clang 22.1.8, Windows GNU target | Debug | PASS, 410/410 | Current source revision; `__int128` oracle tests enabled |
-| Clang 22.1.8, Windows GNU target | Release | PASS, 410/410 | Current source revision; Release checks remain active |
-| MSVC 19.42.34444 | Debug | PASS, 393/393 | Current source revision; 17 optional `__int128` oracle programs skipped by compiler capability check |
-| MSVC 19.42.34444 | Release | PASS, 393/393 | Current source revision; same optional-test limitation |
+| GCC 16.1.0 (MinGW-w64 UCRT) | Debug | PASS, 409/409 | Current source revision; `__int128` oracle tests enabled |
+| GCC 16.1.0 (MinGW-w64 UCRT) | Release | PASS, 409/409 | Current source revision; Release checks remain active |
+| Clang 22.1.8, Windows GNU target | Debug | PASS, 409/409 | Current source revision; `__int128` oracle tests enabled |
+| Clang 22.1.8, Windows GNU target | Release | PASS, 409/409 | Current source revision; Release checks remain active |
+| MSVC 19.42.34444 | Debug | PASS, 392/392 | Current source revision; 17 optional `__int128` oracle programs skipped by compiler capability check |
+| MSVC 19.42.34444 | Release | PASS, 392/392 | Current source revision; same optional-test limitation |
 
-The suite includes 151 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 154/154 current APIs, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
+The suite includes 150 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 153/153 current APIs, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
 
-One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and two duplicate Q arithmetic support operations, it currently exposes 154 public APIs in 151 headers.
+One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and three duplicate support operations, it currently exposes 153 public APIs in 150 headers.
 
 ## Integration checks
 
@@ -54,7 +54,7 @@ One prior declaration had no implementation and no test or module use. It was no
 
 ## Hardware
 
-**HW NOT VERIFIED** for the current namespaced source revision. No current 154-API hardware run or per-operation timing was performed. Historical module-level records do not establish full current API hardware coverage.
+**HW NOT VERIFIED** for the current namespaced source revision. No current 153-API hardware run or per-operation timing was performed. Historical module-level records do not establish full current API hardware coverage.
 
 
 ## Public ownership cleanup

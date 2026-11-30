@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 154 callable functions in 151 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
+Quantiva exposes 153 callable functions in 150 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
 
 ## API index
 
@@ -10,16 +10,6 @@ Header: [`include/quantiva/aabb3_expand_i32.h`](../include/quantiva/aabb3_expand
 
 ```c
 quantiva_aabb3_expand_i32(int32_t x0,int32_t y0,int32_t z0, int32_t x1,int32_t y1,int32_t z1,uint32_t amount, int32_t out[6]);
-```
-
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
-
-### `quantiva_abs_i64_safe_u64`
-
-Header: [`include/quantiva/abs_i64_safe_u64.h`](../include/quantiva/abs_i64_safe_u64.h)
-
-```c
-quantiva_abs_i64_safe_u64(int64_t value);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.

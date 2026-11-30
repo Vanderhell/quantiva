@@ -1,4 +1,3 @@
-#include <quantiva/abs_i64_safe_u64.h>
 #include <quantiva/altitude_pressure_hint_q.h>
 #include <quantiva/approx_convexity_check_q.h>
 #include <quantiva/approx_max_error_q.h>
@@ -50,7 +49,6 @@ int main(void)
     int16_t temperature = 99;
     int64_t margin = 99, ratio = 99, ppm = 99;
 
-    CHECK(quantiva_abs_i64_safe_u64(INT64_MIN) == UINT64_C(0x8000000000000000));
     CHECK(quantiva_altitude_pressure_hint_q(0, &value) && value == 101325u);
     CHECK(!quantiva_altitude_pressure_hint_q(11000001u, &value));
     CHECK(quantiva_approx_convexity_check_q(monotone, 3u));
