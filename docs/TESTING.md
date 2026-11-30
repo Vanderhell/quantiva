@@ -19,20 +19,20 @@ The 144 original module packages (559 files) are preserved under
 CMake archived-test targets now read from this test-only path and exclude these
 sources from the production library and installation.
 
-The current tree has 151 public functions in 148 headers. Quantiva internalized five cross-library support operations: Q multiply-round and Q-to-integer conversion (owned by Quantelis), safe magnitude (owned by Claudaris), Q division-round-even (owned by Quantelis), and trailing-zero count (owned by Binavex). The generic bit-count support operation was also made private. The private Q divide helper is used only by `q_hard_sigmoid_q16`; archived tests retain test-only bridges. Trailing-zero count is private to `q_decimal_places`; archived tests retain a compatibility bridge with an independent loop oracle. A new direct differential test checks decimal-place counts against an independent reference over boundaries and 100,000 fixed-seed values.
+The current tree has 151 public functions in 148 headers. Quantiva internalized five cross-library support operations: Q multiply-round and Q-to-integer conversion (owned by Quantelis), safe magnitude (owned by Claudaris), Q division-round-even (owned by Quantelis), and trailing-zero count (owned by Binavex). The generic bit-count support operation was also made private. The private Q divide helper is used only by `q_hard_sigmoid_q16`; archived tests retain test-only bridges. Trailing-zero count is private to `q_decimal_places`; archived tests retain a compatibility bridge with an independent loop oracle. Direct differential tests cover decimal-place counts and signed ratio interpolation against independent exact references; each includes edge boundaries and 100,000 fixed-seed cases. The ratio interpolation test also verifies convex bounds, symmetry and output preservation on invalid input.
 
-Current local source results: GCC 16.1.0 strict C99 Debug/Release **PASS, 408/408 each**; Clang 22.1.8 Windows GNU strict Debug/Release **PASS, 408/408 each**; MSVC 19.42.34444 strict Debug/Release **PASS, 391/391 each**. MSVC does not support 17 optional `__int128` oracle programs.
+Current local source results: GCC 16.1.0 strict C99 Debug/Release **PASS, 409/409 each**; Clang 22.1.8 Windows GNU strict Debug/Release **PASS, 409/409 each**; MSVC 19.42.34444 strict Debug/Release **PASS, 392/392 each**. MSVC does not support 17 optional `__int128` oracle programs.
 
 Current full-suite matrix for the 151-function public surface, with strict target warnings enabled:
 
 | Toolchain | Configuration | CTest result | Notes |
 |---|---|---:|---|
-| GCC 16.1.0 (MinGW-w64 UCRT) | Debug | PASS, 408/408 | Local uncommitted source revision; `__int128` oracle tests enabled |
-| GCC 16.1.0 (MinGW-w64 UCRT) | Release | PASS, 408/408 | Local uncommitted source revision; Release checks remain active |
-| Clang 22.1.8, Windows GNU target | Debug | PASS, 408/408 | Local uncommitted source revision; `__int128` oracle tests enabled |
-| Clang 22.1.8, Windows GNU target | Release | PASS, 408/408 | Local uncommitted source revision; Release checks remain active |
-| MSVC 19.42.34444 | Debug | PASS, 391/391 | Local uncommitted source revision; 17 optional `__int128` oracle programs skipped by compiler capability check |
-| MSVC 19.42.34444 | Release | PASS, 391/391 | Local uncommitted source revision; same optional-test limitation |
+| GCC 16.1.0 (MinGW-w64 UCRT) | Debug | PASS, 409/409 | Current local source revision; `__int128` oracle tests enabled |
+| GCC 16.1.0 (MinGW-w64 UCRT) | Release | PASS, 409/409 | Current local source revision; Release checks remain active |
+| Clang 22.1.8, Windows GNU target | Debug | PASS, 409/409 | Current local source revision; `__int128` oracle tests enabled |
+| Clang 22.1.8, Windows GNU target | Release | PASS, 409/409 | Current local source revision; Release checks remain active |
+| MSVC 19.42.34444 | Debug | PASS, 392/392 | Current local source revision; 17 optional `__int128` oracle programs skipped by compiler capability check |
+| MSVC 19.42.34444 | Release | PASS, 392/392 | Current local source revision; same optional-test limitation |
 
 The suite includes 148 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 151/151 current APIs, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
 
@@ -49,10 +49,10 @@ One prior declaration had no implementation and no test or module use. It was no
 
 ## Sanitizers
 
-- AddressSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, current source suite **PASS 408/408**.
-- UndefinedBehaviorSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, `-fno-sanitize-recover=all`, current source suite **PASS 408/408**.
+- AddressSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, current source suite **PASS 409/409**.
+- UndefinedBehaviorSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, `-fno-sanitize-recover=all`, current source suite **PASS 409/409**.
 - The Windows GCC distribution does not provide `libasan` or `libubsan`; those configurations were run in WSL instead. Test executables on Unix link `m` where archived/test oracle sources require math-library symbols; the production static target has no `libm` dependency.
-- For implementation commit `729afb7ce3240ede451963fb3a6a577c6e53a7e8`, GitHub Actions run [46424509130](https://github.com/Vanderhell/quantiva/actions/runs/46424509130) concluded failure across all eight jobs. GitHub reports `runner_id=0`, no runner names, zero steps, and no logs for every job. Thus the workflow was triggered but no CI job actually executed; remote CI is **NOT VERIFIED**. Local test results above are separate evidence.
+- For prior pushed commit `450a60a6ff697cefd78fa68265b1cb34808dd5c0`, GitHub Actions run [46424698138](https://github.com/Vanderhell/quantiva/actions/runs/46424698138) concluded failure across all eight jobs. GitHub reports `runner_id=0`, no runner names, zero steps, and no logs for every job. Thus no CI job actually executed. The local ratio-interpolation test update is not yet remotely verified; local results above are separate evidence.
 
 ## Hardware
 
