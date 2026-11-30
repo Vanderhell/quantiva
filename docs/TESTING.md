@@ -62,3 +62,5 @@ One prior declaration had no implementation and no test or module use. It was no
 ## Public ownership cleanup
 
 The bit-count implementation is private supporting code used by `bit_autocorr1_q` and `bit_autocorr2_q`. Q multiply-round and Q-to-integer routines are private; their primary standalone operations belong to Quantelis. Q division-round-even is private to hard sigmoid and belongs primarily to Quantelis. Trailing-zero count is private to decimal-place conversion and belongs primarily to Binavex. The current-source host and sanitizer matrices above pass.
+
+`tests/range_expand_differential.c` directly validates `quantiva_range_expand_i32` over boundary combinations and 100,000 fixed-seed inputs. Its independent oracle evaluates the mathematical endpoints in `int64_t`; checks cover successful results, invalid bounds, overflow, NULL/aliased output pointers, and output preservation. The targeted GCC 16.1 Release CTest passed 1/1. This targeted result does not change the prior full-suite matrix counts.
