@@ -1,4 +1,4 @@
-# Quantiva Testing
+﻿# Quantiva Testing
 
 ## Reproducible host checks
 
@@ -21,20 +21,20 @@ sources from the production library and installation.
 
 The current tree has 151 public functions in 148 headers. Quantiva internalized five cross-library support operations: Q multiply-round and Q-to-integer conversion (owned by Quantelis), safe magnitude (owned by Claudaris), Q division-round-even (owned by Quantelis), and trailing-zero count (owned by Binavex). The generic bit-count support operation was also made private. The private Q divide helper is used only by `q_hard_sigmoid_q16`; archived tests retain test-only bridges. Trailing-zero count is private to `q_decimal_places`; archived tests retain a compatibility bridge with an independent loop oracle. Direct differential tests cover decimal-place counts and signed ratio interpolation against independent exact references; each includes edge boundaries and 100,000 fixed-seed cases. The ratio interpolation test also verifies convex bounds, symmetry and output preservation on invalid input.
 
-Current local source results: GCC 16.1.0 strict C99 Debug/Release **PASS, 409/409 each**; Clang 22.1.8 Windows GNU strict Debug/Release **PASS, 409/409 each**; MSVC 19.42.34444 strict Debug/Release **PASS, 392/392 each**. MSVC does not support 17 optional `__int128` oracle programs.
+Full matrix recorded before commit `60cd991` (409 tests): GCC 16.1.0 strict C99 Debug/Release **PASS, 409/409 each**; Clang 22.1.8 Windows GNU strict Debug/Release **PASS, 409/409 each**; MSVC 19.42.34444 strict Debug/Release **PASS, 392/392 each**. MSVC does not support 17 optional `__int128` oracle programs.
 
-Current full-suite matrix for the 151-function public surface, with strict target warnings enabled:
+Previously recorded full-suite matrix for the 151-function public surface at commit `4af60d9`, with strict target warnings enabled:
 
 | Toolchain | Configuration | CTest result | Notes |
 |---|---|---:|---|
-| GCC 16.1.0 (MinGW-w64 UCRT) | Debug | PASS, 409/409 | Current local source revision; `__int128` oracle tests enabled |
-| GCC 16.1.0 (MinGW-w64 UCRT) | Release | PASS, 409/409 | Current local source revision; Release checks remain active |
-| Clang 22.1.8, Windows GNU target | Debug | PASS, 409/409 | Current local source revision; `__int128` oracle tests enabled |
-| Clang 22.1.8, Windows GNU target | Release | PASS, 409/409 | Current local source revision; Release checks remain active |
+| GCC 16.1.0 (MinGW-w64 UCRT) | Debug | PASS, 409/409 | 4af60d9 revision; `__int128` oracle tests enabled |
+| GCC 16.1.0 (MinGW-w64 UCRT) | Release | PASS, 409/409 | 4af60d9 revision; Release checks remain active |
+| Clang 22.1.8, Windows GNU target | Debug | PASS, 409/409 | 4af60d9 revision; `__int128` oracle tests enabled |
+| Clang 22.1.8, Windows GNU target | Release | PASS, 409/409 | 4af60d9 revision; Release checks remain active |
 | MSVC 19.42.34444 | Debug | PASS, 392/392 | Current local source revision; 17 optional `__int128` oracle programs skipped by compiler capability check |
 | MSVC 19.42.34444 | Release | PASS, 392/392 | Current local source revision; same optional-test limitation |
 
-The suite includes 148 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 151/151 current APIs, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
+At the earlier 4af60d9 revision, the suite included 148 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 151/151 current APIs, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
 
 One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and five duplicate support operations, it currently exposes 151 public APIs in 148 headers.
 
@@ -49,8 +49,8 @@ One prior declaration had no implementation and no test or module use. It was no
 
 ## Sanitizers
 
-- AddressSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, current source suite **PASS 409/409**.
-- UndefinedBehaviorSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, `-fno-sanitize-recover=all`, current source suite **PASS 409/409**.
+- AddressSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, 4af60d9 revision **PASS 409/409**; not rerun after commit 60cd991.
+- UndefinedBehaviorSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, `-fno-sanitize-recover=all`, 4af60d9 revision **PASS 409/409**; not rerun after commit 60cd991.
 - The Windows GCC distribution does not provide `libasan` or `libubsan`; those configurations were run in WSL instead. Test executables on Unix link `m` where archived/test oracle sources require math-library symbols; the production static target has no `libm` dependency.
 - For test commit `cd1866e054f526d2b980ac0c56a017f974fd9e9f`, GitHub Actions run [46428695575](https://github.com/Vanderhell/quantiva/actions/runs/46428695575) concluded failure across all eight jobs. GitHub reports `runner_id=0`, no runner names, zero steps, and no logs for every job. Thus no CI job actually executed; remote validation is **NOT VERIFIED**. The complete local matrix above is separate evidence.
 
@@ -64,3 +64,10 @@ One prior declaration had no implementation and no test or module use. It was no
 The bit-count implementation is private supporting code used by `bit_autocorr1_q` and `bit_autocorr2_q`. Q multiply-round and Q-to-integer routines are private; their primary standalone operations belong to Quantelis. Q division-round-even is private to hard sigmoid and belongs primarily to Quantelis. Trailing-zero count is private to decimal-place conversion and belongs primarily to Binavex. The current-source host and sanitizer matrices above pass.
 
 `tests/range_expand_differential.c` directly validates `quantiva_range_expand_i32` over boundary combinations and 100,000 fixed-seed inputs. Its independent oracle evaluates the mathematical endpoints in `int64_t`; checks cover successful results, invalid bounds, overflow, NULL/aliased output pointers, and output preservation. The targeted GCC 16.1 Release CTest passed 1/1. This targeted result does not change the prior full-suite matrix counts.
+
+
+## Verification after range expansion test
+
+For commit 60cd9919c16ca59e14aa0d112acf2a05a63f4596, GCC 16.1.0 MinGW UCRT Release with strict warnings built and ran the complete enabled CTest suite: **PASS 410/410** (68.32 seconds). This is the only full host configuration rerun after adding the new test. GitHub Actions run [46432962703](https://github.com/Vanderhell/quantiva/actions/runs/46432962703) failed all eight jobs before any steps were executed; remote CI is **NOT VERIFIED**. Debug, Clang, MSVC, ASan, and UBSan for commit 60cd991 remain NOT RUN.
+
+
