@@ -14,9 +14,9 @@ Use `-DCMAKE_BUILD_TYPE=Release` in a separate build directory for Release.
 
 ## Current local results
 
-The current tree has been configured, built and executed with GCC 16.1.0 (MinGW-w64 UCRT), strict target warnings, archived oracle tests enabled, in Debug and Release. Each configuration passed all **412/412** registered CTest entries. The direct `q_hypot2` differential test is included. The bit-count support operation was made private without changing its arithmetic; this reduced the API/header/test inventory by one while retaining the same number of registered CTest entries.
+The current tree has been configured, built and executed with GCC 16.1.0 (MinGW-w64 UCRT), Clang 22.1.8 (Windows GNU target), and MSVC 19.42.34444, with strict target warnings and archived oracle tests enabled. GCC and Clang Debug/Release each passed all **412/412** registered CTest entries; MSVC Debug/Release each passed **395/395**. MSVC omits 17 optional test executables requiring `__int128`, unsupported by that compiler. The `q_hypot2` differential test is included. Making the generic bit-count operation private reduced the public API/header and direct-coverage inventory by one; CTest count stayed constant because one header-smoke test was removed while the `q_hypot2` differential test was added.
 
-Current full-suite matrix for the 155-function public surface, with strict target warnings enabled:
+Current full-suite matrix for the 156-function public surface, with strict target warnings enabled:
 
 | Toolchain | Configuration | CTest result | Notes |
 |---|---|---:|---|
@@ -27,9 +27,9 @@ Current full-suite matrix for the 155-function public surface, with strict targe
 | MSVC 19.42.34444 | Debug | PASS, 395/395 | Current source revision; 17 optional `__int128` oracle programs skipped by compiler capability check |
 | MSVC 19.42.34444 | Release | PASS, 395/395 | Current source revision; same optional-test limitation |
 
-The suite includes 152 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. Direct-call coverage is 155/155 current public functions. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness. The additional `tests/direct_coverage_gaps.c` provides deterministic expected-value checks for APIs that previously had no located direct test call.
+The suite includes 153 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. Direct-call coverage is 156/156 current public functions. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness. The additional `tests/direct_coverage_gaps.c` provides deterministic expected-value checks for APIs that previously had no located direct test call.
 
-One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva had 156 implemented callable functions before the generic bit-count primitive was moved to private support; it currently exposes 155 public APIs in 152 headers.
+One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva had 157 implemented callable functions before the generic bit-count primitive was moved to private support; it currently exposes 156 public APIs in 153 headers.
 
 ## Integration checks
 
@@ -47,7 +47,7 @@ One prior declaration had no implementation and no test or module use. It was no
 
 ## Hardware
 
-**HW NOT VERIFIED** for the current namespaced source revision. No current 155-API hardware run or per-operation timing was performed. A historical test-suite marker is described separately in `PERFORMANCE.md` and does not establish API-level hardware coverage.
+**HW NOT VERIFIED** for the current namespaced source revision. No current 156-API hardware run or per-operation timing was performed. A historical test-suite marker is described separately in `PERFORMANCE.md` and does not establish API-level hardware coverage.
 
 
 ## Public ownership cleanup on current source

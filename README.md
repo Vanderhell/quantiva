@@ -45,7 +45,7 @@ For direct source integration, include the selected `<quantiva/...>` headers and
 
 ## Validation status
 
-The current tree contains 155 public callable functions, each with an enabled direct test. This count reflects direct-call coverage, not complete semantic or branch coverage. GCC 16.1.0 and Clang 22.1.8 strict C99 Debug/Release pass 412/412 CTest entries each; MSVC 19.42 Debug/Release pass 395/395 each (17 optional `__int128` tests are unsupported there). Local ASan/UBSan are not run, current ESP32-S3 verification is **HW NOT VERIFIED**, and per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Quantiva is still under contract and provenance review; this is not a release-readiness claim.
+The current tree contains 156 public callable functions, each with an enabled direct test. This count reflects direct-call coverage, not complete semantic or branch coverage. GCC 16.1.0 and Clang 22.1.8 strict C99 Debug/Release pass 412/412 CTest entries each; MSVC 19.42 Debug/Release pass 395/395 each (17 optional `__int128` tests are unsupported there). Local ASan/UBSan are not run, current ESP32-S3 verification is **HW NOT VERIFIED**, and per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Quantiva is still under contract and provenance review; this is not a release-readiness claim.
 
 See the [API reference](docs/API_REFERENCE.md), [functional guide](docs/FAMILY_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [testing report](docs/TESTING.md), [audit](docs/AUDIT.md), and [performance report](docs/PERFORMANCE.md).
 

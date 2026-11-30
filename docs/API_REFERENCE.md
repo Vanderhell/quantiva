@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 155 callable functions in 152 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
+Quantiva exposes 156 callable functions in 153 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in the adjacent header comments when present; the source implementation and tests define currently verified behavior. Items whose header has no contract comment remain under contract-documentation review and are not given inferred guarantees here.
 
 ## API index
 

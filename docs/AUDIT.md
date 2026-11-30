@@ -2,10 +2,10 @@
 
 ## Inventory
 
-- Public callable APIs with matching implementation: **155**.
-- Public headers under `include/quantiva/`: **152**; several headers declare more than one callable API or define shared value types.
-- Production C translation units in `src/`: **152**.
-- Direct test-call inventory: **155/155** implemented APIs have at least one call in an enabled root or preserved module test source. This is syntactic direct-call coverage and does not certify complete semantic coverage.
+- Public callable APIs with matching implementation: **156**.
+- Public headers under `include/quantiva/`: **153**; several headers declare more than one callable API or define shared value types.
+- Production C translation units in `src/`: **153**.
+- Direct test-call inventory: **156/156** implemented APIs have at least one call in an enabled root or preserved module test source. This is syntactic direct-call coverage and does not certify complete semantic coverage.
 - One legacy declaration had no definition, no direct callers, and no executable test. It was excluded from the product API rather than inventing an implementation.
 
 ## Completed in this pass
@@ -16,7 +16,7 @@
 - Fixed a test-only wrong output-pointer type exposed by MSVC strict compilation; no production arithmetic defect was established by this issue.
 - Removed an unnecessary mandatory C++ compiler requirement from the production-only CMake configuration; C++ is enabled only in the optional test configuration.
 - Repaired four generated public headers whose migration facade left malformed conditional/guard structure; C and C++ header tests now compile.
-- The earlier normalized source-body comparison covered 156 public implementations before the generic bit-count API was internalized. That helper's arithmetic body was retained unchanged as private support. The other 155 public operations were not modified in this pass. This structural comparison is not a proof of mathematical correctness.
+- The earlier normalized source-body comparison predates this ownership change. The bit-count arithmetic body was retained unchanged as private support; no other public production implementation was modified in this pass. This structural comparison is not a proof of mathematical correctness.
 - Installed C and C++ consumers, strict direct-source example, C-only no-tests CMake build, whole-archive link and duplicate namespaced external-symbol scan passed.
 
 ## Current validation
@@ -43,6 +43,6 @@ Quantiva's namespaced implementation and host build integration are substantiall
 
 ## Ownership follow-up
 
-`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex and Quantiva used it only as a support helper for the two bit autocorrelation operations. The original bit-twiddling arithmetic is unchanged and now lives as a private `static inline` helper in `src/internal/bitset_count_ones_u32.h`. The autocorrelation operations remain public and retain their existing behavior. Quantiva's pre-release public API count is 155 after this change.
+`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex and Quantiva used it only as a support helper for the two bit autocorrelation operations. The original bit-twiddling arithmetic is unchanged and now lives as a private `static inline` helper in `src/internal/bitset_count_ones_u32.h`. The autocorrelation operations remain public and retain their existing behavior. Quantiva's pre-release public API count is 156 after this change.
 
-The current installed surface contains 152 headers and 155 callable functions. GCC and Clang Debug/Release each pass 412/412 CTest entries after helper internalization. MSVC Debug/Release each pass 395/395; its optional 128-bit oracle subset is unsupported. ASan/UBSan remain unrun locally; remote Actions currently cannot execute due the account spending restriction.
+The current installed surface contains 153 headers and 156 callable functions. GCC and Clang Debug/Release each pass 412/412 CTest entries after helper internalization. MSVC Debug/Release each pass 395/395; its optional 128-bit oracle subset is unsupported. ASan/UBSan remain unrun locally; remote Actions currently cannot execute due the account spending restriction.
