@@ -32,7 +32,7 @@ Header: [`include/quantiva/approx_convexity_check_q.h`](../include/quantiva/appr
 quantiva_approx_convexity_check_q(const int32_t *values, size_t count);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: tests discrete convexity by requiring adjacent first differences to be nondecreasing. Count is limited to 65,536; counts below three are convex. A NULL values pointer is accepted only when count is zero. Direct test: `tests/approx_metrics_differential.c` (100,000 fixed-seed cases).
 
 ### `quantiva_approx_max_error_q`
 
@@ -42,7 +42,7 @@ Header: [`include/quantiva/approx_max_error_q.h`](../include/quantiva/approx_max
 quantiva_approx_max_error_q(const int32_t *reference, const int32_t *approximation, size_t count, uint32_t *max_error);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns the maximum absolute difference between corresponding raw `int32_t` samples. Requires non-NULL arrays/output and count 1..65,536; output remains unchanged on failure. Direct test: `tests/approx_metrics_differential.c` (100,000 fixed-seed cases; independent widened subtraction).
 
 ### `quantiva_approx_merge_error_q`
 
@@ -52,7 +52,7 @@ Header: [`include/quantiva/approx_merge_error_q.h`](../include/quantiva/approx_m
 quantiva_approx_merge_error_q(const uint16_t *x, const int32_t *y, size_t count, quantiva_approx_merge_error_q_result *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: for strictly increasing `uint16_t` x coordinates and 2..256 paired `int32_t` samples, returns the maximum absolute interior-sample deviation from the endpoint chord as an exact rational `numerator / denominator`, where denominator is `x[last]-x[0]`. Requires non-NULL pointers; failure preserves the result. Direct test: `tests/approx_metrics_differential.c` (100,000 fixed-seed cases, checked against an independent long-double chord calculation).
 
 ### `quantiva_approx_relative_error_q`
 
@@ -62,7 +62,7 @@ Header: [`include/quantiva/approx_relative_error_q.h`](../include/quantiva/appro
 quantiva_approx_relative_error_q(const int32_t *reference, const int32_t *approximation, size_t count, quantiva_approx_relative_error_q_result *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns the largest absolute relative error among paired samples as a numerator/denominator ratio. Requires count 1..65,536, non-NULL arrays/output and every reference sample nonzero; failure preserves the result. Ties keep the first maximum. Direct test: `tests/approx_metrics_differential.c` (100,000 fixed-seed cases against long-double ratios).
 
 ### `quantiva_approx_rms_error_q`
 
@@ -72,7 +72,7 @@ Header: [`include/quantiva/approx_rms_error_q.h`](../include/quantiva/approx_rms
 quantiva_approx_rms_error_q(const int16_t *reference, const int16_t *approximation, size_t count, uint32_t *rms_error);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns the RMS absolute difference in raw `int16_t` codes for count 1..65,536, rounded to nearest integer with ties to even. Requires non-NULL arrays/output; failure leaves the output unchanged. Direct test: `tests/approx_metrics_differential.c` (100,000 fixed-seed cases against long-double square-root reference).
 
 ### `quantiva_bezier_eval2_q`
 

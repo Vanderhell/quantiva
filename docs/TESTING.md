@@ -38,6 +38,13 @@ At the earlier 4af60d9 revision, the suite included 148 isolated public-header C
 
 `tests/surprisal_q_differential.c` directly checks `quantiva_surprisal_q` over every valid Q16.16 probability code (1..65536), compares with long-double `logl`, and checks monotonicity and invalid-output preservation. The GCC 16.1 strict C99 Release full build and CTest passed 412/412 after internalizing the duplicate export; the full suite included archived tests. Clang/MSVC/sanitizer results above predate this API-surface change.
 
+`tests/approx_metrics_differential.c` exercises the convexity, maximum error,
+relative error, merge/chord error, and RMS error APIs with 100,000 fixed-seed
+cases per operation, independent widened or long-double references, and
+`INT32_MIN`/`INT32_MAX` plus invalid-output boundary cases. The final test
+source passed as a targeted GCC 16.1 strict C99 Release CTest (1/1) and Debug
+CTest (1/1). A full-suite run is not claimed for this last test-only revision.
+
 One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and five duplicate support operations, it currently exposes 150 public APIs in 148 headers.
 
 ## Integration checks

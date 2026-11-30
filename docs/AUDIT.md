@@ -13,6 +13,7 @@
 - Migrated implemented public callable symbols and public types to the `quantiva_` namespace and moved public headers under `include/quantiva/`.
 - Replaced the source glob with an explicit production source list and added a namespaced static target, install rules and CMake package export.
 - Added 27 direct expected-value checks for functions without a located direct call in the prior root/module test scan.
+- Added `tests/approx_metrics_differential.c` for five approximation/error metrics. It runs 100,000 fixed-seed cases per API against widened integer or long-double references and checks extreme values and failure preservation. Final targeted strict GCC 16.1 Debug and Release tests each pass 1/1; this is not a full-suite rerun.
 - Fixed a test-only wrong output-pointer type exposed by MSVC strict compilation; no production arithmetic defect was established by this issue.
 - Removed an unnecessary mandatory C++ compiler requirement from the production-only CMake configuration; C++ is enabled only in the optional test configuration.
 - Repaired four generated public headers whose migration facade left malformed conditional/guard structure; C and C++ header tests now compile.
