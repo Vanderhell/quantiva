@@ -51,7 +51,7 @@ One prior declaration had no implementation and no test or module use. It was no
 - AddressSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, full suite **PASS 408/408**.
 - UndefinedBehaviorSanitizer: GCC 13.3.0, Ubuntu 24.04 under WSL, `-fno-sanitize-recover=all`, full suite **PASS 408/408**.
 - The Windows GCC distribution does not provide `libasan` or `libubsan`; those configurations were run in WSL instead. Test executables on Unix link `m` where archived/test oracle sources require math-library symbols; the production static target has no `libm` dependency.
-- GitHub Actions run `45823526283` was created for commit `216da1b470a29a8898ba915ffc7b18d76417b3b7`, but all eight jobs were rejected before their first step because the account payment/spending-limit restriction prevents jobs from starting. This is a platform billing block, not a test result; remote CI is not verified.
+- On pushed commit `adb0c92081c36f8fd8438e29bb72cb014ce274f5`, GitHub Actions run [46416849493](https://github.com/Vanderhell/quantiva/actions/runs/46416849493) concluded failure: all eight jobs ended before runner assignment (`runner_id=0`, no steps/logs). Therefore remote CI is **NOT VERIFIED**; this is not evidence of a source test failure or pass. Earlier run 45823526283 was also blocked before steps.
 
 ## Hardware
 

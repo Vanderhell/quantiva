@@ -45,7 +45,7 @@ For direct source integration, include the selected `<quantiva/...>` headers and
 
 ## Validation status
 
-The current tree exposes 152 public callable functions across 149 headers. Direct-call coverage and verified host configurations are summarized in `docs/TESTING.md`. GCC 16.1 and Clang 22.1 strict C99 Debug/Release pass 408/408 each; MSVC 19.42 Debug/Release pass 391/391 each (17 optional `__int128` tests are unavailable there). GCC 13.3 ASan and UBSan each pass 408/408 in Ubuntu 24.04 under WSL. ESP32-S3 is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. This is not a release-readiness claim.
+The current tree exposes 152 public callable functions across 149 headers. Direct-call coverage and verified host configurations are summarized in `docs/TESTING.md`. GCC 16.1 and Clang 22.1 strict C99 Debug/Release pass 408/408 each; MSVC 19.42 Debug/Release pass 391/391 each (17 optional `__int128` tests are unavailable there). GCC 13.3 ASan and UBSan each pass 408/408 in Ubuntu 24.04 under WSL. ESP32-S3 is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Remote workflow run 46416849493 ended before runner assignment; CI is not verified. This is not a release-readiness claim.
 
 See the [API reference](docs/API_REFERENCE.md), [functional guide](docs/FAMILY_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [testing report](docs/TESTING.md), [audit](docs/AUDIT.md), and [performance report](docs/PERFORMANCE.md).
 

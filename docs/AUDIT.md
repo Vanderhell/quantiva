@@ -26,7 +26,7 @@
 - GCC 16.1.0 strict C99 Debug/Release on the 152-API revision: PASS, 408/408 each, including archived oracle tests.
 - Clang 22.1.8 Windows GNU target Debug/Release on the 152-API revision: PASS, 408/408 each.
 - MSVC 19.42.34444 strict Debug/Release on the 152-API revision: PASS, 391/391 each. Seventeen optional `__int128` oracle programs are unavailable in this compiler configuration.
-- ASan and UBSan: GCC 13.3.0 in Ubuntu 24.04 under WSL, each PASS 408/408; Windows MinGW lacked its sanitizer runtime libraries. Remote Actions run 45823526283 did not start test steps because of the account billing/spending-limit restriction. See `TESTING.md`.
+- ASan and UBSan: GCC 13.3.0 in Ubuntu 24.04 under WSL, each PASS 408/408; Windows MinGW lacked its sanitizer runtime libraries. The exact pushed revision Actions run [46416849493](https://github.com/Vanderhell/quantiva/actions/runs/46416849493) failed before runner assignment; no test steps ran, so remote CI remains unverified. See `TESTING.md`.
 - Current ESP32-S3 source/API validation: **HW NOT VERIFIED**.
 - Per-operation performance and isolated library memory: **NOT MEASURED**.
 
