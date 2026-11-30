@@ -1,4 +1,4 @@
-﻿# Quantiva Testing
+# Quantiva Testing
 
 ## Reproducible host checks
 
@@ -19,7 +19,7 @@ The 144 original module packages (559 files) are preserved under
 CMake archived-test targets now read from this test-only path and exclude these
 sources from the production library and installation.
 
-The current tree has 151 public functions in 148 headers. Quantiva internalized five cross-library support operations: Q multiply-round and Q-to-integer conversion (owned by Quantelis), safe magnitude (owned by Claudaris), Q division-round-even (owned by Quantelis), and trailing-zero count (owned by Binavex). The generic bit-count support operation was also made private. The private Q divide helper is used only by `q_hard_sigmoid_q16`; archived tests retain test-only bridges. Trailing-zero count is private to `q_decimal_places`; archived tests retain a compatibility bridge with an independent loop oracle. Direct differential tests cover decimal-place counts and signed ratio interpolation against independent exact references; each includes edge boundaries and 100,000 fixed-seed cases. The ratio interpolation test also verifies convex bounds, symmetry and output preservation on invalid input.
+The current tree has 150 public functions in 148 headers. Quantiva internalized five cross-library support operations: Q multiply-round and Q-to-integer conversion (owned by Quantelis), safe magnitude (owned by Claudaris), Q division-round-even (owned by Quantelis), and trailing-zero count (owned by Binavex). The generic bit-count support operation was also made private. The private Q divide helper is used only by `q_hard_sigmoid_q16`; archived tests retain test-only bridges. Trailing-zero count is private to `q_decimal_places`; archived tests retain a compatibility bridge with an independent loop oracle. Direct differential tests cover decimal-place counts and signed ratio interpolation against independent exact references; each includes edge boundaries and 100,000 fixed-seed cases. The ratio interpolation test also verifies convex bounds, symmetry and output preservation on invalid input.
 
 Full matrix recorded before commit `60cd991` (409 tests): GCC 16.1.0 strict C99 Debug/Release **PASS, 409/409 each**; Clang 22.1.8 Windows GNU strict Debug/Release **PASS, 409/409 each**; MSVC 19.42.34444 strict Debug/Release **PASS, 392/392 each**. MSVC does not support 17 optional `__int128` oracle programs.
 
@@ -34,11 +34,11 @@ Previously recorded full-suite matrix for the 151-function public surface at com
 | MSVC 19.42.34444 | Debug | PASS, 392/392 | Current local source revision; 17 optional `__int128` oracle programs skipped by compiler capability check |
 | MSVC 19.42.34444 | Release | PASS, 392/392 | Current local source revision; same optional-test limitation |
 
-At the earlier 4af60d9 revision, the suite included 148 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 151/151 current APIs, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
+At the earlier 4af60d9 revision, the suite included 148 isolated public-header C builds, a combined C++ header-and-link executable, root direct tests, and enabled archived oracle tests. A lexical cross-check of public declarations against enabled root and preserved oracle test sources found direct calls for 151/151 APIs at that historical revision, including documented legacy `pc_*` test aliases. `tests/q_hypot2_differential.c` exercises `quantiva_q_hypot2` with boundary and 100,000 fixed-seed cases against a restoring-square-root oracle. These checks are direct-call evidence, not proof of complete branch coverage or exhaustive correctness.
 
-The added `tests/surprisal_q_differential.c` directly checks both `quantiva_surprisal_q` and `quantiva_surprisal_q_experiment` over every valid Q16.16 probability code (1..65536), compares with long-double `logl`, and checks monotonicity and invalid-output preservation. GCC 16.1.0 strict C99 Release CTest passed this test 1/1. The full suite was not rerun after adding it; existing matrix counts above remain historical for their recorded revisions.
+`tests/surprisal_q_differential.c` directly checks `quantiva_surprisal_q` over every valid Q16.16 probability code (1..65536), compares with long-double `logl`, and checks monotonicity and invalid-output preservation. The GCC 16.1 strict C99 Release full build and CTest passed 412/412 after internalizing the duplicate export; the full suite included archived tests. Clang/MSVC/sanitizer results above predate this API-surface change.
 
-One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and five duplicate support operations, it currently exposes 151 public APIs in 148 headers.
+One prior declaration had no implementation and no test or module use. It was not carried into the product API. Quantiva previously exposed 157 implemented operations; after internalizing the generic bit-count helper and five duplicate support operations, it currently exposes 150 public APIs in 148 headers.
 
 ## Integration checks
 
@@ -58,7 +58,7 @@ One prior declaration had no implementation and no test or module use. It was no
 
 ## Hardware
 
-**HW NOT VERIFIED** for the current namespaced source revision. No current 151-API hardware run or per-operation timing was performed. Historical module-level records do not establish full current API hardware coverage.
+**HW NOT VERIFIED** for the current namespaced source revision. No current 150-API hardware run or per-operation timing was performed. Historical module-level records do not establish full current API hardware coverage.
 
 
 ## Public ownership cleanup
@@ -79,3 +79,4 @@ For commit 60cd9919c16ca59e14aa0d112acf2a05a63f4596, GCC 16.1.0 MinGW UCRT Relea
 The pushed commit `bdb680926f898e77f7cc124e84331872c300de08` triggered [GitHub Actions run 46444733168](https://github.com/Vanderhell/quantiva/actions/runs/46444733168). All eight jobs failed before starting any steps (zero steps), so remote CI is blocked and did not execute tests.
 
 
+The public `quantiva_surprisal_q_experiment` duplicate was removed from the Quantiva API and its algorithm moved into the internal implementation of `quantiva_surprisal_q`. The test-only legacy alias routes archived `pc_surprisal_q_experiment` calls to the current wrapper. This does not remove the mathematical primitive; Statelis remains its primary owner. The current GCC strict C99 Release full suite, including the exhaustive Quantiva wrapper oracle, passed 412/412 after this API-surface change.

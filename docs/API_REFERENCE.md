@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 151 callable functions in 148 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in adjacent header comments when present. Headers without a descriptive contract remain under review; no guarantees are inferred from names. See `AUDIT.md` for the current review status.
+Quantiva exposes 150 callable functions in 148 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in adjacent header comments when present. Headers without a descriptive contract remain under review; no guarantees are inferred from names. See `AUDIT.md` for the current review status.
 
 ## API index
 
@@ -12,7 +12,7 @@ Header: [`include/quantiva/aabb3_expand_i32.h`](../include/quantiva/aabb3_expand
 quantiva_aabb3_expand_i32(int32_t x0,int32_t y0,int32_t z0, int32_t x1,int32_t y1,int32_t z1,uint32_t amount, int32_t out[6]);
 ```
 
-Verified contract: `probability_q16` represents a Q16.16 probability in the inclusive range 1..65536. The result is `-log2(probability_q16 / 65536)` in Q16.16, rounded to the nearest output code with ties-to-even. A NULL output, zero probability, or value above 65536 returns false without changing the output. This function delegates to the experimental-named implementation. Direct test: `tests/surprisal_q_differential.c` exhausts all 65,536 valid inputs against an independent long-double `logl` reference and checks monotonicity and invalid-output preservation; maximum observed difference is one output code on this corpus.
+Verified contract: expands each axis of a valid closed AABB symmetrically by `amount`. Returns false for a null output, an invalid axis range, or arithmetic overflow, and writes nothing on failure. Direct coverage is recorded in the tests index.
 
 ### `quantiva_altitude_pressure_hint_q`
 
@@ -22,7 +22,7 @@ Header: [`include/quantiva/altitude_pressure_hint_q.h`](../include/quantiva/alti
 quantiva_altitude_pressure_hint_q(uint32_t altitude_mm, uint32_t *pressure_pa);
 ```
 
-Verified contract: same input, output, rounding, and failure behavior as `quantiva_surprisal_q`; implementation uses a fixed 32-step fractional logarithm approximation. The exhaustive valid-input comparison observed at most one Q16.16 output code of error against long-double `logl`; this is measured against a floating reference, not a formal exact-error proof. Direct test: `tests/surprisal_q_differential.c`.
+Verified contract: accepts altitude in 0..11,000,000 mm. It linearly interpolates the built-in ISA troposphere pressure table at 50,000 mm intervals, using nearest-even integer rounding. Null output or altitude above the documented range returns false without modifying output.
 
 ### `quantiva_approx_convexity_check_q`
 
@@ -1414,17 +1414,7 @@ Header: [`include/quantiva/surprisal_q.h`](../include/quantiva/surprisal_q.h)
 quantiva_surprisal_q(uint32_t probability_q16, uint32_t *surprisal_q16);
 ```
 
-Verified contract: `probability_q16` represents a Q16.16 probability in 1..65536. The result is `-log2(probability_q16 / 65536)` in Q16.16 with nearest-even rounding. NULL output, zero probability, or a value above 65536 returns false and preserves the output. Direct test: `tests/surprisal_q_differential.c` exhaustively checks both APIs over all 65,536 valid inputs against independent long-double `logl`, checks monotonicity and invalid-output preservation, and observes at most one output code of difference; this is an observed comparison, not a formal exact-error proof. This API delegates to the experimental-named implementation.
-
-### `quantiva_surprisal_q_experiment`
-
-Header: [`include/quantiva/surprisal_q.h`](../include/quantiva/surprisal_q.h)
-
-```c
-quantiva_surprisal_q_experiment(uint32_t probability_q16, uint32_t *surprisal_q16);
-```
-
-Verified contract: `probability_q16` represents a Q16.16 probability in 1..65536. The result is `-log2(probability_q16 / 65536)` in Q16.16 with nearest-even rounding. NULL output, zero probability, or a value above 65536 returns false and preserves the output. Direct test: `tests/surprisal_q_differential.c` exhaustively checks both APIs over all 65,536 valid inputs against independent long-double `logl`, checks monotonicity and invalid-output preservation, and observes at most one output code of difference; this is an observed comparison, not a formal exact-error proof. The implementation uses a fixed 32-step fractional logarithm approximation.
+Verified contract: `probability_q16` is a Q16.16 probability in 1..65536. The result is `-log2(probability_q16 / 65536)` in Q16.16, rounded to nearest with ties-to-even. A NULL output, zero probability, or value above 65536 returns false without changing the output. The implementation uses a fixed 32-step fractional logarithm approximation. `tests/surprisal_q_differential.c` exhaustively checks all 65,536 valid inputs against independent long-double `logl`, monotonicity, and invalid-output preservation; the observed maximum difference is one output code versus that floating reference, not a formal exact-error bound.
 
 ### `quantiva_tau_from_decay_q`
 

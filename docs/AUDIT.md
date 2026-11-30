@@ -2,10 +2,10 @@
 
 ## Inventory
 
-- Public callable APIs with matching implementation: **151**.
+- Public callable APIs with matching implementation: **150**.
 - Public headers under `include/quantiva/`: **148**; several headers declare more than one callable API or define shared value types.
 - Five cross-library support operations plus the generic bit-count helper were internalized. Q multiply-round, Q-to-integer rounding and Q division-round-even are owned by Quantelis; safe absolute magnitude by Claudaris; trailing-zero count by Binavex. Their Quantiva copies are private supporting code.
-- Direct test-call inventory: **151/151** implemented public APIs are represented in enabled test sources. This is syntactic direct-call coverage and does not certify complete semantic coverage.
+- Direct test-call inventory: **150/150** implemented public APIs are represented in enabled test sources. This is syntactic direct-call coverage and does not certify complete semantic coverage.
 - One legacy declaration had no definition, no direct callers, and no executable test. It was excluded from the product API rather than inventing an implementation.
 
 ## Completed in this pass
@@ -23,9 +23,10 @@
 
 - Preserved 144 original module packages (559 files) under `tests/oracle/legacy_modules/` and hash-matched the internal archive. CMake oracle-test wiring uses the test-only location. No production implementation changed during relocation.
 
-- GCC 16.1.0 strict C99 Debug/Release on the current local 151-API source: PASS, 409/409 each, including archived oracle tests.
-- Clang 22.1.8 Windows GNU target Debug/Release on the current local source: PASS, 409/409 each.
-- MSVC 19.42.34444 strict Debug/Release on the current local source: PASS, 392/392 each. Seventeen optional `__int128` oracle programs are unavailable in this compiler configuration.
+- GCC 16.1.0 strict C99 Debug/Release on the pre-consolidation 151-API source (before the duplicate surprisal export was internalized): PASS, 409/409 each, including archived oracle tests.
+- After internalizing the duplicate Quantiva surprisal export, GCC 16.1.0 strict C99 Release: PASS, 412/412 including all archived tests. Clang, MSVC, ASan/UBSan, remote CI and hardware were not rerun after this API-surface change.
+- Clang 22.1.8 Windows GNU target Debug/Release on the pre-consolidation 151-API source: PASS, 409/409 each.
+- MSVC 19.42.34444 strict Debug/Release on the pre-consolidation 151-API source: PASS, 392/392 each. Seventeen optional `__int128` oracle programs are unavailable in this compiler configuration.
 - ASan and UBSan: GCC 13.3.0 in Ubuntu 24.04 under WSL, each PASS 409/409. Actions run [46428695575](https://github.com/Vanderhell/quantiva/actions/runs/46428695575) for test commit `cd1866e054f526d2b980ac0c56a017f974fd9e9f` reported eight job failures before runner assignment (`runner_id=0`, zero steps, no logs). No remote tests executed; remote CI is NOT VERIFIED. See `TESTING.md`.
 - Current ESP32-S3 source/API validation: **HW NOT VERIFIED**.
 - Per-operation performance and isolated library memory: **NOT MEASURED**.
@@ -45,6 +46,6 @@ Quantiva's namespaced implementation and host build integration are substantiall
 
 ## Ownership follow-up
 
-`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex. Q multiply-round and Q-to-integer helpers belong to Quantelis and remain private. The safe-magnitude duplicate belonged to Claudaris; its sole caller computes widened magnitudes directly. Q division-round-even is private to hard sigmoid (primary owner Quantelis). Trailing-zero count is private to decimal-place conversion (primary owner Binavex); its original staged algorithm is preserved and the added 100,000-case test compares results against an independent loop oracle. The current Quantiva public API count is 151.
+`quantiva_bitset_count_ones_u32` was removed from the public API because it is a generic bit-count primitive owned by Binavex. Q multiply-round and Q-to-integer helpers belong to Quantelis and remain private. The safe-magnitude duplicate belonged to Claudaris; its sole caller computes widened magnitudes directly. Q division-round-even is private to hard sigmoid (primary owner Quantelis). Trailing-zero count is private to decimal-place conversion (primary owner Binavex); its original staged algorithm is preserved and the added 100,000-case test compares results against an independent loop oracle. The current Quantiva public API count is 150. The duplicate public `quantiva_surprisal_q_experiment` export was internalized after exhaustive-domain differential validation; the primitive remains private support for the public `quantiva_surprisal_q` operation. Archived `pc_surprisal_q_experiment` calls map to the wrapper in the test-only compatibility layer.
 
-The current local surface contains 148 headers and 151 callable functions. GCC, Clang, and MSVC Debug/Release and GCC ASan/UBSan pass on the current source. Per-operation performance and isolated memory remain unmeasured; ESP32-S3 is HW NOT VERIFIED. Remote Actions run 46428695575 did not reach runners or execute steps; remote CI is NOT VERIFIED.
+The current local surface contains 148 headers and 150 callable functions. GCC 16.1 strict C99 Release passed after the public-surface change; the earlier GCC/Clang/MSVC and sanitizer matrix applies to the prior 151-callable revision and has not been rerun on this surface. Per-operation performance and isolated memory remain unmeasured; ESP32-S3 is HW NOT VERIFIED. Remote Actions run 46428695575 did not reach runners or execute steps; remote CI is NOT VERIFIED.

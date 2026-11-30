@@ -169,7 +169,7 @@
 #define pc_sine_lut_interp_q quantiva_sine_lut_interp_q
 #define pc_softclip_q_experiment quantiva_softclip_q_experiment
 #define pc_surprisal_q quantiva_surprisal_q
-#define pc_surprisal_q_experiment quantiva_surprisal_q_experiment
+#define pc_surprisal_q_experiment quantiva_surprisal_q
 #define pc_tau_from_decay_q quantiva_tau_from_decay_q
 #define pc_tick24_expand_u32 quantiva_tick24_expand_u32
 #define pc_tick8_expand_u32 quantiva_tick8_expand_u32

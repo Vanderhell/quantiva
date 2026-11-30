@@ -152,7 +152,6 @@ set(QUANTIVA_SOURCES
     src/sine_lut_interp_q.c
     src/softclip_q_experiment.c
     src/surprisal_q.c
-    src/surprisal_q_experiment.c
     src/tau_from_decay_q.c
     src/tick24_expand_u32.c
     src/tick8_expand_u32.c
@@ -439,7 +438,7 @@ if(QUANTIVA_BUILD_TESTS)
       pc_sine_lut_interp_q=quantiva_sine_lut_interp_q
       pc_softclip_q_experiment=quantiva_softclip_q_experiment
       pc_surprisal_q=quantiva_surprisal_q
-      pc_surprisal_q_experiment=quantiva_surprisal_q_experiment
+      pc_surprisal_q_experiment=quantiva_surprisal_q
       pc_tau_from_decay_q=quantiva_tau_from_decay_q
       pc_tick24_expand_u32=quantiva_tick24_expand_u32
       pc_tick8_expand_u32=quantiva_tick8_expand_u32

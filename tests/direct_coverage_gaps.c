@@ -92,7 +92,6 @@ int main(void)
     CHECK(quantiva_saturating_cast_i64_i32(INT64_MAX) == INT32_MAX);
     CHECK(quantiva_sine_lut_interp_q(sine, 4u, 0u, &signed_value) && signed_value == 0);
     CHECK(quantiva_surprisal_q(65536u, &value) && value == 0u);
-    CHECK(quantiva_surprisal_q_experiment(65536u, &value) && value == 0u);
 
     /* Failure outputs stay unchanged for the output-bearing API cases. */
     max_error = 123u; CHECK(!quantiva_approx_max_error_q(NULL, approx, 2u, &max_error) && max_error == 123u);
