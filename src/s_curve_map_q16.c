@@ -1,7 +1,7 @@
 #include "quantiva/s_curve_map_q.h"
 #include <stddef.h>
 
-bool quantiva_s_curve_map_q16_experiment(uint32_t input_q16, uint32_t *out_q16)
+bool quantiva_s_curve_map_q16(uint32_t input_q16, uint32_t *out_q16)
 {
     uint64_t x, numerator, quotient;
     uint32_t remainder;

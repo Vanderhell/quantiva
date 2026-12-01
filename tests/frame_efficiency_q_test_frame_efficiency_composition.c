@@ -17,7 +17,7 @@ int main(void) {
         for (uint32_t payload=0; payload<=total; ++payload) {
             for (unsigned f=0; f<=16; ++f) {
                 uint32_t q=UINT32_MAX;
-                assert(quantiva_frame_efficiency_q_experiment(payload,total,f,&q));
+                assert(quantiva_frame_efficiency_q(payload,total,f,&q));
                 assert(q==oracle(payload,total,f));
                 assert(q<=(UINT32_C(1)<<f));
                 assert(q>=previous[f]);
@@ -31,18 +31,18 @@ int main(void) {
         uint32_t total=next(); if (!total) total=1;
         uint32_t payload=next()%(total+(total==UINT32_MAX ? 0u : 1u));
         unsigned f=next()%32u; uint32_t q=0;
-        assert(quantiva_frame_efficiency_q_experiment(payload,total,f,&q));
+        assert(quantiva_frame_efficiency_q(payload,total,f,&q));
         assert(q==oracle(payload,total,f));
         assert(q<=(UINT32_C(1)<<f));
     }
-    { uint32_t q=0; assert(quantiva_frame_efficiency_q_experiment(UINT32_MAX,UINT32_MAX,31,&q)&&q==UINT32_C(0x80000000));
-      assert(quantiva_frame_efficiency_q_experiment(16,20,16,&q)&&q==52429u);
-      assert(quantiva_frame_efficiency_q_experiment(1,8,2,&q)&&q==0u);
-      assert(quantiva_frame_efficiency_q_experiment(3,8,2,&q)&&q==2u);
-      assert(quantiva_frame_efficiency_q_experiment(0,UINT32_MAX,31,&q)&&q==0u); }
-    { uint32_t q=77; assert(!quantiva_frame_efficiency_q_experiment(1,0,16,&q)&&q==77);
-      assert(!quantiva_frame_efficiency_q_experiment(2,1,16,&q)&&q==77);
-      assert(!quantiva_frame_efficiency_q_experiment(1,1,32,&q)&&q==77);
-      assert(!quantiva_frame_efficiency_q_experiment(1,1,16,NULL)); }
+    { uint32_t q=0; assert(quantiva_frame_efficiency_q(UINT32_MAX,UINT32_MAX,31,&q)&&q==UINT32_C(0x80000000));
+      assert(quantiva_frame_efficiency_q(16,20,16,&q)&&q==52429u);
+      assert(quantiva_frame_efficiency_q(1,8,2,&q)&&q==0u);
+      assert(quantiva_frame_efficiency_q(3,8,2,&q)&&q==2u);
+      assert(quantiva_frame_efficiency_q(0,UINT32_MAX,31,&q)&&q==0u); }
+    { uint32_t q=77; assert(!quantiva_frame_efficiency_q(1,0,16,&q)&&q==77);
+      assert(!quantiva_frame_efficiency_q(2,1,16,&q)&&q==77);
+      assert(!quantiva_frame_efficiency_q(1,1,32,&q)&&q==77);
+      assert(!quantiva_frame_efficiency_q(1,1,16,NULL)); }
     return 0;
 }

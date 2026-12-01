@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-bool quantiva_q_unit_interval_map_experiment(int32_t value,int32_t input_min,int32_t input_max,uint32_t *q0_16);
+bool quantiva_q_unit_interval_map(int32_t value,int32_t input_min,int32_t input_max,uint32_t *q0_16);
 
 #ifdef __cplusplus
 }

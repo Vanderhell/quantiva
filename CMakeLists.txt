@@ -52,12 +52,12 @@ set(QUANTIVA_SOURCES
     src/decimal_next_power10_u32.c
     src/decimal_prev_power10_u32.c
     src/dewpoint_hint_q.c
-    src/dice_bits_q_experiment.c
+    src/dice_bits_q.c
     src/error_feedback_quantize_i32.c
     src/eth_serialization_delay_q.c
-    src/experiment_harvest_storage_margin_uJ.c
-    src/experiment_quadrature_nco_q.c
-    src/frame_efficiency_q_experiment.c
+    src/harvest_storage_margin_uJ.c
+    src/quadrature_nco_q.c
+    src/frame_efficiency_q.c
     src/frugal_quantile_step_i32.c
     src/gate_counter_hz_q.c
     src/geometric_cdf_q.c
@@ -68,7 +68,7 @@ set(QUANTIVA_SOURCES
     src/charge_balance_need_q.c
     src/chebyshev_eval_q.c
     src/interp_extrapolate_q.c
-    src/jaccard_bits_q_experiment.c
+    src/jaccard_bits_q.c
     src/kalman2_cov_update_q.c
     src/kalman2_gain_vel_q.c
     src/kalman2_update_vel_q.c
@@ -82,7 +82,7 @@ set(QUANTIVA_SOURCES
     src/newton_interp2_q.c
     src/newton_interp3_q.c
     src/newton_step_q.c
-    src/overlap_coefficient_bits_q_experiment.c
+    src/overlap_coefficient_bits_q.c
     src/p2_quantile_step_i32.c
     src/poisson_pmf_small_q.c
     src/poly_derivative_eval_q.c
@@ -91,7 +91,7 @@ set(QUANTIVA_SOURCES
     src/poly_eval4_q.c
     src/poly_horner_q.c
     src/q_cbrt_q16.c
-    src/q_centered_map_experiment.c
+    src/q_centered_map.c
     src/q_convert_sat.c
     src/q_db_from_ratio_q16.c
     src/q_decimal_error.c
@@ -100,21 +100,21 @@ set(QUANTIVA_SOURCES
     src/q_expm1_q16.c
     src/q_gaussian_q16.c
     src/q_hard_sigmoid_q16.c
-    src/q_headroom_i32_experiment.c
+    src/q_headroom_i32.c
     src/q_hypot2.c
     src/q_inv_sigmoid_q0_16.c
     src/q_log1p_q16.c
     src/q_lorentzian_q16.c
-    src/q_norm_linf_i32_experiment.c
+    src/q_norm_linf_i32.c
     src/q_percent_to_ratio.c
     src/q_permille_to_ratio.c
     src/q_ppm_to_ratio.c
     src/q_ratio_from_db_q16.c
     src/q_ratio_to_ppm.c
-    src/q_shift_sat_i32_experiment.c
-    src/q_signed_unit_map_experiment.c
+    src/q_shift_sat_i32.c
+    src/q_signed_unit_map.c
     src/q_softplus_q16.c
-    src/q_unit_interval_map_experiment.c
+    src/q_unit_interval_map.c
     src/q64_reciprocal.c
     src/q64_sqrt.c
     src/quantize_log2_u32.c
@@ -140,9 +140,9 @@ set(QUANTIVA_SOURCES
     src/root_interval_width_q.c
     src/root_newton_bounded_q.c
     src/root_secant_bounded_q.c
-    src/root_shaper_q16_experiment.c
+    src/root_shaper_q16.c
     src/runtime_active_ratio_q.c
-    src/s_curve_map_q16_experiment.c
+    src/s_curve_map_q16.c
     src/saturating_cast_i64_i32.c
     src/scalar_innovation_score_q.c
     src/scalar_kalman_gain_q.c
@@ -150,7 +150,7 @@ set(QUANTIVA_SOURCES
     src/scalar_update_q.c
     src/secant_step_q.c
     src/sine_lut_interp_q.c
-    src/softclip_q_experiment.c
+    src/softclip_q.c
     src/surprisal_q.c
     src/tau_from_decay_q.c
     src/tick24_expand_u32.c
@@ -329,15 +329,15 @@ if(QUANTIVA_BUILD_TESTS)
       pc_decimal_next_power10_u32=quantiva_decimal_next_power10_u32
       pc_decimal_prev_power10_u32=quantiva_decimal_prev_power10_u32
       pc_dewpoint_hint_q=quantiva_dewpoint_hint_q
-      pc_dice_bits_q_experiment=quantiva_dice_bits_q_experiment
+      pc_dice_bits_q_experiment=quantiva_dice_bits_q
       pc_error_feedback_quantize_i32=quantiva_error_feedback_quantize_i32
       pc_eth_serialization_delay_q=quantiva_eth_serialization_delay_q
-      pc_experiment_harvest_storage_margin_uJ=quantiva_experiment_harvest_storage_margin_uJ
-      pc_experiment_quadrature_nco_q=quantiva_experiment_quadrature_nco_q
-      pc_frame_efficiency_q_experiment=quantiva_frame_efficiency_q_experiment
-      pc_frugal_quantile_i32_experiment_init=quantiva_frugal_quantile_i32_experiment_init
-      pc_frugal_quantile_i32_experiment_state=quantiva_frugal_quantile_i32_experiment_state
-      pc_frugal_quantile_i32_experiment_step=quantiva_frugal_quantile_i32_experiment_step
+      pc_experiment_harvest_storage_margin_uJ=quantiva_harvest_storage_margin_uJ
+      pc_experiment_quadrature_nco_q=quantiva_quadrature_nco_q
+      pc_frame_efficiency_q_experiment=quantiva_frame_efficiency_q
+      pc_frugal_quantile_i32_experiment_init=quantiva_frugal_quantile_i32_init
+      pc_frugal_quantile_i32_experiment_state=quantiva_frugal_quantile_i32_state
+      pc_frugal_quantile_i32_experiment_step=quantiva_frugal_quantile_i32_step
       pc_gate_counter_hz_q=quantiva_gate_counter_hz_q
       pc_geometric_cdf_q=quantiva_geometric_cdf_q
       pc_geometric_pmf_q=quantiva_geometric_pmf_q
@@ -345,7 +345,7 @@ if(QUANTIVA_BUILD_TESTS)
       pc_halflife_from_decay_q=quantiva_halflife_from_decay_q
       pc_heat_index_hint_q=quantiva_heat_index_hint_q
       pc_interp_extrapolate_q=quantiva_interp_extrapolate_q
-      pc_jaccard_bits_q_experiment=quantiva_jaccard_bits_q_experiment
+      pc_jaccard_bits_q_experiment=quantiva_jaccard_bits_q
       pc_kalman2_cov_q=quantiva_kalman2_cov_q
       pc_kalman2_cov_update_q=quantiva_kalman2_cov_update_q
       pc_kalman2_gain_vel_q=quantiva_kalman2_gain_vel_q
@@ -360,11 +360,11 @@ if(QUANTIVA_BUILD_TESTS)
       pc_newton_interp2_q=quantiva_newton_interp2_q
       pc_newton_interp3_q=quantiva_newton_interp3_q
       pc_newton_step_q=quantiva_newton_step_q
-      pc_overlap_coefficient_bits_q_experiment=quantiva_overlap_coefficient_bits_q_experiment
-      pc_p2_quantile_i32_experiment_estimate=quantiva_p2_quantile_i32_experiment_estimate
-      pc_p2_quantile_i32_experiment_init=quantiva_p2_quantile_i32_experiment_init
-      pc_p2_quantile_i32_experiment_state=quantiva_p2_quantile_i32_experiment_state
-      pc_p2_quantile_i32_experiment_step=quantiva_p2_quantile_i32_experiment_step
+      pc_overlap_coefficient_bits_q_experiment=quantiva_overlap_coefficient_bits_q
+      pc_p2_quantile_i32_experiment_estimate=quantiva_p2_quantile_i32_estimate
+      pc_p2_quantile_i32_experiment_init=quantiva_p2_quantile_i32_init
+      pc_p2_quantile_i32_experiment_state=quantiva_p2_quantile_i32_state
+      pc_p2_quantile_i32_experiment_step=quantiva_p2_quantile_i32_step
       pc_poisson_pmf_small_q=quantiva_poisson_pmf_small_q
       pc_poly_derivative_eval_q=quantiva_poly_derivative_eval_q
       pc_poly_eval2_q=quantiva_poly_eval2_q
@@ -374,7 +374,7 @@ if(QUANTIVA_BUILD_TESTS)
       pc_q64_reciprocal=quantiva_q64_reciprocal
       pc_q64_sqrt=quantiva_q64_sqrt
       pc_q_cbrt_q16=quantiva_q_cbrt_q16
-      pc_q_centered_map_experiment=quantiva_q_centered_map_experiment
+      pc_q_centered_map_experiment=quantiva_q_centered_map
       pc_q_convert_sat=quantiva_q_convert_sat
       pc_q_db_from_ratio_q16=quantiva_q_db_from_ratio_q16
       pc_q_decimal_error=quantiva_q_decimal_error
@@ -384,21 +384,21 @@ if(QUANTIVA_BUILD_TESTS)
       pc_q_expm1_q16=quantiva_q_expm1_q16
       pc_q_gaussian_q16=quantiva_q_gaussian_q16
       pc_q_hard_sigmoid_q16=quantiva_q_hard_sigmoid_q16
-      pc_q_headroom_i32_experiment=quantiva_q_headroom_i32_experiment
+      pc_q_headroom_i32_experiment=quantiva_q_headroom_i32
       pc_q_hypot2=quantiva_q_hypot2
       pc_q_inv_sigmoid_q0_16=quantiva_q_inv_sigmoid_q0_16
       pc_q_log1p_q16=quantiva_q_log1p_q16
       pc_q_lorentzian_q16=quantiva_q_lorentzian_q16
-      pc_q_norm_linf_i32_experiment=quantiva_q_norm_linf_i32_experiment
+      pc_q_norm_linf_i32_experiment=quantiva_q_norm_linf_i32
       pc_q_percent_to_ratio=quantiva_q_percent_to_ratio
       pc_q_permille_to_ratio=quantiva_q_permille_to_ratio
       pc_q_ppm_to_ratio=quantiva_q_ppm_to_ratio
       pc_q_ratio_from_db_q16=quantiva_q_ratio_from_db_q16
       pc_q_ratio_to_ppm=quantiva_q_ratio_to_ppm
-      pc_q_shift_sat_i32_experiment=quantiva_q_shift_sat_i32_experiment
-      pc_q_signed_unit_map_experiment=quantiva_q_signed_unit_map_experiment
+      pc_q_shift_sat_i32_experiment=quantiva_q_shift_sat_i32
+      pc_q_signed_unit_map_experiment=quantiva_q_signed_unit_map
       pc_q_softplus_q16=quantiva_q_softplus_q16
-      pc_q_unit_interval_map_experiment=quantiva_q_unit_interval_map_experiment
+      pc_q_unit_interval_map_experiment=quantiva_q_unit_interval_map
       pc_quantize_log2_u32=quantiva_quantize_log2_u32
       pc_quantize_pow2_u32=quantiva_quantize_pow2_u32
       pc_quantize_unsigned_u32=quantiva_quantize_unsigned_u32
@@ -426,9 +426,9 @@ if(QUANTIVA_BUILD_TESTS)
       pc_root_newton_bounded_q_status=quantiva_root_newton_bounded_q_status
       pc_root_secant_bounded_q=quantiva_root_secant_bounded_q
       pc_root_secant_bounded_q_status=quantiva_root_secant_bounded_q_status
-      pc_root_shaper_q16_experiment=quantiva_root_shaper_q16_experiment
+      pc_root_shaper_q16_experiment=quantiva_root_shaper_q16
       pc_runtime_active_ratio_q=quantiva_runtime_active_ratio_q
-      pc_s_curve_map_q16_experiment=quantiva_s_curve_map_q16_experiment
+      pc_s_curve_map_q16_experiment=quantiva_s_curve_map_q16
       pc_saturating_cast_i64_i32=quantiva_saturating_cast_i64_i32
       pc_scalar_innovation_score_q=quantiva_scalar_innovation_score_q
       pc_scalar_kalman_gain_q=quantiva_scalar_kalman_gain_q
@@ -436,7 +436,7 @@ if(QUANTIVA_BUILD_TESTS)
       pc_scalar_update_q=quantiva_scalar_update_q
       pc_secant_step_q=quantiva_secant_step_q
       pc_sine_lut_interp_q=quantiva_sine_lut_interp_q
-      pc_softclip_q_experiment=quantiva_softclip_q_experiment
+      pc_softclip_q_experiment=quantiva_softclip_q
       pc_surprisal_q=quantiva_surprisal_q
       pc_surprisal_q_experiment=quantiva_surprisal_q
       pc_tau_from_decay_q=quantiva_tau_from_decay_q

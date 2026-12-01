@@ -17,14 +17,14 @@ typedef struct {
     double q[5];
     double n[5];
     double desired_n[5];
-} quantiva_p2_quantile_i32_experiment_state;
+} quantiva_p2_quantile_i32_state;
 
-bool quantiva_p2_quantile_i32_experiment_init(quantiva_p2_quantile_i32_experiment_state *state,
+bool quantiva_p2_quantile_i32_init(quantiva_p2_quantile_i32_state *state,
                                         uint32_t p_q16);
-bool quantiva_p2_quantile_i32_experiment_step(quantiva_p2_quantile_i32_experiment_state *state,
+bool quantiva_p2_quantile_i32_step(quantiva_p2_quantile_i32_state *state,
                                         int32_t sample);
-bool quantiva_p2_quantile_i32_experiment_estimate(
-    const quantiva_p2_quantile_i32_experiment_state *state, double *estimate_out);
+bool quantiva_p2_quantile_i32_estimate(
+    const quantiva_p2_quantile_i32_state *state, double *estimate_out);
 
 #ifdef __cplusplus
 }

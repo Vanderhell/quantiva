@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-bool quantiva_q_signed_unit_map_experiment(int32_t value,int32_t input_min,int32_t input_max,int32_t *q1_15);
+bool quantiva_q_signed_unit_map(int32_t value,int32_t input_min,int32_t input_max,int32_t *q1_15);
 
 #ifdef __cplusplus
 }

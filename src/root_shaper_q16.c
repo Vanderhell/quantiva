@@ -1,7 +1,7 @@
 #include "quantiva/root_shaper_q.h"
 #include <stddef.h>
 
-bool quantiva_root_shaper_q16_experiment(uint32_t input_q16, uint32_t *out_q16)
+bool quantiva_root_shaper_q16(uint32_t input_q16, uint32_t *out_q16)
 {
     const uint64_t scale=UINT64_C(65536);
     uint64_t n,lo=0u,hi=scale+1u,root,remainder;

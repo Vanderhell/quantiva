@@ -2,10 +2,10 @@
 #include <float.h>
 #include <stddef.h>
 
-bool quantiva_p2_quantile_i32_experiment_init(quantiva_p2_quantile_i32_experiment_state *state,
+bool quantiva_p2_quantile_i32_init(quantiva_p2_quantile_i32_state *state,
                                         uint32_t p_q16)
 {
-    quantiva_p2_quantile_i32_experiment_state initial = {0};
+    quantiva_p2_quantile_i32_state initial = {0};
 #if (FLT_RADIX != 2) || (DBL_MANT_DIG < 53)
     (void)initial;
     (void)p_q16;
@@ -17,7 +17,7 @@ bool quantiva_p2_quantile_i32_experiment_init(quantiva_p2_quantile_i32_experimen
     return true;
 }
 
-bool quantiva_p2_quantile_i32_experiment_step(quantiva_p2_quantile_i32_experiment_state *state,
+bool quantiva_p2_quantile_i32_step(quantiva_p2_quantile_i32_state *state,
                                         int32_t sample)
 {
     uint8_t i, j, k;
@@ -90,8 +90,8 @@ bool quantiva_p2_quantile_i32_experiment_step(quantiva_p2_quantile_i32_experimen
     return true;
 }
 
-bool quantiva_p2_quantile_i32_experiment_estimate(
-    const quantiva_p2_quantile_i32_experiment_state *state, double *estimate_out)
+bool quantiva_p2_quantile_i32_estimate(
+    const quantiva_p2_quantile_i32_state *state, double *estimate_out)
 {
     if ((state == NULL) || (estimate_out == NULL) || (state->init_count != 5u) ||
         (state->count < 5u)) return false;

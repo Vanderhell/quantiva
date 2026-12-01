@@ -404,12 +404,12 @@ quantiva_dewpoint_hint_q(uint16_t relative_humidity_bp, int16_t air_temperature_
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_dice_bits_q_experiment`
+### `quantiva_dice_bits_q`
 
 Header: [`include/quantiva/dice_bits.h`](../include/quantiva/dice_bits.h)
 
 ```c
-quantiva_dice_bits_q_experiment(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *score_q16);
+quantiva_dice_bits_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *score_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -434,52 +434,52 @@ quantiva_eth_serialization_delay_q(uint32_t serialized_bits, uint32_t link_rate_
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_experiment_harvest_storage_margin_uJ`
+### `quantiva_harvest_storage_margin_uJ`
 
 Header: [`include/quantiva/harvest_storage_margin.h`](../include/quantiva/harvest_storage_margin.h)
 
 ```c
-quantiva_experiment_harvest_storage_margin_uJ(uint32_t capacitance_mF, uint32_t storage_mV, uint32_t floor_mV, uint32_t load_mW, uint32_t duration_ms, uint32_t efficiency_permille, int64_t *margin_uJ);
+quantiva_harvest_storage_margin_uJ(uint32_t capacitance_mF, uint32_t storage_mV, uint32_t floor_mV, uint32_t load_mW, uint32_t duration_ms, uint32_t efficiency_permille, int64_t *margin_uJ);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_experiment_quadrature_nco_q`
+### `quantiva_quadrature_nco_q`
 
 Header: [`include/quantiva/quadrature_nco_q.h`](../include/quantiva/quadrature_nco_q.h)
 
 ```c
-quantiva_experiment_quadrature_nco_q(const int32_t *sine_table, uint32_t count, uint32_t *phase, uint32_t increment, int32_t *i_sample, int32_t *q_sample);
+quantiva_quadrature_nco_q(const int32_t *sine_table, uint32_t count, uint32_t *phase, uint32_t increment, int32_t *i_sample, int32_t *q_sample);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_frame_efficiency_q_experiment`
+### `quantiva_frame_efficiency_q`
 
 Header: [`include/quantiva/frame_efficiency_q.h`](../include/quantiva/frame_efficiency_q.h)
 
 ```c
-quantiva_frame_efficiency_q_experiment(uint32_t payload_bytes, uint32_t total_bytes, unsigned fractional_bits, uint32_t *efficiency);
+quantiva_frame_efficiency_q(uint32_t payload_bytes, uint32_t total_bytes, unsigned fractional_bits, uint32_t *efficiency);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_frugal_quantile_i32_experiment_init`
+### `quantiva_frugal_quantile_i32_init`
 
 Header: [`include/quantiva/frugal.h`](../include/quantiva/frugal.h)
 
 ```c
-quantiva_frugal_quantile_i32_experiment_init(quantiva_frugal_quantile_i32_experiment_state *state, uint16_t p_q16);
+quantiva_frugal_quantile_i32_init(quantiva_frugal_quantile_i32_state *state, uint16_t p_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_frugal_quantile_i32_experiment_step`
+### `quantiva_frugal_quantile_i32_step`
 
 Header: [`include/quantiva/frugal.h`](../include/quantiva/frugal.h)
 
 ```c
-quantiva_frugal_quantile_i32_experiment_step(quantiva_frugal_quantile_i32_experiment_state *state, int32_t sample, uint16_t random_q16);
+quantiva_frugal_quantile_i32_step(quantiva_frugal_quantile_i32_state *state, int32_t sample, uint16_t random_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -554,12 +554,12 @@ quantiva_interp_extrapolate_q(int16_t y0_q15,int16_t y1_q15,int32_t t_q16,int32_
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_jaccard_bits_q_experiment`
+### `quantiva_jaccard_bits_q`
 
 Header: [`include/quantiva/jaccard_bits.h`](../include/quantiva/jaccard_bits.h)
 
 ```c
-quantiva_jaccard_bits_q_experiment(uint32_t a, uint32_t b, unsigned bit_count, uint32_t *score_q16);
+quantiva_jaccard_bits_q(uint32_t a, uint32_t b, unsigned bit_count, uint32_t *score_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -694,42 +694,42 @@ quantiva_newton_step_q(int32_t x_q16,int32_t fx_q16,int32_t dfx_q16,int32_t*out_
 
 Computes the unbounded Q16.16 Newton proposal `x - round_even(f*65536/df)`. A zero derivative, NULL output, or result outside int32_t fails without writing output. Inputs and output share the Q16.16 coordinate/residual convention specified by the caller. Direct test: `tests/newton_step_q_test_candidate.c`.
 
-### `quantiva_overlap_coefficient_bits_q_experiment`
+### `quantiva_overlap_coefficient_bits_q`
 
 Header: [`include/quantiva/overlap_bits.h`](../include/quantiva/overlap_bits.h)
 
 ```c
-quantiva_overlap_coefficient_bits_q_experiment(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *score_q16);
+quantiva_overlap_coefficient_bits_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *score_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_p2_quantile_i32_experiment_estimate`
+### `quantiva_p2_quantile_i32_estimate`
 
 Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 
 ```c
-quantiva_p2_quantile_i32_experiment_estimate( const quantiva_p2_quantile_i32_experiment_state *state, double *estimate_out);
+quantiva_p2_quantile_i32_estimate( const quantiva_p2_quantile_i32_state *state, double *estimate_out);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_p2_quantile_i32_experiment_init`
+### `quantiva_p2_quantile_i32_init`
 
 Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 
 ```c
-quantiva_p2_quantile_i32_experiment_init(quantiva_p2_quantile_i32_experiment_state *state, uint32_t p_q16);
+quantiva_p2_quantile_i32_init(quantiva_p2_quantile_i32_state *state, uint32_t p_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_p2_quantile_i32_experiment_step`
+### `quantiva_p2_quantile_i32_step`
 
 Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 
 ```c
-quantiva_p2_quantile_i32_experiment_step(quantiva_p2_quantile_i32_experiment_state *state, int32_t sample);
+quantiva_p2_quantile_i32_step(quantiva_p2_quantile_i32_state *state, int32_t sample);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -824,12 +824,12 @@ quantiva_q_cbrt_q16(int32_t x);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_q_centered_map_experiment`
+### `quantiva_q_centered_map`
 
 Header: [`include/quantiva/centered_map.h`](../include/quantiva/centered_map.h)
 
 ```c
-quantiva_q_centered_map_experiment(int32_t value,int32_t center,uint32_t radius,int32_t *q1_15);
+quantiva_q_centered_map(int32_t value,int32_t center,uint32_t radius,int32_t *q1_15);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -914,12 +914,12 @@ quantiva_q_hard_sigmoid_q16(int32_t x, int32_t *out);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_q_headroom_i32_experiment`
+### `quantiva_q_headroom_i32`
 
 Header: [`include/quantiva/q_headroom.h`](../include/quantiva/q_headroom.h)
 
 ```c
-quantiva_q_headroom_i32_experiment(int32_t value);
+quantiva_q_headroom_i32(int32_t value);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -964,12 +964,12 @@ quantiva_q_lorentzian_q16(int32_t z, int32_t *density);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_q_norm_linf_i32_experiment`
+### `quantiva_q_norm_linf_i32`
 
 Header: [`include/quantiva/norm_linf.h`](../include/quantiva/norm_linf.h)
 
 ```c
-quantiva_q_norm_linf_i32_experiment(const int32_t *values,size_t count,uint32_t *norm);
+quantiva_q_norm_linf_i32(const int32_t *values,size_t count,uint32_t *norm);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -1024,22 +1024,22 @@ quantiva_q_ratio_to_ppm(int32_t ratio_raw, unsigned fractional_bits, int64_t *pp
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_q_shift_sat_i32_experiment`
+### `quantiva_q_shift_sat_i32`
 
 Header: [`include/quantiva/q_shift_sat.h`](../include/quantiva/q_shift_sat.h)
 
 ```c
-quantiva_q_shift_sat_i32_experiment(int32_t value,unsigned shift);
+quantiva_q_shift_sat_i32(int32_t value,unsigned shift);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_q_signed_unit_map_experiment`
+### `quantiva_q_signed_unit_map`
 
 Header: [`include/quantiva/signed_unit_map.h`](../include/quantiva/signed_unit_map.h)
 
 ```c
-quantiva_q_signed_unit_map_experiment(int32_t value,int32_t input_min,int32_t input_max,int32_t *q1_15);
+quantiva_q_signed_unit_map(int32_t value,int32_t input_min,int32_t input_max,int32_t *q1_15);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -1054,12 +1054,12 @@ quantiva_q_softplus_q16(int32_t x, int32_t *out);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_q_unit_interval_map_experiment`
+### `quantiva_q_unit_interval_map`
 
 Header: [`include/quantiva/unit_map.h`](../include/quantiva/unit_map.h)
 
 ```c
-quantiva_q_unit_interval_map_experiment(int32_t value,int32_t input_min,int32_t input_max,uint32_t *q0_16);
+quantiva_q_unit_interval_map(int32_t value,int32_t input_min,int32_t input_max,uint32_t *q0_16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -1294,12 +1294,12 @@ quantiva_root_secant_bounded_q(int32_t lo_q, int32_t hi_q, int32_t f_lo_q, int32
 
 Proposes a secant coordinate inside an ordered bracket. For nonzero endpoint residuals they must have opposite signs; an endpoint zero is returned with its corresponding status. A rounded secant endpoint falls back to midpoint, and adjacent integer endpoints report GRID_EXHAUSTED. Invalid input preserves both outputs. Direct test: `tests/root_secant_bounded_q_test_rm_root_secant_bounded_q.c`.
 
-### `quantiva_root_shaper_q16_experiment`
+### `quantiva_root_shaper_q16`
 
 Header: [`include/quantiva/root_shaper_q.h`](../include/quantiva/root_shaper_q.h)
 
 ```c
-quantiva_root_shaper_q16_experiment(uint32_t input_q16,uint32_t *out_q16);
+quantiva_root_shaper_q16(uint32_t input_q16,uint32_t *out_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -1314,12 +1314,12 @@ quantiva_runtime_active_ratio_q(uint64_t active_ticks, uint64_t total_ticks, uin
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
-### `quantiva_s_curve_map_q16_experiment`
+### `quantiva_s_curve_map_q16`
 
 Header: [`include/quantiva/s_curve_map_q.h`](../include/quantiva/s_curve_map_q.h)
 
 ```c
-quantiva_s_curve_map_q16_experiment(uint32_t input_q16, uint32_t *out_q16);
+quantiva_s_curve_map_q16(uint32_t input_q16, uint32_t *out_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
@@ -1396,12 +1396,12 @@ Contract: uniformly sample the periodic table at Q0.32 phase, wrap the final sam
 
 Direct test: `tests/direct_coverage_gaps.c`, `tests/quantiva_sine_lut_interp_q_differential.c`
 
-### `quantiva_softclip_q_experiment`
+### `quantiva_softclip_q`
 
 Header: [`include/quantiva/softclip_q.h`](../include/quantiva/softclip_q.h)
 
 ```c
-quantiva_softclip_q_experiment(int32_t raw,unsigned frac_bits,int32_t *out);
+quantiva_softclip_q(int32_t raw,unsigned frac_bits,int32_t *out);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.

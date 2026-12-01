@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-bool quantiva_q_norm_linf_i32_experiment(const int32_t *values,size_t count,uint32_t *norm);
+bool quantiva_q_norm_linf_i32(const int32_t *values,size_t count,uint32_t *norm);
 
 #ifdef __cplusplus
 }

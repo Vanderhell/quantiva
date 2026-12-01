@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-bool quantiva_softclip_q_experiment(int32_t raw,unsigned frac_bits,int32_t *out)
+bool quantiva_softclip_q(int32_t raw,unsigned frac_bits,int32_t *out)
 {
     uint64_t scale,mag,num,den,q,r;
     int64_t signed_q;

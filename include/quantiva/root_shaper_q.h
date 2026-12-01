@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-bool quantiva_root_shaper_q16_experiment(uint32_t input_q16,uint32_t *out_q16);
+bool quantiva_root_shaper_q16(uint32_t input_q16,uint32_t *out_q16);
 
 #ifdef __cplusplus
 }

@@ -11,7 +11,7 @@ static unsigned popcount32(uint32_t x)
     return (unsigned)(x & UINT32_C(0x3F));
 }
 
-bool quantiva_jaccard_bits_q_experiment(uint32_t a, uint32_t b, unsigned bit_count,
+bool quantiva_jaccard_bits_q(uint32_t a, uint32_t b, unsigned bit_count,
                                   uint32_t *score_q16)
 {
     uint32_t mask, intersection, union_count, numerator, quotient, remainder;

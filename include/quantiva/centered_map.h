@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-bool quantiva_q_centered_map_experiment(int32_t value,int32_t center,uint32_t radius,int32_t *q1_15);
+bool quantiva_q_centered_map(int32_t value,int32_t center,uint32_t radius,int32_t *q1_15);
 
 #ifdef __cplusplus
 }

@@ -1,7 +1,7 @@
 #include "quantiva/frugal.h"
 #include <stddef.h>
 
-bool quantiva_frugal_quantile_i32_experiment_init(quantiva_frugal_quantile_i32_experiment_state *state,
+bool quantiva_frugal_quantile_i32_init(quantiva_frugal_quantile_i32_state *state,
                                             uint16_t p_q16)
 {
     if ((state == NULL) || (p_q16 == 0u)) return false;
@@ -11,7 +11,7 @@ bool quantiva_frugal_quantile_i32_experiment_init(quantiva_frugal_quantile_i32_e
     return true;
 }
 
-bool quantiva_frugal_quantile_i32_experiment_step(quantiva_frugal_quantile_i32_experiment_state *state,
+bool quantiva_frugal_quantile_i32_step(quantiva_frugal_quantile_i32_state *state,
                                             int32_t sample, uint16_t random_q16)
 {
     uint32_t p;

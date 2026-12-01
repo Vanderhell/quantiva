@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-uint8_t quantiva_q_headroom_i32_experiment(int32_t value);
+uint8_t quantiva_q_headroom_i32(int32_t value);
 
 #ifdef __cplusplus
 }

@@ -69,7 +69,7 @@ int main(void)
     CHECK(decimal_places == 0u);
     CHECK(quantiva_dewpoint_hint_q(5000u, 2000, &temperature));
     CHECK(temperature <= 2000 && temperature >= -2000);
-    CHECK(quantiva_experiment_harvest_storage_margin_uJ(1000u, 5000u, 3000u,
+    CHECK(quantiva_harvest_storage_margin_uJ(1000u, 5000u, 3000u,
           100u, 1000u, 1000u, &margin) && margin == INT64_C(7900000));
     CHECK(quantiva_heat_index_hint_q(8000, 5000u, &temperature));
     CHECK(quantiva_kalman2_cov_update_q(&prior, 32768, 0, 65536, &posterior));

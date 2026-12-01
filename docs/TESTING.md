@@ -101,4 +101,8 @@ For commit 60cd9919c16ca59e14aa0d112acf2a05a63f4596, GCC 16.1.0 MinGW UCRT Relea
 The pushed commit `bdb680926f898e77f7cc124e84331872c300de08` triggered [GitHub Actions run 46444733168](https://github.com/Vanderhell/quantiva/actions/runs/46444733168). All eight jobs failed before starting any steps (zero steps), so remote CI is blocked and did not execute tests.
 
 
-The public `quantiva_surprisal_q_experiment` duplicate was removed from the Quantiva API and its algorithm moved into the internal implementation of `quantiva_surprisal_q`. The test-only legacy alias routes archived `pc_surprisal_q_experiment` calls to the current wrapper. This does not remove the mathematical primitive; Statelis remains its primary owner. The current GCC strict C99 Release full suite, including the exhaustive Quantiva wrapper oracle, passed 412/412 after this API-surface change.
+The public `quantiva_surprisal_q` duplicate was removed from the Quantiva API and its algorithm moved into the internal implementation of `quantiva_surprisal_q`. The test-only legacy alias routes archived `pc_surprisal_q` calls to the current wrapper. This does not remove the mathematical primitive; Statelis remains its primary owner. The current GCC strict C99 Release full suite, including the exhaustive Quantiva wrapper oracle, passed 412/412 after this API-surface change.
+
+### Current product naming revision
+
+The APIs and state types that carried research-state suffixes were renamed in public headers, source filenames and maintained test callers. Preserved archive tests retain their original names and are mapped to current Quantiva symbols by test-only CMake compile definitions. MSVC 19.42.34444.0, Visual Studio 2022 x64, strict warnings passed **398/398 CTest in Debug** and **398/398 in Release** on this revision. The compiler lacks `__int128`, so 17 optional wide-integer tests were skipped as documented by CMake capability detection.

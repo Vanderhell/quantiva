@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-int32_t quantiva_q_shift_sat_i32_experiment(int32_t value,unsigned shift);
+int32_t quantiva_q_shift_sat_i32(int32_t value,unsigned shift);
 
 #ifdef __cplusplus
 }

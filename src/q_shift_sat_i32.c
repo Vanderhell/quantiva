@@ -1,7 +1,7 @@
 #include "quantiva/q_shift_sat.h"
 #include <limits.h>
 
-int32_t quantiva_q_shift_sat_i32_experiment(int32_t x, unsigned shift)
+int32_t quantiva_q_shift_sat_i32(int32_t x, unsigned shift)
 {
     uint32_t magnitude;
     uint32_t limit;

@@ -11,12 +11,12 @@ typedef struct {
     double q[5];
     double n[5];
     double desired_n[5];
-} pc_p2_quantile_i32_experiment_state;
+} pc_p2_quantile_i32_state;
 
-bool pc_p2_quantile_i32_experiment_init(pc_p2_quantile_i32_experiment_state *state,
+bool pc_p2_quantile_i32_init(pc_p2_quantile_i32_state *state,
                                         uint32_t p_q16);
-bool pc_p2_quantile_i32_experiment_step(pc_p2_quantile_i32_experiment_state *state,
+bool pc_p2_quantile_i32_step(pc_p2_quantile_i32_state *state,
                                         int32_t sample);
-bool pc_p2_quantile_i32_experiment_estimate(
-    const pc_p2_quantile_i32_experiment_state *state, double *estimate_out);
+bool pc_p2_quantile_i32_estimate(
+    const pc_p2_quantile_i32_state *state, double *estimate_out);
 #endif

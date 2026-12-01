@@ -1,7 +1,7 @@
 #include "quantiva/harvest_storage_margin.h"
 #include <stddef.h>
 
-bool quantiva_experiment_harvest_storage_margin_uJ(uint32_t c_mF,
+bool quantiva_harvest_storage_margin_uJ(uint32_t c_mF,
     uint32_t v_mV, uint32_t floor_mV, uint32_t load_mW,
     uint32_t duration_ms, uint32_t eta_permille, int64_t *margin_uJ)
 {

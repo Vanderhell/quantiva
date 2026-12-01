@@ -2,7 +2,7 @@
 #include "quantiva/sine_lut_interp_q.h"
 #include <stddef.h>
 
-bool quantiva_experiment_quadrature_nco_q(const int32_t *sine_table, uint32_t count,
+bool quantiva_quadrature_nco_q(const int32_t *sine_table, uint32_t count,
                                     uint32_t *phase, uint32_t increment,
                                     int32_t *i_sample, int32_t *q_sample)
 {
