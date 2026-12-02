@@ -870,7 +870,7 @@ Header: [`include/quantiva/q_db_from_ratio_q16.h`](../include/quantiva/q_db_from
 quantiva_q_db_from_ratio_q16(int32_t ratio, int32_t *db);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: converts a positive Q16.16 amplitude ratio to Q16.16 decibels using `20*log10(ratio)`, rounded to nearest-even. Zero/negative ratios and a NULL output pointer fail without modifying output. The implementation uses a fixed-point logarithm series. Direct test: [`q_db_from_ratio_experiment.c`](../tests/q_db_from_ratio_experiment.c), which checks a systematic low-ratio grid, boundaries and one million seeded values against long-double `log10`; its acceptance tolerance is one output code, not a proven global bound.
 
 ### `quantiva_q_decimal_error`
 
@@ -1034,7 +1034,7 @@ Header: [`include/quantiva/q_ratio_from_db_q16.h`](../include/quantiva/q_ratio_f
 quantiva_q_ratio_from_db_q16(int32_t db, int32_t *ratio);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: converts Q16.16 decibels to a positive Q16.16 amplitude ratio using `10^(dB/20)`. Values at or below -7,000,000 raw dB codes return zero; values above 6,553,600 fail, as do results above `INT32_MAX`. The implementation uses fixed-point logarithm/exponential approximations. The direct test [`q_ratio_from_db_experiment.c`](../tests/q_ratio_from_db_experiment.c) checks every integer raw dB input from -7,000,000 through 6,553,600 and one million seeded values against long-double `pow`; it passed with GCC 16.1.0 Debug, with an observed maximum difference of 2 output codes. This measurement is specific to that test/reference environment.
 
 ### `quantiva_q_ratio_to_ppm`
 
