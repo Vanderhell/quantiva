@@ -362,7 +362,7 @@ Header: [`include/quantiva/cubic_hermite_monotone_q.h`](../include/quantiva/cubi
 quantiva_cubic_hermite_monotone_q(int16_t y0_q15, int16_t y1_q15, int32_t tangent0_q15, int32_t tangent1_q15, uint32_t t_q0_16, int16_t *value_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Symmetrically expands a closed 3D integer box by `amount` on all six faces. Each lower coordinate must be no greater than its matching upper coordinate, and every expanded coordinate must fit `int32_t`. A NULL output or invalid box/overflow returns `false` without writing any element; success writes `[x0,y0,z0,x1,y1,z1]`. Direct test: [`aabb3_expand_i32_test_c.c`](../tests/aabb3_expand_i32_test_c.c).
 
 ### `quantiva_decimal_is_power10_u32`
 
@@ -528,7 +528,7 @@ Header: [`include/quantiva/goodput_q.h`](../include/quantiva/goodput_q.h)
 quantiva_goodput_q(uint32_t payload_bytes, uint32_t elapsed_ticks, uint32_t timer_hz, uint32_t *goodput_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes payload throughput in unsigned Q16.16 units per second as `payload_bytes * timer_hz / elapsed_ticks`, rounded to nearest-even. `elapsed_ticks` and `timer_hz` must be nonzero and output non-NULL. A result above `UINT32_MAX` is rejected; all failures preserve output. Direct test: [`goodput_q_test_goodput.c`](../tests/goodput_q_test_goodput.c).
 
 ### `quantiva_halflife_from_decay_q`
 
@@ -880,7 +880,7 @@ Header: [`include/quantiva/q_decimal_error.h`](../include/quantiva/q_decimal_err
 quantiva_q_decimal_error(int32_t q_raw, unsigned f, int32_t coefficient, unsigned p, quantiva_decimal_error *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the exact, unreduced rational error `q_raw / 2^f - coefficient / 10^p` as a signed numerator over an unsigned denominator. Requires `f <= 31`, `p <= 9` and non-NULL output. The fraction is exact; it is not reduced to lowest terms. Direct check: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_q_decimal_places`
 
@@ -890,7 +890,7 @@ Header: [`include/quantiva/q_decimal_places.h`](../include/quantiva/q_decimal_pl
 quantiva_q_decimal_places(int64_t raw, unsigned fractional_bits, unsigned *places);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the minimum number of decimal fractional digits needed to represent `raw / 2^fractional_bits` exactly. `fractional_bits` must be 0..63; zero raw or zero fractional bits yields zero places. Handles `INT64_MIN` without signed negation overflow. NULL output or an invalid bit count returns `false` without changing output. Direct tests: [`q_decimal_places_differential.c`](../tests/q_decimal_places_differential.c) and [`q_decimal_places_test_invalid.c`](../tests/q_decimal_places_test_invalid.c).
 
 ### `quantiva_q_erf_approx_q16`
 
@@ -1110,7 +1110,7 @@ Header: [`include/quantiva/quantize_pow2_u32.h`](../include/quantiva/quantize_po
 quantiva_quantize_pow2_u32(uint32_t value, unsigned shift, uint32_t *quantized);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Rounds an unsigned value to the nearest multiple of `2^shift`, ties to even. Valid shifts are 0..31; if the rounded multiple exceeds `UINT32_MAX`, the call fails unchanged. A NULL output or invalid shift also fails unchanged. Direct test: [`quantize_pow2_u32_test_basic.c`](../tests/quantize_pow2_u32_test_basic.c).
 
 ### `quantiva_quantize_unsigned_u32`
 
@@ -1120,7 +1120,7 @@ Header: [`include/quantiva/quantize_unsigned_u32.h`](../include/quantiva/quantiz
 quantiva_quantize_unsigned_u32(uint32_t value, uint32_t step, uint32_t *quantized);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Rounds `value` to the nearest nonnegative multiple of positive `step`, with exact halfway cases rounded to an even multiple index. If the rounded result exceeds `UINT32_MAX`, the call fails and preserves output. A zero step or NULL output also fails unchanged. Direct test: [`quantize_unsigned_u32_test_basic.c`](../tests/quantize_unsigned_u32_test_basic.c).
 
 ### `quantiva_queue_age_max_u32`
 
@@ -1130,7 +1130,7 @@ Header: [`include/quantiva/queue_age_max_u32.h`](../include/quantiva/queue_age_m
 quantiva_queue_age_max_u32(uint32_t now, const uint32_t *enqueue_ticks, size_t count, uint32_t *max_age);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the maximum modulo-2^32 age `now - enqueue_ticks[i]` from a nonempty timestamp array. Every age must be strictly less than `2^31` ticks, so the timestamp snapshot is unambiguous only within that half-range. NULL pointers, zero count or any out-of-range age fail without changing output. Direct test: [`queue_age_max_u32_test_age.c`](../tests/queue_age_max_u32_test_age.c).
 
 ### `quantiva_queue_headroom_u32`
 
@@ -1140,7 +1140,7 @@ Header: [`include/quantiva/queue_headroom_u32.h`](../include/quantiva/queue_head
 quantiva_queue_headroom_u32(uint32_t capacity, uint32_t used, uint32_t *headroom);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns `capacity - used` when `capacity > 0` and `used <= capacity`. A NULL output or invalid values return `false` without modifying output. Direct test: [`queue_headroom_u32_test_headroom.c`](../tests/queue_headroom_u32_test_headroom.c).
 
 ### `quantiva_quota_remaining_u32`
 
