@@ -1458,7 +1458,7 @@ Header: [`include/quantiva/tau_from_decay_q.h`](../include/quantiva/tau_from_dec
 quantiva_tau_from_decay_q(uint32_t retention_q16, uint32_t *tau_steps);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: accepts Q0.16 retention values 24109..65535, corresponding to the documented inverse-decay domain. It returns an integer step count for `tau = -1 / ln(retention / 65536)`, rounded to nearest-even. NULL output or out-of-range retention fails without changing the output. The implementation uses a fixed 47-bit logarithm approximation and special cases the two top-end values; no global approximation bound is claimed. Direct test: [`tau_from_decay_q_test_tau_inverse.c`](../tests/tau_from_decay_q_test_tau_inverse.c).
 
 ### `quantiva_tick24_expand_u32`
 
@@ -1468,7 +1468,7 @@ Header: [`include/quantiva/tick24_expand_u32.h`](../include/quantiva/tick24_expa
 quantiva_tick24_expand_u32(uint32_t reference, uint32_t raw24, uint32_t *expanded);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: expands the low 24 bits of a reference and `raw24` to the nearest representable `uint32_t` epoch. The true separation must be strictly less than 2^23 ticks; the exact antipode, raw values above `0xFFFFFF`, and additions/subtractions outside the uint32 range fail without modifying output. Direct test: [`tick24_expand_u32_test_differential.c`](../tests/tick24_expand_u32_test_differential.c).
 
 ### `quantiva_tick8_expand_u32`
 
@@ -1478,7 +1478,7 @@ Header: [`include/quantiva/tick8_expand_u32.h`](../include/quantiva/tick8_expand
 quantiva_tick8_expand_u32(uint32_t reference, uint8_t raw, uint32_t *expanded);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: expands an 8-bit wrapping tick to the nearest representable `uint32_t` epoch. The true separation must be strictly less than 128 ticks; the antipode and uint32 endpoint overflow/underflow fail without modifying output. Direct test: [`tick8_expand_u32_test_differential.c`](../tests/tick8_expand_u32_test_differential.c).
 
 ### `quantiva_touch_calibrate3_q`
 
@@ -1488,7 +1488,7 @@ Header: [`include/quantiva/touch_calibrate3_q.h`](../include/quantiva/touch_cali
 quantiva_touch_calibrate3_q(const quantiva_touch_calibration_point_q calibration[3], int16_t raw_x, int16_t raw_y, int32_t *screen_x_q16_16, int32_t *screen_y_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the exact affine map defined by three paired raw/screen calibration points, returning signed Q16.16 screen coordinates with one nearest-even rounding per axis. The raw points must be non-collinear; queries outside the calibration triangle are extrapolated. NULL pointers, aliased output pointers, a singular raw triangle, or an unrepresentable result fail without modifying either output. Direct test: [`touch_calibrate3_q_test_implementation.c`](../tests/touch_calibrate3_q_test_implementation.c).
 
 ### `quantiva_touch_velocity_q`
 
@@ -1498,7 +1498,7 @@ Header: [`include/quantiva/touch_velocity_q.h`](../include/quantiva/touch_veloci
 quantiva_touch_velocity_q(int32_t start_x_q16_16, int32_t start_y_q16_16, int32_t current_x_q16_16, int32_t current_y_q16_16, uint32_t start_time_us, uint32_t now_us, int32_t *velocity_x_q16_16_per_s, int32_t *velocity_y_q16_16_per_s);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes each Q16.16 coordinate velocity per second as `(current - start) * 1,000,000 / elapsed_us`, rounded to nearest-even. Elapsed time is modulo 2^32 and the actual interval must be less than one full wrap; zero elapsed is invalid. NULL or identical output pointers, or either result outside `int32_t`, fail and preserve both outputs. Direct test: [`touch_velocity_q_test_implementation.c`](../tests/touch_velocity_q_test_implementation.c).
 
 ### `quantiva_trajectory_trapezoid_step_q`
 
@@ -1508,7 +1508,7 @@ Header: [`include/quantiva/trajectory_trapezoid_step_q.h`](../include/quantiva/t
 quantiva_trajectory_trapezoid_step_q(int32_t position_q16, int32_t velocity_start_q16_per_s, int32_t velocity_end_q16_per_s, uint32_t dt_us, int32_t *position_out_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: integrates one Q16.16 position step using the trapezoidal displacement `(v_start + v_end) * dt_us / 2,000,000`, where velocities are Q16.16 units per second and `dt_us` is 0..65535. The displacement is rounded to nearest-even before adding to position. NULL output, an invalid duration, or an out-of-range final position fails without modifying output. Direct tests: [`trajectory_trapezoid_step_q_driver.c`](../tests/trajectory_trapezoid_step_q_driver.c) and [`trajectory_trapezoid_step_q_api.c`](../tests/trajectory_trapezoid_step_q_api.c).
 
 ### `quantiva_ultimate_gain_q`
 
@@ -1518,7 +1518,7 @@ Header: [`include/quantiva/ultimate_gain_q.h`](../include/quantiva/ultimate_gain
 quantiva_ultimate_gain_q(int32_t relay_amplitude_q16_16, int32_t process_amplitude_q16_16, int32_t *gain_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: estimates the relay ultimate gain as `4 * relay_amplitude / (pi * process_amplitude)` for positive Q16.16 amplitudes, returning Q16.16. It uses the fixed Q30 approximation of `4/pi` and rounds the integer quotient to nearest-even. NULL output, nonpositive amplitudes, or a result above `INT32_MAX` fails without modifying output. The approximation constant is finite precision; no universal error bound is claimed. Direct test: [`ultimate_gain_q_test_ultimate_gain.c`](../tests/ultimate_gain_q_test_ultimate_gain.c).
 
 ### `quantiva_weight_normalize_q`
 
@@ -1528,7 +1528,7 @@ Header: [`include/quantiva/weight_normalize_q.h`](../include/quantiva/weight_nor
 quantiva_weight_normalize_q(const uint32_t *weights,size_t count,uint32_t *normalized);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: normalizes 1..32 unsigned weights to Q16.16 values whose integer sum is exactly 65536. The sum of input weights must be nonzero. It uses floor shares then distributes remaining codes by descending fractional remainder; equal remainders favor the lower input index. Zero individual weights are allowed. Exact input/output aliasing is supported; partial overlap is unsupported. Invalid pointers/count or all-zero weights fail before writing. Direct test: [`weight_normalize_q_experiment.c`](../tests/weight_normalize_q_experiment.c).
 
 ### `quantiva_write_amplification_q`
 
@@ -1538,4 +1538,4 @@ Header: [`include/quantiva/write_amplification_q.h`](../include/quantiva/write_a
 quantiva_write_amplification_q(uint32_t physical_bytes, uint32_t host_bytes, uint32_t *waf_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes `physical_bytes / host_bytes` as unsigned Q16.16, rounded to nearest-even. A zero host count or NULL output fails; a mathematically rounded result above `UINT32_MAX` is rejected. Failure leaves output unchanged. Direct test: [`write_amplification_q_test_write_amplification_q.c`](../tests/write_amplification_q_test_write_amplification_q.c).
