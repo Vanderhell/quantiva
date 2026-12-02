@@ -444,7 +444,7 @@ Header: [`include/quantiva/harvest_storage_margin.h`](../include/quantiva/harves
 quantiva_harvest_storage_margin_uJ(uint32_t capacitance_mF, uint32_t storage_mV, uint32_t floor_mV, uint32_t load_mW, uint32_t duration_ms, uint32_t efficiency_permille, int64_t *margin_uJ);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns the conservative usable capacitor-energy margin in microjoules: stored energy is floored from `C_mF * (Vstorage_mV^2 - Vfloor_mV^2) / 2000`, while load energy is rounded upward from `load_mW * duration_ms * 1000 / efficiency_permille`. Bounds are capacitance 1..1,000,000 mF, storage voltage 1..100,000 mV, floor below storage, load and duration at most 1,000,000, and efficiency 1..1,000 permille. Invalid inputs or NULL output fail without modifying output. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_quadrature_nco_q`
 
@@ -454,7 +454,7 @@ Header: [`include/quantiva/quadrature_nco_q.h`](../include/quantiva/quadrature_n
 quantiva_quadrature_nco_q(const int32_t *sine_table, uint32_t count, uint32_t *phase, uint32_t increment, int32_t *i_sample, int32_t *q_sample);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: reads sine at the caller's Q0.32 turn phase for I and at phase plus one quarter turn modulo 2^32 for Q, then advances the caller-owned phase by `increment` modulo 2^32. It requires a non-NULL table with nonzero count and non-NULL phase/output pointers; writable objects must not overlap. If either lookup fails, outputs and phase remain unchanged. Direct test: [`quadrature_nco_q_test_quadrature_nco.c`](../tests/quadrature_nco_q_test_quadrature_nco.c).
 
 ### `quantiva_frame_efficiency_q`
 
@@ -580,7 +580,7 @@ Header: [`include/quantiva/kalman2_cov_update_q.h`](../include/quantiva/kalman2_
 quantiva_kalman2_cov_update_q(const quantiva_kalman2_cov_q *prior, int32_t gain_pos_q16_16, int32_t gain_vel_q16_16, int32_t measurement_variance_q16_16, quantiva_kalman2_cov_q *posterior);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: applies the Joseph covariance update for scalar position observation H=[1,0] to a caller-supplied symmetric Q16.16 covariance. The prior must be positive semidefinite, position gain must be 0..65536, and measurement variance must be nonnegative. It rounds each fixed-point multiplication to nearest-even and rejects intermediate/final overflow or a non-PSD result. NULL pointers or any rejection preserve the posterior output. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_kalman2_gain_vel_q`
 
@@ -590,7 +590,7 @@ Header: [`include/quantiva/kalman2_gain_vel_q.h`](../include/quantiva/kalman2_ga
 quantiva_kalman2_gain_vel_q(int32_t p00_q16_16, int32_t p01_q16_16, int32_t measurement_variance_q16_16, int32_t *gain_vel_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the signed Q16.16 velocity cross-gain `P01/(P00+R)`, using the full widened sum and nearest-even rounding. `P00` and measurement variance `R` must be nonnegative with positive sum; NULL output or an unrepresentable result fails without modifying output. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_kalman2_update_vel_q`
 
@@ -600,7 +600,7 @@ Header: [`include/quantiva/kalman2_update_vel_q.h`](../include/quantiva/kalman2_
 quantiva_kalman2_update_vel_q(int32_t velocity_pred_q16_16, int32_t position_pred_q16_16, int32_t position_meas_q16_16, int32_t velocity_gain_q16_16, int32_t *velocity_next_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: applies the signed Q16.16 cross-gain correction `velocity_pred + gain_vel*(position_meas-position_pred)` with nearest-even division by 65536. Any `int32_t` input gain is accepted; NULL output or a final result outside `int32_t` fails without modifying output. Direct test: [`kalman2_update_vel_q_sanitizer_smoke.c`](../tests/kalman2_update_vel_q_sanitizer_smoke.c).
 
 ### `quantiva_lagrange2_q`
 
@@ -1200,7 +1200,7 @@ Header: [`include/quantiva/rational_eval_q.h`](../include/quantiva/rational_eval
 quantiva_rational_eval_q(const int16_t *num,size_t num_count,const int16_t *den,size_t den_count,int32_t x_q15,int16_t *out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates ascending-power numerator and denominator polynomials, each with 1..8 Q1.15 coefficients, at Q1.15 x in [-1,1], then returns their ratio in Q1.15. Horner stages and final ratio use nearest-even rounding. A zero evaluated denominator, NULL pointers, invalid counts/x, or an out-of-range result fails without modifying output. Direct test: [`rational_eval_q_test_candidate.c`](../tests/rational_eval_q_test_candidate.c).
 
 ### `quantiva_required_accel_q`
 
@@ -1240,7 +1240,7 @@ Header: [`include/quantiva/resistive_temp_comp_q.h`](../include/quantiva/resisti
 quantiva_resistive_temp_comp_q(uint32_t measured_ohm, int32_t delta_temp_centi_c, int32_t tcr_ppm_per_c, uint32_t *reference_ohm);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: corrects a whole-ohm measured resistance to the reference temperature with the first-order TCR model `Rref = Rmeasured / (1 + TCR_ppm_per_C * delta_temp_centi_C / 100,000,000)`, rounded nearest-even. Temperature delta is measured minus reference; TCR and delta may be signed. A nonpositive correction factor, result above `UINT32_MAX`, or NULL output fails without modifying output. Direct test: [`resistive_temp_comp_q_test_vectors.c`](../tests/resistive_temp_comp_q_test_vectors.c).
 
 ### `quantiva_rf_noise_floor_q`
 
@@ -1384,7 +1384,7 @@ Header: [`include/quantiva/scalar_kalman_gain_q.h`](../include/quantiva/scalar_k
 quantiva_scalar_kalman_gain_q(int32_t prior_variance_q16_16, int32_t measurement_variance_q16_16, int32_t *gain_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes scalar Q16.16 Kalman gain `P/(P+R)` with nearest-even rounding. Prior and measurement variances must be nonnegative and their sum nonzero. NULL output or invalid variances fails without modifying output. Direct test: [`scalar_kalman_gain_q_test_kalman_gain.c`](../tests/scalar_kalman_gain_q_test_kalman_gain.c).
 
 ### `quantiva_scalar_outlier_gate_q`
 
@@ -1404,7 +1404,7 @@ Header: [`include/quantiva/scalar_update_q.h`](../include/quantiva/scalar_update
 quantiva_scalar_update_q(int32_t prior_q16_16, int32_t measurement_q16_16, int32_t gain_q16_16, int32_t *updated_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: updates a Q16.16 prior toward a Q16.16 measurement by the Q16.16 gain: `prior + gain*(measurement-prior)`. Gain must be in [0,65536]; the product is rounded nearest-even and the final value must fit `int32_t`. NULL output, invalid gain or overflow fails without modifying output. Direct test: [`scalar_update_q_test_scalar_update.c`](../tests/scalar_update_q_test_scalar_update.c).
 
 ### `quantiva_secant_step_q`
 
@@ -1436,7 +1436,7 @@ Header: [`include/quantiva/softclip_q.h`](../include/quantiva/softclip_q.h)
 quantiva_softclip_q(int32_t raw,unsigned frac_bits,int32_t *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the rational softsign `x/(1+|x|)` in a caller-selected fixed-point format with `frac_bits` 1..30, rounding to nearest-even. Every `int32_t` raw input is accepted; NULL output or invalid fractional-bit count fails without modifying output. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
