@@ -414,6 +414,8 @@ quantiva_dice_bits_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *score_q1
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_error_feedback_quantize_i32`
 
 Header: [`include/quantiva/error_feedback_quantize_i32.h`](../include/quantiva/error_feedback_quantize_i32.h)
@@ -474,6 +476,8 @@ quantiva_frugal_quantile_i32_init(quantiva_frugal_quantile_i32_state *state, uin
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_frugal_quantile_i32_step`
 
 Header: [`include/quantiva/frugal.h`](../include/quantiva/frugal.h)
@@ -483,6 +487,8 @@ quantiva_frugal_quantile_i32_step(quantiva_frugal_quantile_i32_state *state, int
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_gate_counter_hz_q`
 
@@ -563,6 +569,8 @@ quantiva_jaccard_bits_q(uint32_t a, uint32_t b, unsigned bit_count, uint32_t *sc
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_kalman2_cov_update_q`
 
@@ -704,6 +712,8 @@ quantiva_overlap_coefficient_bits_q(uint32_t a,uint32_t b,unsigned bit_count,uin
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_p2_quantile_i32_estimate`
 
 Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
@@ -713,6 +723,8 @@ quantiva_p2_quantile_i32_estimate( const quantiva_p2_quantile_i32_state *state, 
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_p2_quantile_i32_init`
 
@@ -724,6 +736,8 @@ quantiva_p2_quantile_i32_init(quantiva_p2_quantile_i32_state *state, uint32_t p_
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_p2_quantile_i32_step`
 
 Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
@@ -733,6 +747,8 @@ quantiva_p2_quantile_i32_step(quantiva_p2_quantile_i32_state *state, int32_t sam
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_poisson_pmf_small_q`
 
@@ -834,6 +850,8 @@ quantiva_q_centered_map(int32_t value,int32_t center,uint32_t radius,int32_t *q1
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_q_convert_sat`
 
 Header: [`include/quantiva/q_convert_sat.h`](../include/quantiva/q_convert_sat.h)
@@ -924,6 +942,8 @@ quantiva_q_headroom_i32(int32_t value);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_q_hypot2`
 
 Header: [`include/quantiva/q_hypot2.h`](../include/quantiva/q_hypot2.h)
@@ -973,6 +993,8 @@ quantiva_q_norm_linf_i32(const int32_t *values,size_t count,uint32_t *norm);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_q_percent_to_ratio`
 
@@ -1034,6 +1056,8 @@ quantiva_q_shift_sat_i32(int32_t value,unsigned shift);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_q_signed_unit_map`
 
 Header: [`include/quantiva/signed_unit_map.h`](../include/quantiva/signed_unit_map.h)
@@ -1043,6 +1067,8 @@ quantiva_q_signed_unit_map(int32_t value,int32_t input_min,int32_t input_max,int
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_q_softplus_q16`
 
@@ -1063,6 +1089,8 @@ quantiva_q_unit_interval_map(int32_t value,int32_t input_min,int32_t input_max,u
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_quantize_log2_u32`
 
@@ -1304,6 +1332,8 @@ quantiva_root_shaper_q16(uint32_t input_q16,uint32_t *out_q16);
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
 
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
+
 ### `quantiva_runtime_active_ratio_q`
 
 Header: [`include/quantiva/runtime_active_ratio_q.h`](../include/quantiva/runtime_active_ratio_q.h)
@@ -1323,6 +1353,8 @@ quantiva_s_curve_map_q16(uint32_t input_q16, uint32_t *out_q16);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_saturating_cast_i64_i32`
 
@@ -1405,6 +1437,8 @@ quantiva_softclip_q(int32_t raw,unsigned frac_bits,int32_t *out);
 ```
 
 Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+
+Direct test: [`candidate_direct_coverage.c`](../tests/candidate_direct_coverage.c).
 
 ### `quantiva_surprisal_q`
 

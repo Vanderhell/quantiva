@@ -9,7 +9,8 @@
 
 ## Host validation evidence
 
-- GCC 16.1.0 strict C99 Release: 412/412 CTest PASS after the public API surface reached 150 functions.
+- GCC 16.1.0 strict C99 Debug and Release: 416/416 CTest PASS on the current 150-function public surface, including the new direct coverage test.
+- MSVC 19.42.34444 and ClangCL 19.1.5: the new direct coverage test passed in Debug and Release; full current suites were not rerun with these toolchains.
 - MSVC 19.42.34444 strict Debug and Release: 398/398 CTest PASS on the current API naming revision. Seventeen optional wide-integer tests are not supported by this compiler.
 - GCC and Clang 22.1.8 Debug/Release each passed 409/409 on the preceding 151-function API revision.
 - GCC ASan and UBSan each passed 409/409 on an earlier revision. Sanitizers were not rerun after subsequent API and test changes.

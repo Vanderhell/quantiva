@@ -20,7 +20,11 @@ Use a separate build directory and CMAKE_BUILD_TYPE=Release for optimized builds
 | GCC 16.1.0 | Debug and Release | 409/409 PASS each | Earlier 151-function revision |
 | Clang 22.1.8 | Debug and Release | 409/409 PASS each | Earlier 151-function revision |
 
+Current revision follow-up: GCC 16.1.0 Debug and Release each passed 416/416 tests after adding `candidate_direct_coverage.c`. The new direct test alone also passed under MSVC 19.42 Debug and Release and ClangCL 19.1.5 Debug and Release. The full suite was not rerun with those two compilers in this follow-up.
+
 Tests include deterministic differential references and boundary checks for selected numerical operations. Several test programs execute 100,000 fixed-seed cases per applicable operation. The API reference and individual tests describe their exact coverage; these results are not exhaustive over all possible inputs.
+
+The new direct test calls the current APIs for saturated Q shifts, signed headroom, L-infinity norm, unit/signed/centered interval mapping, soft clipping, Q16 S-curve and root shaping, Jaccard/Dice/overlap bit scores, P² quantile initialization/steps/estimate, and frugal quantile initialization/steps. Its scalar and bit-score loops use 100,000 deterministic cases with independent `long double` or population-count references; stateful checks verify initialization, marker ordering/range, estimator output, and deterministic transition behavior.
 
 Installed C and C++ consumers, selected-source C99 integration, and combined static linking passed local checks.
 
