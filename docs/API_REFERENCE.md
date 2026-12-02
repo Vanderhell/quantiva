@@ -838,7 +838,7 @@ Header: [`include/quantiva/q_cbrt_q16.h`](../include/quantiva/q_cbrt_q16.h)
 quantiva_q_cbrt_q16(int32_t x);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the signed cube root of an `int32_t` Q16.16 input and returns Q16.16, rounded to the nearest integer code with ties to even. Every `int32_t` input is valid; the function has no failure path or output pointer. It uses a bounded integer search and exact integer rounding comparison. Direct test: [`q_cbrt_experiment.c`](../tests/q_cbrt_experiment.c) checks all int16 inputs, boundary values and one million seeded int32 inputs against long-double `cbrtl`, plus odd symmetry; GCC 16.1.0 Debug passed.
 
 ### `quantiva_q_centered_map`
 
@@ -900,7 +900,7 @@ Header: [`include/quantiva/q_erf_approx_q16.h`](../include/quantiva/q_erf_approx
 quantiva_q_erf_approx_q16(int32_t x, int32_t *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: approximates the error function `erf(x)` for Q16.16 x in [-1,1], returning Q16.16. NULL output or out-of-range input fails without modifying output. The public header specifies a maximum error of one output LSB. Direct test: [`q_erf_approx_experiment.c`](../tests/q_erf_approx_experiment.c) checks all 131,073 input codes plus one million seeded cases against long-double `erfl`; GCC 16.1.0 Debug measured a maximum difference of 1 code and verified monotonicity.
 
 ### `quantiva_q_expm1_q16`
 
@@ -962,7 +962,7 @@ Header: [`include/quantiva/q_inv_sigmoid_q0_16.h`](../include/quantiva/q_inv_sig
 quantiva_q_inv_sigmoid_q0_16(uint16_t p, int32_t *logit);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: maps Q0.16 probabilities 1..65535 to the Q16.16 logit `ln(p/(65536-p))`, rounded to nearest-even. Zero probability and NULL output fail without modifying output. The public header specifies a maximum error of one output LSB. Direct test: [`q_inv_sigmoid_experiment.c`](../tests/q_inv_sigmoid_experiment.c) checks every valid probability code and one million seeded inputs against long-double `logl`, and verifies complementary-probability antisymmetry; GCC 16.1.0 Debug passed.
 
 ### `quantiva_q_log1p_q16`
 
@@ -982,7 +982,7 @@ Header: [`include/quantiva/q_lorentzian_q16.h`](../include/quantiva/q_lorentzian
 quantiva_q_lorentzian_q16(int32_t z, int32_t *density);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the standard Cauchy density `1/(pi*(1+z^2))` for Q16.16 z in [-4,4], returning Q16.16. NULL output or out-of-range input fails without modifying output. Direct test: [`q_lorentzian_experiment.c`](../tests/q_lorentzian_experiment.c) checks all 524,289 input codes plus one million seeded cases against an independent long-double formula; GCC 16.1.0 Debug measured a maximum difference of 1 output code and verified monotonicity away from zero.
 
 ### `quantiva_q_norm_linf_i32`
 
