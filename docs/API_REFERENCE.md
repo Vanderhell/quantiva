@@ -498,7 +498,7 @@ Header: [`include/quantiva/gate_counter_hz_q.h`](../include/quantiva/gate_counte
 quantiva_gate_counter_hz_q(uint32_t cycles, uint32_t timer_hz, uint32_t gate_ticks, uint32_t *frequency_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes `cycles * timer_hz / gate_ticks` as unsigned Q16.16 Hz, rounded nearest-even. `gate_ticks` must be nonzero; NULL output or a result not representable in `uint32_t` fails without modifying output. Direct test: [`gate_counter_hz_q_test_gate_counter_hz_q.c`](../tests/gate_counter_hz_q_test_gate_counter_hz_q.c).
 
 ### `quantiva_geometric_cdf_q`
 
@@ -548,7 +548,7 @@ Header: [`include/quantiva/heat_index_hint_q.h`](../include/quantiva/heat_index_
 quantiva_heat_index_hint_q(int16_t air_temperature_centi_f, uint16_t relative_humidity_bp, int16_t *heat_index_centi_f);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: estimates heat index using the documented National Weather Service calculation. Temperature input/output are centi-degrees Fahrenheit, accepted temperature is 40..112 °F, and relative humidity is 0..10,000 basis points. The implementation uses fixed-point intermediates and nearest-even rounding, applies the low-heat preliminary estimate or the Rothfusz regression with the documented humidity adjustments, and returns false for invalid input or NULL output without writing. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c); this test reference does not establish a global approximation-error bound.
 
 ### `quantiva_interp_extrapolate_q`
 
@@ -558,7 +558,7 @@ Header: [`include/quantiva/interp_extrapolate_q.h`](../include/quantiva/interp_e
 quantiva_interp_extrapolate_q(int16_t y0_q15,int16_t y1_q15,int32_t t_q16,int32_t*out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates `y0 + (y1-y0)*t/65536` for Q1.15 `int16_t` endpoints and signed Q16.16 parameter `t`. Values outside [0,1] extrapolate. The result is rounded to nearest-even and returned in `int32_t` so extrapolated values may exceed the endpoint type's range. NULL output or a result outside `int32_t` fails without modifying output. Direct test: [`interp_extrapolate_q_test_candidate.c`](../tests/interp_extrapolate_q_test_candidate.c).
 
 ### `quantiva_jaccard_bits_q`
 
@@ -1250,7 +1250,7 @@ Header: [`include/quantiva/rf_noise_floor_q.h`](../include/quantiva/rf_noise_flo
 quantiva_rf_noise_floor_q(uint32_t bandwidth_hz, int32_t noise_figure_db_q16, int32_t *noise_floor_dbm_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: estimates the 290 K receiver thermal noise floor `10*log10(k*T*B/1mW) + NF` in signed Q16.16 dBm. Bandwidth must be positive; noise figure is Q16.16 dB in [0,50]. NULL output or invalid inputs fail without modifying output. The public header specifies a maximum difference of two Q16.16 codes from the ideal nearest-even result. Direct test: [`rf_noise_floor_q_contract.c`](../tests/rf_noise_floor_q_contract.c), which checks boundaries, monotonicity and failure preservation; it does not independently measure the stated accuracy bound.
 
 ### `quantiva_rf_path_loss_fspl_q`
 
@@ -1260,7 +1260,7 @@ Header: [`include/quantiva/rf_path_loss_fspl_q.h`](../include/quantiva/rf_path_l
 quantiva_rf_path_loss_fspl_q(uint32_t distance_m, uint32_t frequency_hz, int32_t *loss_db_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes free-space path loss using the ITU-R P.525 model for positive distance in metres and frequency in hertz, returning signed Q16.16 dB with nearest-even rounding. NULL output or either zero input fails without modifying output. The public header specifies an error bound of two raw Q16.16 codes over the uint32 input domain. Direct test: [`rf_path_loss_fspl_q_contract.c`](../tests/rf_path_loss_fspl_q_contract.c), which checks valid boundaries and monotonicity but does not independently measure the full-domain error bound.
 
 ### `quantiva_ring_epoch_expand_u32`
 
