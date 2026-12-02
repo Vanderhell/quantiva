@@ -910,7 +910,7 @@ Header: [`include/quantiva/q_expm1_q16.h`](../include/quantiva/q_expm1_q16.h)
 quantiva_q_expm1_q16(int32_t x, int32_t *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: approximates `exp(x)-1` for Q16.16 input x in [-1,0.5], returning Q16.16 with nearest-even final rounding. NULL output or input outside that interval fails without modifying output. Direct test: [`q_expm1_experiment.c`](../tests/q_expm1_experiment.c) checks all 98,305 input codes and one million seeded cases against long-double `expm1l`; GCC 16.1.0 Debug measured a maximum difference of 1 output code. This is finite-domain host evidence, not a cross-architecture proof.
 
 ### `quantiva_q_gaussian_q16`
 
@@ -920,7 +920,7 @@ Header: [`include/quantiva/q_gaussian_q16.h`](../include/quantiva/q_gaussian_q16
 quantiva_q_gaussian_q16(int32_t z, int32_t *density);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the standard normal density `exp(-z^2/2)/sqrt(2*pi)` for Q16.16 z in [-4,4], returning Q16.16. NULL output or out-of-range input fails without modifying output. The public header specifies an error of at most one output LSB. Direct test: [`q_gaussian_experiment.c`](../tests/q_gaussian_experiment.c) checks all 524,289 input codes plus one million seeded cases against long-double math; GCC 16.1.0 Debug measured a maximum difference of 1 code and verified monotonicity on either side of zero.
 
 ### `quantiva_q_hard_sigmoid_q16`
 
@@ -930,7 +930,7 @@ Header: [`include/quantiva/q_hard_sigmoid_q16.h`](../include/quantiva/q_hard_sig
 quantiva_q_hard_sigmoid_q16(int32_t x, int32_t *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes `clamp(round_even(x/6) + 0.5, 0, 1)` in Q16.16, where x is also Q16.16. Inputs at or below -3 return zero; inputs at or above 3 return 65536. All `int32_t` inputs are accepted; only a NULL output pointer fails, without modifying output. Direct test: [`q_hard_sigmoid_experiment.c`](../tests/q_hard_sigmoid_experiment.c) covers thresholds, all int16 inputs and one million seeded full-width values against an integer reference; GCC 16.1.0 Debug passed.
 
 ### `quantiva_q_headroom_i32`
 
@@ -972,7 +972,7 @@ Header: [`include/quantiva/q_log1p_q16.h`](../include/quantiva/q_log1p_q16.h)
 quantiva_q_log1p_q16(int32_t x, int32_t *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: approximates `ln(1+x)` for Q16.16 x in [-0.5,1], returning Q16.16 with nearest-even rounding. NULL output or out-of-range input fails without modifying output. The public header specifies at most one output LSB of error. Direct test: [`q_log1p_experiment.c`](../tests/q_log1p_experiment.c) checks all 98,305 input codes and one million seeded cases against long-double `log1pl`; GCC 16.1.0 Debug measured a maximum difference of 1 code and verified monotonicity.
 
 ### `quantiva_q_lorentzian_q16`
 
@@ -1078,7 +1078,7 @@ Header: [`include/quantiva/q_softplus_q16.h`](../include/quantiva/q_softplus_q16
 quantiva_q_softplus_q16(int32_t x, int32_t *out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: approximates the Q16.16 softplus `ln(1+exp(x))` for x in [-8,8], returning Q16.16. NULL output or out-of-range input fails without modifying output. The public header specifies at most one output LSB of error. Direct test: [`q_softplus_experiment.c`](../tests/q_softplus_experiment.c) checks every input code in the range and one million seeded cases against long-double `log1p`/`exp`; GCC 16.1.0 Debug measured a maximum difference of 1 code and verified monotonicity.
 
 ### `quantiva_q_unit_interval_map`
 
