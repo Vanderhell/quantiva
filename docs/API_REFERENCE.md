@@ -152,7 +152,7 @@ Header: [`include/quantiva/chebyshev_eval_q.h`](../include/quantiva/chebyshev_ev
 quantiva_chebyshev_eval_q(const int16_t *coeff_q15,size_t count,int32_t x_q15,int32_t *out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Evaluates the Chebyshev series `sum(coeff_q15[k] * T_k(x))`, where coefficients and `x_q15` use Q15 scaling and `x_q15` must be in `[-32768,32768]` ([-1,1]). The coefficient count must be 1..16. Clenshaw recurrence intermediates are rounded to nearest-even; the final value is returned as an `int32_t` Q15-scaled result. NULL pointers or invalid ranges fail without changing output. Direct differential test: [`chebyshev_eval_q_test_candidate.c`](../tests/chebyshev_eval_q_test_candidate.c), using an independent `long double` recurrence and deterministic samples.
 
 ### `quantiva_compress_savings_q`
 
@@ -424,7 +424,7 @@ Header: [`include/quantiva/error_feedback_quantize_i32.h`](../include/quantiva/e
 quantiva_error_feedback_quantize_i32(int32_t input, int32_t step, int32_t *residual, int32_t *quantized);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Adds the caller's signed residual to `input`, rounds the adjusted value to the nearest multiple of positive `step` with ties-to-even, and returns both that multiple in `quantized` and the new error (`adjusted - quantized`) in `residual`. It rejects nonpositive steps, NULL outputs, or results that cannot be represented by `int32_t`; failure leaves both outputs unchanged. The residual is caller-owned state and should be retained between samples. Direct boundary/state checks: [`error_feedback_quantize_i32_test_basic.c`](../tests/error_feedback_quantize_i32_test_basic.c).
 
 ### `quantiva_eth_serialization_delay_q`
 
