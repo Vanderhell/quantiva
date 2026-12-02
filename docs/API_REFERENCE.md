@@ -630,7 +630,7 @@ Header: [`include/quantiva/linear_interp_ratio_i32.h`](../include/quantiva/linea
 quantiva_linear_interp_ratio_i32(int32_t a, int32_t b, uint32_t numerator, uint32_t denominator, int32_t *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: linearly interpolates from signed `a` to `b` at the rational fraction `numerator/denominator`, requiring a nonzero denominator and `numerator <= denominator`. The exact widened interpolation is rounded to nearest-even; the result remains between the endpoints. NULL output or invalid fraction parameters fail without modifying output. Direct tests: [`linear_interp_ratio_differential.c`](../tests/linear_interp_ratio_differential.c) and [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_lut_compression_ratio_q`
 
@@ -640,7 +640,7 @@ Header: [`include/quantiva/lut_compression_ratio_q.h`](../include/quantiva/lut_c
 quantiva_lut_compression_ratio_q(uint32_t original_bytes, uint32_t compressed_bytes, unsigned fractional_bits, uint32_t *ratio_q);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes `original_bytes / compressed_bytes` in unsigned Q format with `fractional_bits` 0..31, rounding nearest-even. A zero compressed size, invalid fractional-bit count, NULL output, or rounded result above `UINT32_MAX` fails without modifying output. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_lut_quantize_values_i32`
 
@@ -818,7 +818,7 @@ Header: [`include/quantiva/q64_reciprocal.h`](../include/quantiva/q64_reciprocal
 quantiva_q64_reciprocal(int64_t raw, unsigned fractional_bits, int64_t *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: for signed raw Q format with `fractional_bits` F in 0..63, returns the nearest-even integer representation of `2^(2F) / raw`, equivalent to the reciprocal at the same scale. Zero input, NULL output, invalid F, or an unrepresentable signed result fails without modifying output. The implementation uses a fixed 128-iteration binary division and does not require a wider integer type. Direct test: [`q64_reciprocal_test_basic.c`](../tests/q64_reciprocal_test_basic.c).
 
 ### `quantiva_q64_sqrt`
 
@@ -828,7 +828,7 @@ Header: [`include/quantiva/q64_sqrt.h`](../include/quantiva/q64_sqrt.h)
 quantiva_q64_sqrt(int64_t raw, unsigned fractional_bits, int64_t *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: for nonnegative signed raw Q format with F in 0..63, returns the nearest integer to `sqrt(raw * 2^F)`, the square root in the same scale. Negative input, NULL output, invalid F, or a rounded result above `INT64_MAX` fails without modifying output. The restoring square-root implementation has a fixed 63-iteration loop and uses no wider integer type. Direct test: [`q64_sqrt_test_basic.c`](../tests/q64_sqrt_test_basic.c).
 
 ### `quantiva_q_cbrt_q16`
 
@@ -1270,7 +1270,7 @@ Header: [`include/quantiva/ring_epoch_expand_u32.h`](../include/quantiva/ring_ep
 quantiva_ring_epoch_expand_u32(uint64_t reference, uint32_t raw, uint64_t *expanded);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: expands a raw 32-bit counter to the nearest representable `uint64_t` epoch relative to `reference`. The true separation must be strictly less than 2^31 ticks; the exact antipode and uint64 endpoint overflow/underflow fail without modifying output. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_root_bisect_step_q`
 
