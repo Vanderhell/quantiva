@@ -508,7 +508,7 @@ Header: [`include/quantiva/geometric_cdf_q.h`](../include/quantiva/geometric_cdf
 quantiva_geometric_cdf_q(uint32_t probability_q16,uint32_t failures,uint32_t *cdf_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the Q16.16 geometric CDF `1 - (1-p)^(failures+1)`, where `probability_q16` is in [0,65536] and `failures` is any `uint32_t`. The fixed-point exponentiation rounds each Q32.32 product to nearest-even, then rounds the result to Q16.16. NULL output or probability above 65536 fails without modifying output. Direct test: [`geometric_cdf_q_experiment.c`](../tests/geometric_cdf_q_experiment.c). Approximation error is input-dependent; no global bound is claimed.
 
 ### `quantiva_geometric_pmf_q`
 
@@ -518,7 +518,7 @@ Header: [`include/quantiva/geometric_pmf_q.h`](../include/quantiva/geometric_pmf
 quantiva_geometric_pmf_q(uint32_t probability_q16,uint32_t failures,uint32_t *mass_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the Q16.16 geometric probability mass `p * (1-p)^failures`, where `probability_q16` is in [0,65536] and `failures` is any `uint32_t`. The fixed-point exponentiation rounds each Q32.32 product to nearest-even, followed by nearest-even conversion to Q16.16. NULL output or probability above 65536 fails without modifying output. Direct test: [`geometric_pmf_q_experiment.c`](../tests/geometric_pmf_q_experiment.c). Approximation error is input-dependent; no global bound is claimed.
 
 ### `quantiva_goodput_q`
 
@@ -538,7 +538,7 @@ Header: [`include/quantiva/halflife_from_decay_q.h`](../include/quantiva/halflif
 quantiva_halflife_from_decay_q(uint32_t retention_q16, uint32_t *half_life_steps);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: inverts Q0.16 retention in [32768,65535] to the nearest-even integer half-life in update steps, using `half_life = ln(0.5) / ln(retention / 65536)`. Unity and values outside the domain, or a NULL output pointer, fail without modifying output. The implementation uses a fixed-point logarithm approximation; no global approximation bound is claimed. Direct test: [`halflife_from_decay_q_test_halflife.c`](../tests/halflife_from_decay_q_test_halflife.c).
 
 ### `quantiva_heat_index_hint_q`
 
