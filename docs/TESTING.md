@@ -20,7 +20,7 @@ Use a separate build directory and CMAKE_BUILD_TYPE=Release for optimized builds
 | GCC 16.1.0 | Debug and Release | 409/409 PASS each | Earlier 151-function revision |
 | Clang 22.1.8 | Debug and Release | 409/409 PASS each | Earlier 151-function revision |
 
-Current revision follow-up: GCC 16.1.0 Debug and Release each passed 416/416 tests after adding `extended_api_coverage.c`. The new direct test alone also passed under MSVC 19.42 Debug and Release and ClangCL 19.1.5 Debug and Release. The full suite was not rerun with those two compilers in this follow-up.
+Current revision follow-up: GCC 16.1.0 Debug and Release each passed 417/417 tests after adding `extended_api_coverage.c` and `ratio_conversion_differential.c`. The ratio-conversion differential test independently checks both ppm/ratio conversions against exact quotient/remainder nearest-even references, including boundary values, tie cases, invalid arguments, output preservation and 100,000 fixed-seed inputs per API. This new test was also run individually with MSVC 19.42 Debug and Release and ClangCL 19.1.5 Debug and Release; the full suite was not rerun with those two compilers in this follow-up.
 
 Tests include deterministic differential references and boundary checks for selected numerical operations. Several test programs execute 100,000 fixed-seed cases per applicable operation. The API reference and individual tests describe their exact coverage; these results are not exhaustive over all possible inputs.
 

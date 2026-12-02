@@ -1024,7 +1024,7 @@ Header: [`include/quantiva/q_ppm_to_ratio.h`](../include/quantiva/q_ppm_to_ratio
 quantiva_q_ppm_to_ratio(int64_t ppm_raw, int64_t *ratio_raw);
 ```
 
-Converts signed integer parts-per-million to an integer ratio by dividing by 1,000,000 and rounding to nearest-even. The full `int64_t` input domain is accepted; `ratio_raw` must be non-NULL. A NULL output returns `false` without writing it. Direct checks are currently in [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c); coverage is limited to representative conversion and NULL-output behavior.
+Converts signed integer parts-per-million to an integer ratio by dividing by 1,000,000 and rounding to nearest-even. The full `int64_t` input domain is accepted; `ratio_raw` must be non-NULL. A NULL output returns `false` without writing it. Direct tests: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c) and [`ratio_conversion_differential.c`](../tests/ratio_conversion_differential.c); the latter covers signed boundaries, tie cases and 100,000 fixed-seed full-width inputs against an independent quotient/remainder oracle.
 
 ### `quantiva_q_ratio_from_db_q16`
 
@@ -1044,7 +1044,7 @@ Header: [`include/quantiva/q_ratio_to_ppm.h`](../include/quantiva/q_ratio_to_ppm
 quantiva_q_ratio_to_ppm(int32_t ratio_raw, unsigned fractional_bits, int64_t *ppm);
 ```
 
-Converts a signed Q-format ratio `ratio_raw / 2^fractional_bits` to integer parts-per-million, rounded to nearest-even. `fractional_bits` must be 0..31 and `ppm` must be non-NULL; invalid input returns `false` without changing output. The full `int32_t` ratio domain is accepted. Direct checks are currently in [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c); coverage is limited to representative conversion and NULL-output behavior.
+Converts a signed Q-format ratio `ratio_raw / 2^fractional_bits` to integer parts-per-million, rounded to nearest-even. `fractional_bits` must be 0..31 and `ppm` must be non-NULL; invalid input returns `false` without changing output. The full `int32_t` ratio domain is accepted. Direct tests: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c) and [`ratio_conversion_differential.c`](../tests/ratio_conversion_differential.c); the latter checks all fractional-bit counts, signed boundary values, invalid input preservation and 100,000 fixed-seed cases against an independent quotient/remainder oracle.
 
 ### `quantiva_q_shift_sat_i32`
 
