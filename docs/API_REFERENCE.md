@@ -372,7 +372,7 @@ Header: [`include/quantiva/decimal_is_power10_u32.h`](../include/quantiva/decima
 quantiva_decimal_is_power10_u32(uint32_t value);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns `true` exactly when `value` is one of 1, 10, 100, …, 1,000,000,000. Zero and all other `uint32_t` values return `false`. Direct test: [`decimal_is_power10_u32_test_c.c`](../tests/decimal_is_power10_u32_test_c.c), with exhaustive 16-bit and seeded full-width cases.
 
 ### `quantiva_decimal_next_power10_u32`
 
@@ -382,7 +382,7 @@ Header: [`include/quantiva/decimal_next_power10_u32.h`](../include/quantiva/deci
 quantiva_decimal_next_power10_u32(uint32_t value, uint32_t *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the least power of ten greater than or equal to `value`; zero maps to 1. The largest result is 1,000,000,000. A NULL output or a value above that maximum returns `false` without changing output. Direct test: [`decimal_next_power10_u32_test_c.c`](../tests/decimal_next_power10_u32_test_c.c), including exhaustive 16-bit, seeded full-width and output-preservation cases.
 
 ### `quantiva_decimal_prev_power10_u32`
 
@@ -392,7 +392,7 @@ Header: [`include/quantiva/decimal_prev_power10_u32.h`](../include/quantiva/deci
 quantiva_decimal_prev_power10_u32(uint32_t value, uint32_t *result);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the greatest power of ten less than or equal to `value`; valid inputs are 1..`UINT32_MAX`, with results in 1..1,000,000,000. Zero or a NULL output returns `false` without changing output. Direct test: [`decimal_prev_power10_u32_test_c.c`](../tests/decimal_prev_power10_u32_test_c.c), including exhaustive 16-bit, seeded full-width and output-preservation cases.
 
 ### `quantiva_dewpoint_hint_q`
 
@@ -660,7 +660,7 @@ Header: [`include/quantiva/mod_lerp_u32.h`](../include/quantiva/mod_lerp_u32.h)
 quantiva_mod_lerp_u32(uint32_t from, uint32_t to, uint64_t fraction_q32, uint32_t *value);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Interpolates along the forward modulo-2^32 distance from `from` to `to` using a Q0.32 fraction in 0..2^32, inclusive. The result is `from + floor((to-from mod 2^32)*fraction/2^32)` modulo 2^32; the endpoint fraction 2^32 returns `to`. A NULL output or fraction above 2^32 returns `false` without changing output. Direct test: [`mod_lerp_u32_test_basic.c`](../tests/mod_lerp_u32_test_basic.c), including wraparound and failure cases.
 
 ### `quantiva_nearest_power_ratio_u32`
 
@@ -670,7 +670,7 @@ Header: [`include/quantiva/nearest_power_ratio_u32.h`](../include/quantiva/neare
 quantiva_nearest_power_ratio_u32(uint32_t numerator, uint32_t denominator, int8_t *exponent);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the integer exponent `e` whose power of two is nearest to the positive ratio `numerator/denominator`, comparing against the geometric boundaries between adjacent powers. Exact geometric ties select the lower exponent. Both operands must be nonzero and `exponent` must be non-NULL; invalid input returns `false` without changing output. For uint32 operands, the result lies in -32..32. Direct test: [`nearest_power_ratio_u32_test_basic.c`](../tests/nearest_power_ratio_u32_test_basic.c), with boundary ratios and output-preservation checks.
 
 ### `quantiva_newton_interp2_q`
 
@@ -1004,7 +1004,7 @@ Header: [`include/quantiva/q_percent_to_ratio.h`](../include/quantiva/q_percent_
 quantiva_q_percent_to_ratio(int64_t percent_raw, int64_t *ratio_raw);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Converts a signed integer percentage to an integer ratio by dividing by 100 and rounding to nearest-even. For example, 125% becomes ratio 1 and -250% becomes -2. The full `int64_t` input domain is accepted; `ratio_raw` must be non-NULL. A NULL output returns `false` without writing it. Direct test: [`q_percent_to_ratio_test_rm_q_percent_to_ratio.c`](../tests/q_percent_to_ratio_test_rm_q_percent_to_ratio.c), including signed extrema and half-way cases.
 
 ### `quantiva_q_permille_to_ratio`
 
@@ -1014,7 +1014,7 @@ Header: [`include/quantiva/q_permille_to_ratio.h`](../include/quantiva/q_permill
 quantiva_q_permille_to_ratio(int64_t permille_raw, int64_t *ratio_raw);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Converts a signed integer permille value to an integer ratio by dividing by 1,000 and rounding to nearest-even. The full `int64_t` input domain is accepted; `ratio_raw` must be non-NULL. A NULL output returns `false` without writing it. Direct test: [`q_permille_to_ratio_test_rm_q_permille_to_ratio.c`](../tests/q_permille_to_ratio_test_rm_q_permille_to_ratio.c), including signed extrema and half-way cases.
 
 ### `quantiva_q_ppm_to_ratio`
 
@@ -1024,7 +1024,7 @@ Header: [`include/quantiva/q_ppm_to_ratio.h`](../include/quantiva/q_ppm_to_ratio
 quantiva_q_ppm_to_ratio(int64_t ppm_raw, int64_t *ratio_raw);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Converts signed integer parts-per-million to an integer ratio by dividing by 1,000,000 and rounding to nearest-even. The full `int64_t` input domain is accepted; `ratio_raw` must be non-NULL. A NULL output returns `false` without writing it. Direct checks are currently in [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c); coverage is limited to representative conversion and NULL-output behavior.
 
 ### `quantiva_q_ratio_from_db_q16`
 
@@ -1044,7 +1044,7 @@ Header: [`include/quantiva/q_ratio_to_ppm.h`](../include/quantiva/q_ratio_to_ppm
 quantiva_q_ratio_to_ppm(int32_t ratio_raw, unsigned fractional_bits, int64_t *ppm);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Converts a signed Q-format ratio `ratio_raw / 2^fractional_bits` to integer parts-per-million, rounded to nearest-even. `fractional_bits` must be 0..31 and `ppm` must be non-NULL; invalid input returns `false` without changing output. The full `int32_t` ratio domain is accepted. Direct checks are currently in [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c); coverage is limited to representative conversion and NULL-output behavior.
 
 ### `quantiva_q_shift_sat_i32`
 
