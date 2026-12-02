@@ -860,7 +860,7 @@ Header: [`include/quantiva/q_convert_sat.h`](../include/quantiva/q_convert_sat.h
 quantiva_q_convert_sat(int32_t raw,unsigned source_frac_bits,unsigned dest_frac_bits,int32_t *converted);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: converts an `int32_t` raw fixed-point value from `source_frac_bits` to `dest_frac_bits`, each restricted to 0..31. Downscaling rounds to nearest-even; upscaling saturates to the `int32_t` range. NULL output or an invalid fractional-bit count returns false without modifying output. Direct tests: [`q_convert_sat_differential.c`](../tests/q_convert_sat_differential.c) and [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_q_db_from_ratio_q16`
 
@@ -1150,7 +1150,7 @@ Header: [`include/quantiva/quota_remaining_u32.h`](../include/quantiva/quota_rem
 quantiva_quota_remaining_u32(uint32_t quota, uint32_t consumed, uint32_t *remaining);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns `max(quota - consumed, 0)` for unsigned counts. A NULL output pointer returns false; otherwise the operation succeeds for all `uint32_t` inputs. Direct test: [`quota_remaining_u32_test_basic.c`](../tests/quota_remaining_u32_test_basic.c).
 
 ### `quantiva_range_center_i32`
 
@@ -1160,7 +1160,7 @@ Header: [`include/quantiva/range_center_i32.h`](../include/quantiva/range_center
 quantiva_range_center_i32(int32_t lower, int32_t upper, int32_t *center);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns the integer midpoint of an inclusive signed range as `lower + (upper - lower) / 2`, with odd widths biased toward the lower endpoint. It accepts the full `int32_t` domain by widening the difference to `int64_t`. NULL output or `lower > upper` returns false without modifying output. Direct test: [`root_bisect_step_q_test_bisect_step.c`](../tests/root_bisect_step_q_test_bisect_step.c).
 
 ### `quantiva_range_expand_i32`
 
@@ -1170,7 +1170,7 @@ Header: [`include/quantiva/range_expand_i32.h`](../include/quantiva/range_expand
 quantiva_range_expand_i32(int32_t lower, int32_t upper, uint32_t amount, int32_t *expanded_lower, int32_t *expanded_upper);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: expands a valid inclusive signed range by `amount` on each side. It accepts the full `uint32_t` amount but returns false if either expanded endpoint is outside `int32_t`. Both output pointers must be non-NULL and distinct; invalid bounds or overflow fail without writing either output. Direct tests: [`range_expand_differential.c`](../tests/range_expand_differential.c) and [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_ratio_from_q`
 
@@ -1364,7 +1364,7 @@ Header: [`include/quantiva/saturating_cast_i64_i32.h`](../include/quantiva/satur
 quantiva_saturating_cast_i64_i32(int64_t value);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: clamps an `int64_t` value below `INT32_MIN` to `INT32_MIN`, above `INT32_MAX` to `INT32_MAX`, and otherwise returns the exact `int32_t` value. The function has no failure condition or output pointer. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_scalar_innovation_score_q`
 
