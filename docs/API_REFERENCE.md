@@ -610,7 +610,7 @@ Header: [`include/quantiva/lagrange2_q.h`](../include/quantiva/lagrange2_q.h)
 quantiva_lagrange2_q(int16_t y_minus1_q15,int16_t y0_q15,int16_t y1_q15, uint32_t t_q0_16,int16_t *out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the quadratic Lagrange interpolant through samples at t=-1, 0, and 1, using Q1.15 `int16_t` samples and Q0.16 `t` in [0,1]. It evaluates the exact widened polynomial and rounds once to nearest-even Q1.15. NULL output or invalid `t` fails; an unrepresentable result also fails without modifying output. Direct test: [`lagrange2_q_test_candidate.c`](../tests/lagrange2_q_test_candidate.c), using a long-double polynomial reference, systematic grid and seeded cases.
 
 ### `quantiva_lagrange3_q`
 
@@ -620,7 +620,7 @@ Header: [`include/quantiva/lagrange3_q.h`](../include/quantiva/lagrange3_q.h)
 quantiva_lagrange3_q(int16_t ym1_q15,int16_t y0_q15,int16_t y1_q15, int16_t y2_q15,uint32_t t_q0_16,int16_t *out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the cubic Lagrange interpolant through sample nodes -1, 0, 1, and 2, using Q1.15 `int16_t` samples and Q0.16 `t` in [0,1]. Fixed-point Horner stages use nearest-even rounding, so the result follows staged evaluation rather than one exact-polynomial rounding. NULL output or invalid `t` fails; an unrepresentable result fails without modifying output. Direct test: [`lagrange3_q_test_candidate.c`](../tests/lagrange3_q_test_candidate.c), compared with a long-double Lagrange reference over systematic and seeded cases.
 
 ### `quantiva_linear_interp_ratio_i32`
 
@@ -680,7 +680,7 @@ Header: [`include/quantiva/newton_interp2_q.h`](../include/quantiva/newton_inter
 quantiva_newton_interp2_q(int16_t c0_q15,int16_t c1_q15,int16_t c2_q15, uint32_t t_q0_16,int16_t *out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the quadratic Newton-basis polynomial `c0 + c1*t + c2*t*(t-1)` using Q1.15 `int16_t` coefficients and Q0.16 `t` in [0,1]. Horner stages round nearest-even; intermediate rounding is part of the fixed-point semantics. NULL output, invalid `t`, or an out-of-range final `int16_t` result fails without modifying output. Direct test: [`newton_interp2_q_test_candidate.c`](../tests/newton_interp2_q_test_candidate.c), checked against an independent long-double formula.
 
 ### `quantiva_newton_interp3_q`
 
@@ -690,7 +690,7 @@ Header: [`include/quantiva/newton_interp3_q.h`](../include/quantiva/newton_inter
 quantiva_newton_interp3_q(int16_t c0,int16_t c1,int16_t c2,int16_t c3,uint32_t t,int16_t*out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates `c0 + c1*t + c2*t*(t-1) + c3*t*(t-1)*(t-2)` in Newton form, with Q1.15 `int16_t` coefficients and Q0.16 `t` in [0,1]. Horner stages use nearest-even rounding. NULL output or invalid `t` fails; a final result outside `int16_t` fails without modifying output. Direct test: [`newton_interp3_q_test_candidate.c`](../tests/newton_interp3_q_test_candidate.c), using a long-double Newton-polynomial reference and deterministic systematic/seeded cases.
 
 ### `quantiva_newton_step_q`
 
@@ -758,7 +758,7 @@ Header: [`include/quantiva/poisson_pmf_small_q.h`](../include/quantiva/poisson_p
 quantiva_poisson_pmf_small_q(uint32_t lambda_q16,uint32_t k,uint32_t *mass_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the Poisson probability mass `exp(-lambda)*lambda^k/k!` for Q16.16 lambda in [0,1] and integer `k` in 0..16, returning Q16.16. Fixed-point exponential/multiplication intermediates and the final Q16.16 conversion round nearest-even. NULL output or an invalid lambda/k fails without modifying output. Direct test: [`poisson_pmf_small_q_experiment.c`](../tests/poisson_pmf_small_q_experiment.c) checks a coarse lambda/k grid, the exact lambda-zero cases and invalid-output preservation; it does not establish a global approximation-error bound.
 
 ### `quantiva_poly_derivative_eval_q`
 
