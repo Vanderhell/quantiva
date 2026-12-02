@@ -650,7 +650,7 @@ Header: [`include/quantiva/lut_quantize_values_i32.h`](../include/quantiva/lut_q
 quantiva_lut_quantize_values_i32(const int32_t *input, size_t count, int32_t lower, int32_t upper, uint32_t levels, uint16_t *output);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: maps each input in the inclusive range `[lower, upper]` to the nearest-even code in `[0, levels-1]`, where `lower < upper` and `2 <= levels <= 65536`. Inputs outside the range reject the whole call; the implementation validates every input before writing any output. For nonzero count, both arrays must be non-NULL and disjoint. With count zero, NULL arrays are allowed. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
 
 ### `quantiva_mod_lerp_u32`
 
@@ -1230,7 +1230,7 @@ Header: [`include/quantiva/residual_tolerance_q.h`](../include/quantiva/residual
 quantiva_residual_tolerance_q(int32_t residual_q15,uint32_t tolerance_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: returns whether the absolute signed Q15 residual is less than or equal to the unsigned Q15 tolerance. It widens before taking the magnitude, so `INT32_MIN` is handled without signed overflow. All parameter values are valid; the function has no failure path. Direct test: [`residual_tolerance_q_test_candidate.c`](../tests/residual_tolerance_q_test_candidate.c).
 
 ### `quantiva_resistive_temp_comp_q`
 
@@ -1342,7 +1342,7 @@ Header: [`include/quantiva/runtime_active_ratio_q.h`](../include/quantiva/runtim
 quantiva_runtime_active_ratio_q(uint64_t active_ticks, uint64_t total_ticks, uint32_t *ratio_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes `active_ticks / total_ticks` as unsigned Q16.16 in [0,65536], rounded nearest-even. Requires `total_ticks > 0`, `active_ticks <= total_ticks`, and non-NULL output; invalid inputs fail without modifying output. The implementation uses a separate overflow-safe path when multiplying the numerator by 65536 would overflow `uint64_t`. Direct test: [`runtime_active_ratio_q_test_invalid.c`](../tests/runtime_active_ratio_q_test_invalid.c).
 
 ### `quantiva_s_curve_map_q16`
 
@@ -1374,7 +1374,7 @@ Header: [`include/quantiva/scalar_innovation_score_q.h`](../include/quantiva/sca
 quantiva_scalar_innovation_score_q(int32_t predicted_q16_16, int32_t measurement_q16_16, int32_t prior_variance_q16_16, int32_t measurement_variance_q16_16, uint64_t *nis_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: computes the scalar normalized innovation squared, `(measurement-predicted)^2 / (prior_variance + measurement_variance)`, from Q16.16 inputs and returns the rounded Q16.16 score in `uint64_t`. Both variances must be nonnegative and their sum nonzero. NULL output or invalid variances fail without modifying output. Direct test: [`scalar_innovation_score_q_test_score_c.c`](../tests/scalar_innovation_score_q_test_score_c.c).
 
 ### `quantiva_scalar_kalman_gain_q`
 
@@ -1394,7 +1394,7 @@ Header: [`include/quantiva/scalar_outlier_gate_q.h`](../include/quantiva/scalar_
 quantiva_scalar_outlier_gate_q(int32_t predicted_q16_16, int32_t measurement_q16_16, int32_t prior_variance_q16_16, int32_t measurement_variance_q16_16, int32_t nis_threshold_q16_16, bool *accepted);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: accepts a scalar measurement when its normalized innovation squared is at or below the supplied Q16.16 threshold. Predicted value, measurement, variances, and threshold are Q16.16; both variances must be nonnegative with positive sum, and threshold must be nonnegative. NULL output or invalid inputs fail without changing `accepted`. Direct test: [`scalar_outlier_gate_q_test_gate_c.c`](../tests/scalar_outlier_gate_q_test_gate_c.c).
 
 ### `quantiva_scalar_update_q`
 
