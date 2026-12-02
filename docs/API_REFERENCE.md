@@ -142,7 +142,7 @@ Header: [`include/quantiva/charge_balance_need_q.h`](../include/quantiva/charge_
 quantiva_charge_balance_need_q(const int32_t *cell_q, size_t count, uint32_t *spread_q);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the signed Q-value spread `max(cell_q[0..count-1]) - min(...)` as `uint32_t`; the full `int32_t` range is representable, including `INT32_MIN` through `INT32_MAX`. Requires a non-NULL input array, `count` 2..32 and non-NULL output. Failure leaves output unchanged; the output must not overlap the input array. Direct check: `tests/direct_coverage_gaps.c`.
 
 ### `quantiva_chebyshev_eval_q`
 
@@ -182,7 +182,7 @@ Header: [`include/quantiva/control_output_clamp_i32.h`](../include/quantiva/cont
 quantiva_control_output_clamp_i32(int32_t value, int32_t lower, int32_t upper, int32_t *output);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Clamps `value` to the inclusive interval `[lower, upper]`. The bounds must satisfy `lower <= upper`, and `output` must be non-NULL. Invalid arguments return `false` without changing the output; otherwise the clamped value is written and the function returns `true`. Direct check: `tests/direct_coverage_gaps.c`.
 
 ### `quantiva_cpx_add_q`
 
@@ -402,7 +402,7 @@ Header: [`include/quantiva/dewpoint_hint_q.h`](../include/quantiva/dewpoint_hint
 quantiva_dewpoint_hint_q(uint16_t relative_humidity_bp, int16_t air_temperature_centi_c, int16_t *dewpoint_centi_c);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Estimates dew point in centi-degrees Celsius using an integer Buck-style humidity model. Relative humidity must be 1..10,000 basis points and air temperature 0..5,000 centi-degrees C. At 10,000 basis points the result equals the air temperature. Other accepted cases use the library's Q16.16 logarithm approximation and nearest-even intermediate/result rounding; this API does not claim a formal error bound. NULL output or invalid input returns `false` without modifying it. Direct check: `tests/direct_coverage_gaps.c`.
 
 ### `quantiva_dice_bits_q`
 
@@ -434,7 +434,7 @@ Header: [`include/quantiva/eth_serialization_delay_q.h`](../include/quantiva/eth
 quantiva_eth_serialization_delay_q(uint32_t serialized_bits, uint32_t link_rate_bps, uint64_t *delay_ns);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Converts an already selected serialized bit count to nanoseconds: `serialized_bits * 1,000,000,000 / link_rate_bps`, rounded to nearest with ties to even. Any uint32 bit count is accepted; `link_rate_bps` must be nonzero and output non-NULL. Invalid input returns `false` without changing the output. Queueing, propagation and inter-frame idle time are excluded. Direct tests: `tests/eth_serialization_delay_q_test_rm_eth_serialization_delay_q.c` and `tests/eth_serialization_delay_q_differential_driver.c`.
 
 ### `quantiva_harvest_storage_margin_uJ`
 
@@ -464,7 +464,7 @@ Header: [`include/quantiva/frame_efficiency_q.h`](../include/quantiva/frame_effi
 quantiva_frame_efficiency_q(uint32_t payload_bytes, uint32_t total_bytes, unsigned fractional_bits, uint32_t *efficiency);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes payload efficiency as `payload_bytes / total_bytes` in unsigned Q format with `fractional_bits` fractional bits, rounded to nearest-even. Requires `total_bytes > 0`, `payload_bytes <= total_bytes`, `fractional_bits <= 31`, and non-NULL output. Invalid input returns `false` without modifying output. Direct checks: `tests/frame_efficiency_q_emit_vectors.c` and `tests/frame_efficiency_q_test_frame_efficiency_composition.c`.
 
 ### `quantiva_frugal_quantile_i32_init`
 
