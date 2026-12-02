@@ -412,7 +412,7 @@ Header: [`include/quantiva/dice_bits.h`](../include/quantiva/dice_bits.h)
 quantiva_dice_bits_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *score_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Treats the low `bit_count` bits of `a` and `b` as sets. Returns their Dice coefficient `2*popcount(a&b)/(popcount(a)+popcount(b))` in unsigned Q16.16 (`65536` is 1.0), rounded to nearest-even. `bit_count` must be 1..32 and `score_q16` must be non-NULL; invalid input returns `false` without writing the output. If both masked sets are empty, the score is defined as 1.0. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -474,7 +474,7 @@ Header: [`include/quantiva/frugal.h`](../include/quantiva/frugal.h)
 quantiva_frugal_quantile_i32_init(quantiva_frugal_quantile_i32_state *state, uint16_t p_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Initializes a caller-owned frugal quantile estimator. `p_q16` is a Q0.16 probability strictly between 0 and 1, encoded as 1..65535. On success the estimate is reset to zero and the state is marked uninitialized; the first successful step adopts its sample exactly. A NULL state or zero probability returns `false` without modifying state. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -486,7 +486,7 @@ Header: [`include/quantiva/frugal.h`](../include/quantiva/frugal.h)
 quantiva_frugal_quantile_i32_step(quantiva_frugal_quantile_i32_state *state, int32_t sample, uint16_t random_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Updates a caller-owned frugal quantile estimate from one signed 32-bit sample. The first call initializes the estimate to the sample and does not use `random_q16`; later calls move the estimate by one raw integer code toward a sample with probability `p` for upward movement and `1-p` for downward movement, using the supplied 16-bit random value. The state must have been initialized with a nonzero `p_q16`; NULL or zero-probability state returns `false` without modifying it. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -568,7 +568,7 @@ Header: [`include/quantiva/jaccard_bits.h`](../include/quantiva/jaccard_bits.h)
 quantiva_jaccard_bits_q(uint32_t a, uint32_t b, unsigned bit_count, uint32_t *score_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the Jaccard similarity `popcount(a&b)/popcount(a|b)` over the low `bit_count` bits and returns it in unsigned Q16.16 (`65536` is 1.0), rounded to nearest-even. `bit_count` must be 1..32 and `score_q16` must be non-NULL; invalid input returns `false` without writing the output. Two empty masked sets have similarity 1.0. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -710,7 +710,7 @@ Header: [`include/quantiva/overlap_bits.h`](../include/quantiva/overlap_bits.h)
 quantiva_overlap_coefficient_bits_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *score_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the overlap coefficient `popcount(a&b)/min(popcount(a),popcount(b))` over the low `bit_count` bits and returns unsigned Q16.16, rounded to nearest-even. `bit_count` must be 1..32 and `score_q16` must be non-NULL; invalid input returns `false` without writing the output. If both masked sets are empty the result is 1.0; if exactly one is empty it is 0. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -722,7 +722,7 @@ Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 quantiva_p2_quantile_i32_estimate( const quantiva_p2_quantile_i32_state *state, double *estimate_out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the current P² estimator's central marker as a `double` in the same numeric units as the `int32_t` samples. The state must have received at least five samples and `estimate_out` must be non-NULL. Before initialization or before five samples, it returns `false` without changing the output. The estimate is an online approximation, not an exact quantile for the full input history. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -734,7 +734,7 @@ Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 quantiva_p2_quantile_i32_init(quantiva_p2_quantile_i32_state *state, uint32_t p_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Initializes a caller-owned P² quantile estimator. `p_q16` encodes a probability strictly between 0 and 1 in Q0.16 and must be 1..65535. A NULL state or out-of-range probability returns `false` without modifying the state. The implementation also returns `false` on platforms whose C `double` format does not provide binary radix and at least 53 bits of precision. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -746,7 +746,7 @@ Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 quantiva_p2_quantile_i32_step(quantiva_p2_quantile_i32_state *state, int32_t sample);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Adds one `int32_t` sample to the caller-owned P² estimator. It accepts the full `int32_t` sample range. It rejects a NULL state, a probability outside 1..65535, `init_count > 5`, or a count at least `2^53-1` before modifying the state. The first five samples are sorted exactly to seed the marker positions; subsequent estimates use the P² parabolic update with a linear fallback. This is a streaming approximation, not an exact quantile guarantee. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -848,7 +848,7 @@ Header: [`include/quantiva/centered_map.h`](../include/quantiva/centered_map.h)
 quantiva_q_centered_map(int32_t value,int32_t center,uint32_t radius,int32_t *q1_15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Maps an integer interval centered on `center` to signed Q1.15 raw output. `radius` must be nonzero; values at or below `center-radius` map to -32768 and values at or above `center+radius` map to +32768. Interior values are scaled linearly and rounded to nearest-even. A NULL output or zero radius returns `false` without modifying output. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -940,7 +940,7 @@ Header: [`include/quantiva/q_headroom.h`](../include/quantiva/q_headroom.h)
 quantiva_q_headroom_i32(int32_t value);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Returns the number of safe left-shift positions available before the signed value's magnitude reaches the sign-specific representable limit. Zero reports 31 positions; `INT32_MIN` reports zero. The result is a count in 0..31, and the function accepts every `int32_t` value. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -992,7 +992,7 @@ Header: [`include/quantiva/norm_linf.h`](../include/quantiva/norm_linf.h)
 quantiva_q_norm_linf_i32(const int32_t *values,size_t count,uint32_t *norm);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the L-infinity norm, `max(abs(values[i]))`, using unsigned magnitudes so `INT32_MIN` is representable as `2147483648`. `values` and `norm` must be non-NULL and `count` must be nonzero; failure returns `false` without changing `*norm`. The caller owns a readable array of at least `count` elements. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -1054,7 +1054,7 @@ Header: [`include/quantiva/q_shift_sat.h`](../include/quantiva/q_shift_sat.h)
 quantiva_q_shift_sat_i32(int32_t value,unsigned shift);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Multiplies an `int32_t` value by `2^shift` with saturation to `INT32_MIN` or `INT32_MAX`. Zero remains zero for every shift. A nonzero value with `shift >= 31` saturates by sign; smaller shifts are computed without signed overflow. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -1066,7 +1066,7 @@ Header: [`include/quantiva/signed_unit_map.h`](../include/quantiva/signed_unit_m
 quantiva_q_signed_unit_map(int32_t value,int32_t input_min,int32_t input_max,int32_t *q1_15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Maps the inclusive integer interval `[input_min,input_max]` to signed Q1.15 raw output `[-32768,+32768]`, clamping values outside the interval and rounding interior values to nearest-even. Requires `input_min < input_max` and a non-NULL output pointer. Invalid input returns `false` without modifying output. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -1088,7 +1088,7 @@ Header: [`include/quantiva/unit_map.h`](../include/quantiva/unit_map.h)
 quantiva_q_unit_interval_map(int32_t value,int32_t input_min,int32_t input_max,uint32_t *q0_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Maps the inclusive integer interval `[input_min,input_max]` to unsigned Q0.16 `[0,65536]`, clamping values outside the interval and rounding interior values to nearest-even. Requires `input_min < input_max` and a non-NULL output pointer. Invalid input returns `false` without modifying output. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -1330,7 +1330,7 @@ Header: [`include/quantiva/root_shaper_q.h`](../include/quantiva/root_shaper_q.h
 quantiva_root_shaper_q16(uint32_t input_q16,uint32_t *out_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the square root of an unsigned Q0.16 input and returns the result in Q0.16, rounded to the nearest representable output code. Valid input is 0..65536. A NULL output pointer or an input above 1.0 returns `false` without modifying output. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -1352,7 +1352,7 @@ Header: [`include/quantiva/s_curve_map_q.h`](../include/quantiva/s_curve_map_q.h
 quantiva_s_curve_map_q16(uint32_t input_q16, uint32_t *out_q16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Evaluates the cubic smoothstep `3x^2-2x^3` for unsigned Q0.16 input `x` in 0..65536 and returns unsigned Q0.16 output. The final fixed-point conversion uses nearest-even rounding. A NULL output or input above 1.0 returns `false` without modifying output. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
