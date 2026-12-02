@@ -768,7 +768,7 @@ Header: [`include/quantiva/poly_derivative_eval_q.h`](../include/quantiva/poly_d
 quantiva_poly_derivative_eval_q(const int16_t *coeff_q15,size_t count,uint32_t t_q0_16,int32_t*out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the derivative of an ascending-power polynomial with Q1.15 `int16_t` coefficients at Q0.16 `t` in [0,65536], returning the raw result in `int32_t` Q1.15 units. Coefficient count must be 2..16. Horner stages use nearest-even rounding; NULL pointers, invalid count or `t`, and an unrepresentable result fail without modifying output. Direct test: [`poly_derivative_eval_q_test_candidate.c`](../tests/poly_derivative_eval_q_test_candidate.c).
 
 ### `quantiva_poly_eval2_q`
 
@@ -778,7 +778,7 @@ Header: [`include/quantiva/poly_eval2_q.h`](../include/quantiva/poly_eval2_q.h)
 quantiva_poly_eval2_q(int16_t c0_q15,int16_t c1_q15,int16_t c2_q15, uint32_t t_q0_16,int16_t*out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates `c0 + c1*t + c2*t^2` with Q1.15 `int16_t` coefficients and Q0.16 `t` in [0,65536]. It forms the exact widened rational polynomial and rounds once to nearest-even Q1.15 output. NULL output or invalid `t` fails; a rounded result outside `int16_t` also fails, preserving output. Direct test: [`poly_eval2_q_test_candidate.c`](../tests/poly_eval2_q_test_candidate.c).
 
 ### `quantiva_poly_eval3_q`
 
@@ -788,7 +788,7 @@ Header: [`include/quantiva/poly_eval3_q.h`](../include/quantiva/poly_eval3_q.h)
 quantiva_poly_eval3_q(int16_t c0,int16_t c1,int16_t c2,int16_t c3,uint32_t t,int16_t*out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the cubic polynomial `c0 + c1*t + c2*t^2 + c3*t^3` with raw Q1.15 coefficients and Q0.16 `t` in [0,65536]. Horner evaluation rounds to nearest-even at each multiply stage and once for the final Q1.15 result; this is a staged fixed-point evaluation, not one exact-polynomial rounding. NULL output, invalid `t`, or final `int16_t` overflow fails without modifying output. Direct test: [`poly_eval3_q_test_candidate.c`](../tests/poly_eval3_q_test_candidate.c).
 
 ### `quantiva_poly_eval4_q`
 
@@ -798,7 +798,7 @@ Header: [`include/quantiva/poly_eval4_q.h`](../include/quantiva/poly_eval4_q.h)
 quantiva_poly_eval4_q(int16_t c0,int16_t c1,int16_t c2,int16_t c3,int16_t c4,uint32_t t,int16_t*out);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates the quartic polynomial `c0 + c1*t + c2*t^2 + c3*t^3 + c4*t^4` with raw Q1.15 coefficients and Q0.16 `t` in [0,65536]. Horner stages and the final Q1.15 conversion round to nearest-even; intermediate rounding is part of the result semantics. NULL output, invalid `t`, or final `int16_t` overflow fails without modifying output. Direct test: [`poly_eval4_q_test_candidate.c`](../tests/poly_eval4_q_test_candidate.c).
 
 ### `quantiva_poly_horner_q`
 
@@ -808,7 +808,7 @@ Header: [`include/quantiva/poly_horner_q.h`](../include/quantiva/poly_horner_q.h
 quantiva_poly_horner_q(const int16_t *coeff_q15,size_t count,uint32_t t_q0_16,int16_t*out_q15);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Verified contract: evaluates an ascending-power polynomial of 1..16 raw Q1.15 `int16_t` coefficients at Q0.16 `t` in [0,65536], using Horner's method. Each multiply stage and final conversion rounds to nearest-even; the output must fit `int16_t`. NULL pointers, invalid count or `t`, and result overflow fail without modifying output. Direct test: [`poly_horner_q_test_candidate.c`](../tests/poly_horner_q_test_candidate.c).
 
 ### `quantiva_q64_reciprocal`
 
