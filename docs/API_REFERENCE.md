@@ -1100,7 +1100,7 @@ Header: [`include/quantiva/quantize_log2_u32.h`](../include/quantiva/quantize_lo
 quantiva_quantize_log2_u32(uint32_t value, uint32_t *quantized);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Selects the power of two nearest to a positive `value` by logarithmic distance, choosing the lower power at the exact geometric-mean boundary. Values that would select `2^32` are rejected because that result is not representable in `uint32_t`. Zero or NULL output fails without changing output. Direct test: [`quantize_log2_u32_test_basic.c`](../tests/quantize_log2_u32_test_basic.c).
 
 ### `quantiva_quantize_pow2_u32`
 
@@ -1180,7 +1180,7 @@ Header: [`include/quantiva/ratio_from_q.h`](../include/quantiva/ratio_from_q.h)
 quantiva_ratio_from_q(uint32_t q_value, unsigned fractional_bits, uint32_t *numerator, uint64_t *denominator);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Converts the unsigned fixed-point value `q_value / 2^fractional_bits` to an exact numerator/denominator pair, reducing common powers of two. `fractional_bits` must be 0..32; zero maps to `0/1`. Both output pointers must be non-NULL and distinct. Invalid arguments fail without writing either output. Direct test: [`ratio_from_q_test_basic.c`](../tests/ratio_from_q_test_basic.c).
 
 ### `quantiva_ratio_to_q`
 
@@ -1190,7 +1190,7 @@ Header: [`include/quantiva/ratio_to_q.h`](../include/quantiva/ratio_to_q.h)
 quantiva_ratio_to_q(uint32_t numerator, uint32_t denominator, unsigned fractional_bits, uint32_t *q_value);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Converts the unsigned rational `numerator / denominator` to an unsigned fixed-point value with `fractional_bits` 0..32, rounding to nearest-even. A zero denominator, NULL output, invalid precision or result above `UINT32_MAX` returns `false` without changing output. Direct test: [`ratio_to_q_test_basic.c`](../tests/ratio_to_q_test_basic.c).
 
 ### `quantiva_rational_eval_q`
 
@@ -1210,7 +1210,7 @@ Header: [`include/quantiva/required_accel_q.h`](../include/quantiva/required_acc
 quantiva_required_accel_q(int32_t initial_velocity_q16_16_per_s, int32_t target_velocity_q16_16_per_s, int32_t displacement_q16_16, int32_t *acceleration_q16_16_per_s2);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Solves `a = (vf² - vi²) / (2·dx)` for Q16.16 velocity and signed displacement inputs, returning Q16.16 acceleration rounded to nearest-even. Zero displacement, NULL output or a result outside `int32_t` fails without changing output. Direct tests: [`required_accel_q_api_boundaries.c`](../tests/required_accel_q_api_boundaries.c) and [`required_accel_q_driver.c`](../tests/required_accel_q_driver.c).
 
 ### `quantiva_required_velocity_q`
 
@@ -1220,7 +1220,7 @@ Header: [`include/quantiva/required_velocity_q.h`](../include/quantiva/required_
 quantiva_required_velocity_q(int32_t initial_velocity_q16_16, int32_t acceleration_q16_16_per_s2, int32_t displacement_q16_16, int32_t *speed_q16_16);
 ```
 
-Header contract: no descriptive contract comment is present in the public header; see the implementation and tests before relying on unstated ranges or failure behavior.
+Computes the nonnegative Q16.16 speed magnitude `sqrt(v0² + 2·a·dx)` using signed Q16.16 velocity, acceleration and displacement inputs. A negative radicand, checked intermediate overflow, NULL output or rounded result above `INT32_MAX` fails without changing output. The integer square root is rounded to the nearest integer raw code. Direct tests: [`required_velocity_q_api_boundaries.c`](../tests/required_velocity_q_api_boundaries.c) and [`required_velocity_q_driver.c`](../tests/required_velocity_q_driver.c).
 
 ### `quantiva_residual_tolerance_q`
 
