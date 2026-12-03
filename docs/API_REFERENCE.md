@@ -580,7 +580,7 @@ Header: [`include/quantiva/kalman2_cov_update_q.h`](../include/quantiva/kalman2_
 quantiva_kalman2_cov_update_q(const quantiva_kalman2_cov_q *prior, int32_t gain_pos_q16_16, int32_t gain_vel_q16_16, int32_t measurement_variance_q16_16, quantiva_kalman2_cov_q *posterior);
 ```
 
-Verified contract: applies the Joseph covariance update for scalar position observation H=[1,0] to a caller-supplied symmetric Q16.16 covariance. The prior must be positive semidefinite, position gain must be 0..65536, and measurement variance must be nonnegative. It rounds each fixed-point multiplication to nearest-even and rejects intermediate/final overflow or a non-PSD result. NULL pointers or any rejection preserve the posterior output. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
+Verified contract: applies the Joseph covariance update for scalar position observation H=[1,0] to a caller-supplied symmetric Q16.16 covariance. The prior must be positive semidefinite, position gain must be 0..65536, and measurement variance must be nonnegative. It rounds each fixed-point multiplication to nearest-even and rejects intermediate/final overflow or a non-PSD result. NULL pointers or any rejection preserve the posterior output. Direct tests: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c) and [`kalman2_cov_update_reference.c`](../tests/kalman2_cov_update_reference.c), which covers 100,000 fixed-seed PSD covariance tuples against an independent long-double Joseph-form reference (maximum permitted staged-rounding difference: 4 Q16.16 codes), aliasing, invalid inputs, and failure preservation. GCC and MSVC Debug/Release targeted CTest PASS.
 
 ### `quantiva_kalman2_gain_vel_q`
 
