@@ -1,4 +1,5 @@
 #include "quantiva/surprisal_q.h"
+#include <stddef.h>
 
 #define ONE UINT32_C(65536)
 #define Q32_ONE UINT64_C(4294967296)
