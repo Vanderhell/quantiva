@@ -444,7 +444,7 @@ Header: [`include/quantiva/harvest_storage_margin.h`](../include/quantiva/harves
 quantiva_harvest_storage_margin_uJ(uint32_t capacitance_mF, uint32_t storage_mV, uint32_t floor_mV, uint32_t load_mW, uint32_t duration_ms, uint32_t efficiency_permille, int64_t *margin_uJ);
 ```
 
-Verified contract: returns the conservative usable capacitor-energy margin in microjoules: stored energy is floored from `C_mF * (Vstorage_mV^2 - Vfloor_mV^2) / 2000`, while load energy is rounded upward from `load_mW * duration_ms * 1000 / efficiency_permille`. Bounds are capacitance 1..1,000,000 mF, storage voltage 1..100,000 mV, floor below storage, load and duration at most 1,000,000, and efficiency 1..1,000 permille. Invalid inputs or NULL output fail without modifying output. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c).
+Verified contract: returns the conservative usable capacitor-energy margin in microjoules: stored energy is floored from `C_mF * (Vstorage_mV^2 - Vfloor_mV^2) / 2000`, while load energy is rounded upward from `load_mW * duration_ms * 1000 / efficiency_permille`. Bounds are capacitance 1..1,000,000 mF, storage voltage 1..100,000 mV, floor below storage, load and duration at most 1,000,000, and efficiency 1..1,000 permille. Invalid inputs or NULL output fail without modifying output. Direct tests: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c) and [`harvest_storage_margin_reference.c`](../tests/harvest_storage_margin_reference.c), which checks 100,000 fixed-seed valid parameter tuples against an independent quotient/remainder reference, maximum valid bounds, invalid boundaries and failure preservation. GCC Debug/Release targeted CTest PASS.
 
 ### `quantiva_quadrature_nco_q`
 
