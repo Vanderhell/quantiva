@@ -32,6 +32,10 @@ Installed C and C++ consumers, selected-source C99 integration, and combined sta
 
 GCC ASan: 409/409 PASS on an earlier revision. GCC UBSan: 409/409 PASS on an earlier revision. Neither sanitizer has been rerun on the current source revision. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-API cycle counts and isolated flash, static RAM, and stack measurements: NOT MEASURED.
 
+## Additional direct validation
+
+`tests/bit_autocorrelation_differential.c` directly exercises both lag-1 and lag-2 bit autocorrelation APIs. It compares all 65,536 low-word values and 100,000 fixed-seed full-width words against a centered-sample covariance/energy reference, and checks constant-word rejection, null outputs, and output preservation. Targeted GCC and MSVC Debug/Release CTest each passed 1/1. This targeted result does not replace a full-suite or sanitizer run on the current revision.
+
 ## Latest MSVC verification (2026-12-03)
 
 On the checked source revision, Visual Studio 2022 / MSVC 19.42.34444.0, CMake 4.3.3, x64, strict warnings enabled, and archived legacy tests disabled:

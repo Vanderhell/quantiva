@@ -102,7 +102,7 @@ Header: [`include/quantiva/bit_autocorr1_q.h`](../include/quantiva/bit_autocorr1
 quantiva_bit_autocorr1_q(uint32_t word, int32_t *autocorrelation_q16);
 ```
 
-Verified contract: computes the centered binary autocorrelation of a 32-bit sample sequence at lag 1, scaled to Q16.16 and rounded nearest-even. Constant all-zero/all-one words are rejected because variance is zero; NULL output also fails without writing. `tests/bit_autocorr1_q_differential.c` compares against direct centered-sample covariance/energy for all 16-bit low-word values and 1,000,000 seeded words, plus boundaries.
+Verified contract: computes the centered binary autocorrelation of a 32-bit sample sequence at lag 1, scaled to Q16.16 and rounded nearest-even. Constant all-zero/all-one words are rejected because variance is zero; NULL output also fails without writing. `tests/bit_autocorrelation_differential.c` compares against direct centered-sample covariance/energy for all 16-bit low-word values and 100,000 seeded words, plus boundaries. GCC Debug/Release targeted CTest PASS.
 
 ### `quantiva_bit_autocorr2_q`
 
@@ -112,7 +112,7 @@ Header: [`include/quantiva/bit_autocorr2_q.h`](../include/quantiva/bit_autocorr2
 quantiva_bit_autocorr2_q(uint32_t word, int32_t *autocorrelation_q16);
 ```
 
-Verified contract: computes the centered binary autocorrelation at lag 2 for the 32-bit sequence, scaled to Q16.16 and rounded nearest-even; the denominator is the full-word variance. Constant words and NULL output fail without writing. `tests/bit_autocorr2_q_differential.c` uses an independent direct centered-sample reference for all 16-bit low-word values and 1,000,000 seeded words, plus boundaries.
+Verified contract: computes the centered binary autocorrelation at lag 2 for the 32-bit sequence, scaled to Q16.16 and rounded nearest-even; the denominator is the full-word variance. Constant words and NULL output fail without writing. `tests/bit_autocorrelation_differential.c` uses an independent direct centered-sample reference for all 16-bit low-word values and 100,000 seeded words, plus boundaries. GCC Debug/Release targeted CTest PASS.
 
 ### `quantiva_cap_from_charge_time_q`
 
