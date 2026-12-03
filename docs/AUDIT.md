@@ -25,3 +25,7 @@ The counts above apply to their stated source revisions and are not interchangea
 - ESP32-S3 API-level validation: HW NOT VERIFIED.
 - Per-operation timing and isolated flash, static RAM, and stack: NOT MEASURED.
 - Complete independent contract verification for every API remains in progress.
+
+## Latest verification supplement
+
+Visual Studio 2022 / MSVC 19.42.34444.0 with CMake 4.3.3 built the current checked source in Debug and Release; CTest passed 272/272 in each configuration with `QUANTIVA_BUILD_ARCHIVED_TESTS=OFF` and strict warnings enabled. Eight `__int128`-based optional test sources were not registered on this compiler. An installed Release consumer using `find_package(Quantiva)` and `Quantiva::Quantiva` compiled and ran successfully. This supplement does not establish sanitizer or hardware status; see the limitations above.

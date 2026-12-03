@@ -31,3 +31,16 @@ Installed C and C++ consumers, selected-source C99 integration, and combined sta
 ## Sanitizers and hardware
 
 GCC ASan: 409/409 PASS on an earlier revision. GCC UBSan: 409/409 PASS on an earlier revision. Neither sanitizer has been rerun on the current source revision. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-API cycle counts and isolated flash, static RAM, and stack measurements: NOT MEASURED.
+
+## Latest MSVC verification (2026-12-03)
+
+On the checked source revision, Visual Studio 2022 / MSVC 19.42.34444.0, CMake 4.3.3, x64, strict warnings enabled, and archived legacy tests disabled:
+
+| Configuration | Build | CTest |
+|---|---:|---:|
+| Debug | PASS | 272/272 PASS |
+| Release | PASS | 272/272 PASS |
+
+CMake reported eight optional oracle test sources using `__int128` as unavailable and did not register them for MSVC. Production sources and all other configured tests built and ran. This matrix is separate from the historical counts above; it does not replace GCC/Clang or sanitizer evidence.
+
+A separate Release consumer built and ran after installation using `find_package(Quantiva CONFIG REQUIRED)` and `Quantiva::Quantiva` under MSVC. The test installed the library to a temporary prefix and used `quantiva_q_convert_sat` from the installed public headers.
