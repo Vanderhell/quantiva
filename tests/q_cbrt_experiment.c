@@ -3,7 +3,7 @@
 #include <math.h>
 #include <quantiva/q_cbrt_q16.h>
 static uint32_t s=583;static uint32_t rng(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}static int64_t even(long double v){long double f=floorl(v),r=v-f;int64_t q=(int64_t)f;if(r>0.5L||(r==0.5L&&q%2!=0))++q;return q;}
-static int check(int32_t x){int32_t y=quantiva_q_cbrt_q16(x);int64_t ref=even(cbrtl((long double)x/65536.0L)*65536.0L);if(y!=ref){printf("mismatch %d got %d ref %lld\\n",x,y,(long long)ref);return 0;}if(x!=INT32_MIN && quantiva_q_cbrt_q16(-x)!=-y){printf("oddness %d\\n",x);return 0;}return 1;}
+static int check(int32_t x){int32_t y=quantiva_q_cbrt_q16(x);int64_t ref=even(cbrtl((long double)x/65536.0L)*65536.0L);if(y!=ref){printf("mismatch %ld got %ld ref %lld\\n",(long)x,(long)y,(long long)ref);return 0;}if(x!=INT32_MIN && quantiva_q_cbrt_q16(-x)!=-y){printf("oddness %ld\\n",(long)x);return 0;}return 1;}
 #ifndef QUANTIVA_TEST_RANDOM_CASES
 #ifdef QUANTIVA_EMBEDDED_TEST
 #define QUANTIVA_TEST_RANDOM_CASES 100u

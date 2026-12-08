@@ -7,7 +7,7 @@ static int32_t sv(void){uint32_t u=rnd();if(u<=(uint32_t)INT32_MAX)return(int32_
 static int32_t mn(int32_t a,int32_t b){return a<b?a:b;}static int32_t mx(int32_t a,int32_t b){return a>b?a:b;}
 static int oracle(const int32_t*b,uint32_t d,int32_t*r){for(unsigned i=0;i<3;++i){int64_t l=(int64_t)b[i]-(int64_t)d,u=(int64_t)b[i+3]+(int64_t)d;if(b[i]>b[i+3]||l<INT32_MIN||u>INT32_MAX)return 0;r[i]=(int32_t)l;r[i+3]=(int32_t)u;}return 1;}
 int main(void){
- int32_t boxes[3375][6],out[6];unsigned n=0;
+ static int32_t boxes[3375][6]; int32_t out[6]; unsigned n=0;
  for(int32_t x0=-2;x0<=2;++x0)for(int32_t x1=x0;x1<=2;++x1)
  for(int32_t y0=-2;y0<=2;++y0)for(int32_t y1=y0;y1<=2;++y1)
  for(int32_t z0=-2;z0<=2;++z0)for(int32_t z1=z0;z1<=2;++z1){boxes[n][0]=x0;boxes[n][1]=y0;boxes[n][2]=z0;boxes[n][3]=x1;boxes[n][4]=y1;boxes[n][5]=z1;++n;}

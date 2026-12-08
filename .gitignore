@@ -11,3 +11,4 @@ CMakeUserPresets.json
 /install-*/
 /build-whole-archive-main.c
 /build-whole-archive-symbols.txt
+tests/hardware_esp32s3/sdkconfig
