@@ -1,7 +1,7 @@
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "quantiva/range_expand_i32.h"
+#include <quantiva/range_expand_i32.h>
 
 #define CHECK(expr) do { if (!(expr)) { \
     fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #expr); return 1; \

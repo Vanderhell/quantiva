@@ -1,6 +1,6 @@
 #include <assert.h>
 #include <stdint.h>
-#include "quantiva/quota_remaining_u32.h"
+#include <quantiva/quota_remaining_u32.h>
 int main(void){uint32_t r=77;
  assert(quantiva_quota_remaining_u32(100,30,&r)&&r==70);
  assert(quantiva_quota_remaining_u32(100,100,&r)&&r==0);

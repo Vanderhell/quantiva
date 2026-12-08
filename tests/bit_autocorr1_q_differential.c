@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "quantiva/bit_autocorr1_q.h"
+#include <quantiva/bit_autocorr1_q.h>
 #include <stdint.h>
 #include <stdio.h>
 

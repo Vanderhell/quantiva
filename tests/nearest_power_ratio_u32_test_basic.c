@@ -1,4 +1,4 @@
-#include "quantiva/nearest_power_ratio_u32.h"
+#include <quantiva/nearest_power_ratio_u32.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
 int main(void){int8_t e=99;
  CHECK(quantiva_nearest_power_ratio_u32(1u,1u,&e)&&e==0);

@@ -1,4 +1,4 @@
-#include "quantiva/cpx_rms_q.h"
+#include <quantiva/cpx_rms_q.h>
 #include <stdint.h>
 #if defined(__SIZEOF_INT128__)
 __extension__ typedef unsigned __int128 uint128_t;

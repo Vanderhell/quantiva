@@ -1,7 +1,7 @@
 #include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "quantiva/frame_efficiency_q.h"
+#include <quantiva/frame_efficiency_q.h>
 
 static uint32_t oracle(uint32_t payload, uint32_t total, unsigned f) {
     uint64_t n=(uint64_t)payload*((uint64_t)1u<<f), q=n/total, r=n%total;

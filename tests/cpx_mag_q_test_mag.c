@@ -1,8 +1,8 @@
 #include <limits.h>
 #include <stdint.h>
 #include <stddef.h>
-#include "quantiva/cpx_mag_q.h"
-#include "quantiva/q_hypot2.h"
+#include <quantiva/cpx_mag_q.h>
+#include <quantiva/q_hypot2.h>
 
 static uint32_t next_random(uint32_t *state)
 {

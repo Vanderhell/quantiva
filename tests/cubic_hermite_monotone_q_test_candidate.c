@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "quantiva/cubic_hermite_monotone_q.h"
+#include <quantiva/cubic_hermite_monotone_q.h>
 #include <assert.h>
 #include <limits.h>
 #include <stdint.h>

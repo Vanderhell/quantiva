@@ -1,4 +1,4 @@
-#include "quantiva/root_interval_width_q.h"
+#include <quantiva/root_interval_width_q.h>
 #include <assert.h>
 #include <limits.h>
 #include <stddef.h>

@@ -1,4 +1,4 @@
-#include "quantiva/runtime_active_ratio_q.h"
+#include <quantiva/runtime_active_ratio_q.h>
 #include <stdint.h>
 int main(void)
 {

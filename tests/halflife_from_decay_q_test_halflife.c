@@ -1,4 +1,4 @@
-#include "quantiva/halflife_from_decay_q.h"
+#include <quantiva/halflife_from_decay_q.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>

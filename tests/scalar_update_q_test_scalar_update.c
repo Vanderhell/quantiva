@@ -1,4 +1,4 @@
-#include "quantiva/scalar_update_q.h"
+#include <quantiva/scalar_update_q.h>
 #include <assert.h>
 #include <stdint.h>
 int main(void){

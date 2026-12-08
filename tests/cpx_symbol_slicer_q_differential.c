@@ -1,4 +1,4 @@
-#include "quantiva/cpx_symbol_slicer_q.h"
+#include <quantiva/cpx_symbol_slicer_q.h>
 #include <stdint.h>
 #include <stddef.h>
 #if defined(__SIZEOF_INT128__)

@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include "quantiva/q_inv_sigmoid_q0_16.h"
+#include <quantiva/q_inv_sigmoid_q0_16.h>
 #ifdef QUANTIVA_EMBEDDED_TEST
 #define QUANTIVA_INV_SIGMOID_STEP 1024u
 #define QUANTIVA_INV_SIGMOID_RANDOM_CASES 100u

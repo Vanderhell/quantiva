@@ -1,7 +1,7 @@
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "quantiva/cpx_mag2_q.h"
+#include <quantiva/cpx_mag2_q.h>
 
 static uint32_t next_random(uint32_t *state)
 {

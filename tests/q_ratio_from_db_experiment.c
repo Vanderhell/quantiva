@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include "quantiva/q_ratio_from_db_q16.h"
+#include <quantiva/q_ratio_from_db_q16.h>
 static uint32_t s=596;static uint32_t rng(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}static int64_t even(long double v){long double f=floorl(v),r=v-f;int64_t q=(int64_t)f;if(r>0.5L||(r==0.5L&&q%2!=0))++q;return q;}
 static int64_t maxerr=0;
 static int check(int32_t db){int32_t o=77;long double v=powl(10.0L,((long double)db/65536.0L)/20.0L)*65536.0L;int64_t q=even(v);int ok=q<=INT32_MAX;if(quantiva_q_ratio_from_db_q16(db,&o)!=ok)return 0;if(ok&&llabs((long long)o-q)>maxerr)maxerr=llabs((long long)o-q);if(ok&&llabs((long long)o-q)>3){printf("mismatch db=%d got=%d ref=%lld err=%lld\n",db,o,(long long)q,(long long)llabs((long long)o-q));return 0;}if(!ok&&o!=77)return 0;return 1;}

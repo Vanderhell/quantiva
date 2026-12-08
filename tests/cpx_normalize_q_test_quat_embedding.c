@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "quantiva/cpx_normalize_q.h"
+#include <quantiva/cpx_normalize_q.h>
 #include <limits.h>
 #include <math.h>
 #include <stdint.h>

@@ -1,4 +1,4 @@
-#include "quantiva/quantize_pow2_u32.h"
+#include <quantiva/quantize_pow2_u32.h>
 #include <stdint.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
 int main(void)

@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include "quantiva/q_softplus_q16.h"
+#include <quantiva/q_softplus_q16.h>
 static uint32_t s=589;static uint32_t rng(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}static int64_t even(long double v){long double f=floorl(v),r=v-f;int64_t q=(int64_t)f;if(r>0.5L||(r==0.5L&&q%2!=0))++q;return q;}
 static int64_t ref(int32_t x){long double v=(long double)x/65536.0L;return even((v>0?v+log1pl(expl(-v)):log1pl(expl(v)))*65536.0L);}
 #ifndef QUANTIVA_TEST_RANDOM_CASES

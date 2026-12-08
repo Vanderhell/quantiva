@@ -1,4 +1,4 @@
-#include "quantiva/lagrange2_q.h"
+#include <quantiva/lagrange2_q.h>
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>

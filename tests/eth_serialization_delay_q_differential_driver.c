@@ -1,4 +1,4 @@
-#include "quantiva/eth_serialization_delay_q.h"
+#include <quantiva/eth_serialization_delay_q.h>
 
 #include <inttypes.h>
 #include <stdio.h>

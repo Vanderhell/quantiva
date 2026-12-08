@@ -1,4 +1,4 @@
-#include "quantiva/interp_extrapolate_q.h"
+#include <quantiva/interp_extrapolate_q.h>
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>

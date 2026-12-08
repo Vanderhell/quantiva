@@ -1,4 +1,4 @@
-#include "quantiva/touch_velocity_q.h"
+#include <quantiva/touch_velocity_q.h>
 
 #include <assert.h>
 #include <limits.h>

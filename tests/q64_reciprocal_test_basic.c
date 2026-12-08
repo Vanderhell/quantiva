@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <limits.h>
-#include "quantiva/q64_reciprocal.h"
+#include <quantiva/q64_reciprocal.h>
 #define CHECK(x) do { if (!(x)) return __LINE__; } while (0)
 int main(void){int64_t out=123;
  CHECK(quantiva_q64_reciprocal(1,0,&out)&&out==1);

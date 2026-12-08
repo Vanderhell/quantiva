@@ -1,4 +1,4 @@
-#include "quantiva/cpx_correlate2_q.h"
+#include <quantiva/cpx_correlate2_q.h>
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>

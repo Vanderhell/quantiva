@@ -1,6 +1,6 @@
-#include "quantiva/cpx_dot_q.h"
-#include "quantiva/cpx_conj_q.h"
-#include "quantiva/cpx_mul_q.h"
+#include <quantiva/cpx_dot_q.h>
+#include <quantiva/cpx_conj_q.h>
+#include <quantiva/cpx_mul_q.h>
 #include <limits.h>
 #include <stdint.h>
 #include <stddef.h>

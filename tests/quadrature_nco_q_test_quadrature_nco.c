@@ -1,4 +1,4 @@
-#include "quantiva/quadrature_nco_q.h"
+#include <quantiva/quadrature_nco_q.h>
 #include <assert.h>
 #include <stdint.h>
 int main(void)

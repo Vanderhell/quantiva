@@ -1,4 +1,4 @@
-#include "quantiva/root_secant_bounded_q.h"
+#include <quantiva/root_secant_bounded_q.h>
 #include <assert.h>
 #include <limits.h>
 #include <stddef.h>

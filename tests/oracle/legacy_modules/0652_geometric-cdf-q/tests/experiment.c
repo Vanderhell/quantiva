@@ -1,5 +1,0 @@
-#include <stddef.h>
-#include <stdint.h>
-#include <stdio.h>
-#include "../include/pc_geometric_cdf_q.h"
-int main(void){for(uint32_t p=0;p<=65536u;p+=128u)for(uint32_t k=0;k<=128u;k++){uint32_t x;if(!pc_geometric_cdf_q(p,k,&x)||x>65536u)return 1;if(k>0u){uint32_t prev;if(!pc_geometric_cdf_q(p,k-1u,&prev)||x<prev)return 2;}}uint32_t x;if(!pc_geometric_cdf_q(0,UINT32_MAX,&x)||x!=0u||!pc_geometric_cdf_q(65536,UINT32_MAX,&x)||x!=65536u||!pc_geometric_cdf_q(1,UINT32_MAX,&x)||x!=65536u)return 3;uint32_t o=77;if(pc_geometric_cdf_q(65537,0,&o)||o!=77||pc_geometric_cdf_q(0,0,NULL))return 4;puts("coarse grid monotonic/range, UINT32_MAX exponent, endpoints and invalid preservation PASS");return 0;}

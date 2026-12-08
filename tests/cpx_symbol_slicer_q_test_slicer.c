@@ -1,4 +1,4 @@
-#include "quantiva/cpx_symbol_slicer_q.h"
+#include <quantiva/cpx_symbol_slicer_q.h>
 #include <limits.h>
 #include <stddef.h>
 

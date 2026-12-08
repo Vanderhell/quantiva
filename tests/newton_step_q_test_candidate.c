@@ -1,4 +1,4 @@
-#include "quantiva/newton_step_q.h"
+#include <quantiva/newton_step_q.h>
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>

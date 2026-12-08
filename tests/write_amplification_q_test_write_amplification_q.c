@@ -1,4 +1,4 @@
-#include "quantiva/write_amplification_q.h"
+#include <quantiva/write_amplification_q.h>
 
 #include <limits.h>
 #include <stddef.h>

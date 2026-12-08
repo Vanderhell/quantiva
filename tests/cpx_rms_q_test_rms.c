@@ -1,4 +1,4 @@
-#include "quantiva/cpx_rms_q.h"
+#include <quantiva/cpx_rms_q.h>
 #include <limits.h>
 #include <stddef.h>
 

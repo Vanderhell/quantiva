@@ -1,4 +1,4 @@
-#include "quantiva/resistive_temp_comp_q.h"
+﻿#include <quantiva/resistive_temp_comp_q.h>
 #include <stdint.h>
 int main(void)
 {

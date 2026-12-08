@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "quantiva/cpx_power_q.h"
+#include <quantiva/cpx_power_q.h>
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>

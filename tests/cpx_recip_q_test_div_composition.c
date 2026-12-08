@@ -1,5 +1,5 @@
-#include "quantiva/cpx_recip_q.h"
-#include "quantiva/cpx_div_q.h"
+#include <quantiva/cpx_recip_q.h>
+#include <quantiva/cpx_div_q.h>
 #include <limits.h>
 
 int main(void)

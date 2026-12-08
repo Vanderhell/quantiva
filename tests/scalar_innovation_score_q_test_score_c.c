@@ -1,4 +1,4 @@
-#include "quantiva/scalar_innovation_score_q.h"
+#include <quantiva/scalar_innovation_score_q.h>
 #include <limits.h>
 #include <stddef.h>
 #define CHECK(x) do { if (!(x)) return __LINE__; } while (0)

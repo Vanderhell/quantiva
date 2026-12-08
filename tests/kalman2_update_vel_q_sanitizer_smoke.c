@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "quantiva/kalman2_update_vel_q.h"
+#include <quantiva/kalman2_update_vel_q.h>
 
 int main(void)
 {

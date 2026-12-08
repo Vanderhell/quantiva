@@ -1,7 +1,7 @@
-#include <stddef.h>
+﻿#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "quantiva/geometric_pmf_q.h"
+#include <quantiva/geometric_pmf_q.h>
 #ifdef QUANTIVA_EMBEDDED_TEST
 #define QUANTIVA_PROB_STEP 4096u
 #define QUANTIVA_EXP_STEP 8u

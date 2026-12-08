@@ -1,4 +1,4 @@
-#include "quantiva/required_accel_q.h"
+#include <quantiva/required_accel_q.h>
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>

@@ -1,4 +1,4 @@
-#include "quantiva/error_feedback_quantize_i32.h"
+#include <quantiva/error_feedback_quantize_i32.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
 int main(void)
 {

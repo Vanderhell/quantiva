@@ -1,4 +1,4 @@
-#include "quantiva/rf_noise_floor_q.h"
+#include <quantiva/rf_noise_floor_q.h>
 
 #include <limits.h>
 #include <stddef.h>

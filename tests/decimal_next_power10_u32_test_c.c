@@ -1,4 +1,4 @@
-#include "quantiva/decimal_next_power10_u32.h"
+#include <quantiva/decimal_next_power10_u32.h>
 #include <stdint.h>
 #include <stdio.h>
 

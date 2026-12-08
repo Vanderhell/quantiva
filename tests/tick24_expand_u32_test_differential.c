@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "quantiva/tick24_expand_u32.h"
+#include <quantiva/tick24_expand_u32.h>
 #define MASK UINT32_C(0x00ffffff)
 #define HALF UINT32_C(0x00800000)
 static uint32_t rng=UINT32_C(0x2343A55A);

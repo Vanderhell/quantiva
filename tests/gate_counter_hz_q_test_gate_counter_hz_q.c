@@ -1,4 +1,4 @@
-#include "quantiva/gate_counter_hz_q.h"
+#include <quantiva/gate_counter_hz_q.h>
 #include <assert.h>
 #include <stddef.h>
 #include <stdint.h>

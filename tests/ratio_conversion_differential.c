@@ -1,5 +1,5 @@
-#include "quantiva/q_ppm_to_ratio.h"
-#include "quantiva/q_ratio_to_ppm.h"
+#include <quantiva/q_ppm_to_ratio.h>
+#include <quantiva/q_ratio_to_ppm.h>
 
 #include <limits.h>
 #include <stdint.h>

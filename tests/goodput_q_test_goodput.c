@@ -1,4 +1,4 @@
-#include "quantiva/goodput_q.h"
+#include <quantiva/goodput_q.h>
 
 #include <stddef.h>
 #include <stdint.h>

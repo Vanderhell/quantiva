@@ -1,7 +1,7 @@
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "quantiva/frame_efficiency_q.h"
+#include <quantiva/frame_efficiency_q.h>
 static uint32_t state=0xC001D00Du;
 static uint32_t next(void){state^=state<<13;state^=state>>17;state^=state<<5;return state;}
 static void emit(uint32_t p,uint32_t t,unsigned f){uint32_t q=0;if(!quantiva_frame_efficiency_q(p,t,f,&q))return;printf("%" PRIu32 " %" PRIu32 " %u %" PRIu32 "\n",p,t,f,q);}

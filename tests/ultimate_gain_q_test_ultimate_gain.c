@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "quantiva/ultimate_gain_q.h"
+#include <quantiva/ultimate_gain_q.h>
 
 #include <limits.h>
 #include <stdint.h>

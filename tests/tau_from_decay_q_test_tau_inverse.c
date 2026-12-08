@@ -1,4 +1,4 @@
-#include "quantiva/tau_from_decay_q.h"
+#include <quantiva/tau_from_decay_q.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>

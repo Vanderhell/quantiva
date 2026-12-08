@@ -1,4 +1,4 @@
-#include "quantiva/poly_horner_q.h"
+#include <quantiva/poly_horner_q.h>
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>

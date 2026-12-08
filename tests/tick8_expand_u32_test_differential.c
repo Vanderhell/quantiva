@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "quantiva/tick8_expand_u32.h"
+#include <quantiva/tick8_expand_u32.h>
 
 static uint32_t rng=UINT32_C(0x2342A55A);
 static uint32_t next_u32(void){rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;return rng;}

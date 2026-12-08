@@ -1,4 +1,4 @@
-#include "quantiva/rf_path_loss_fspl_q.h"
+#include <quantiva/rf_path_loss_fspl_q.h>
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>

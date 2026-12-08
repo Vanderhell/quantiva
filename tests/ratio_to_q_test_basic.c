@@ -1,4 +1,4 @@
-#include "quantiva/ratio_to_q.h"
+#include <quantiva/ratio_to_q.h>
 #include <limits.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
 int main(void)
