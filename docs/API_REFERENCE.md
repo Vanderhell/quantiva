@@ -1,6 +1,6 @@
 # Quantiva API reference
 
-Quantiva exposes 150 callable functions in 148 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in adjacent header comments when present. Headers without a descriptive contract remain under review; no guarantees are inferred from names. See `AUDIT.md` for the current review status.
+Quantiva exposes 150 callable functions in 148 self-contained public headers. Each declaration below is the installed C API. Fixed-point scales and parameter constraints are documented in adjacent header comments when present. Headers without a descriptive contract comment do not imply guarantees beyond their declared types and parameters.
 
 ## API index
 
@@ -82,7 +82,6 @@ Header: [`include/quantiva/bezier_eval2_q.h`](../include/quantiva/bezier_eval2_q
 quantiva_bezier_eval2_q(int16_t p0,int16_t p1,int16_t p2,uint32_t t_q0_16,int16_t*out);
 ```
 
-Verified contract: evaluates the quadratic Bezier polynomial for int16 control points and `t` in Q0.16 `[0,65536]`. Uses widened integer evaluation and one nearest-even rounding to the output code. NULL output or invalid `t` fails without changing output. Direct test: `tests/bezier_eval2_q_test_candidate.c`, deterministic systematic grid and seeded cases against a long-double polynomial reference; the test also checks the convex-hull property.
 
 ### `quantiva_bezier_eval3_q`
 
@@ -92,7 +91,6 @@ Header: [`include/quantiva/bezier_eval3_q.h`](../include/quantiva/bezier_eval3_q
 quantiva_bezier_eval3_q(int16_t p0,int16_t p1,int16_t p2,int16_t p3,uint32_t t,int16_t*out);
 ```
 
-Verified contract: evaluates the cubic Bezier curve by staged de Casteljau interpolation for int16 controls and Q0.16 `t` in `[0,65536]`; each interpolation rounds nearest-even, so results can differ from a single final rounding of the exact cubic polynomial. NULL output or invalid `t` fails unchanged. Direct test: `tests/bezier_eval3_q_test_candidate.c`, deterministic systematic and seeded cases against an independent long-double polynomial reference with a 3-code test tolerance and convex-hull check.
 
 ### `quantiva_bit_autocorr1_q`
 
@@ -152,7 +150,6 @@ Header: [`include/quantiva/chebyshev_eval_q.h`](../include/quantiva/chebyshev_ev
 quantiva_chebyshev_eval_q(const int16_t *coeff_q15,size_t count,int32_t x_q15,int32_t *out_q15);
 ```
 
-Evaluates the Chebyshev series `sum(coeff_q15[k] * T_k(x))`, where coefficients and `x_q15` use Q15 scaling and `x_q15` must be in `[-32768,32768]` ([-1,1]). The coefficient count must be 1..16. Clenshaw recurrence intermediates are rounded to nearest-even; the final value is returned as an `int32_t` Q15-scaled result. NULL pointers or invalid ranges fail without changing output. Direct differential test: [`chebyshev_eval_q_test_candidate.c`](../tests/chebyshev_eval_q_test_candidate.c), using an independent `long double` recurrence and deterministic samples.
 
 ### `quantiva_compress_savings_q`
 
@@ -372,7 +369,7 @@ Header: [`include/quantiva/decimal_is_power10_u32.h`](../include/quantiva/decima
 quantiva_decimal_is_power10_u32(uint32_t value);
 ```
 
-Returns `true` exactly when `value` is one of 1, 10, 100, …, 1,000,000,000. Zero and all other `uint32_t` values return `false`. Direct test: [`decimal_is_power10_u32_test_c.c`](../tests/decimal_is_power10_u32_test_c.c), with exhaustive 16-bit and seeded full-width cases.
+Returns `true` exactly when `value` is one of 1, 10, 100, â€¦, 1,000,000,000. Zero and all other `uint32_t` values return `false`. Direct test: [`decimal_is_power10_u32_test_c.c`](../tests/decimal_is_power10_u32_test_c.c), with exhaustive 16-bit and seeded full-width cases.
 
 ### `quantiva_decimal_next_power10_u32`
 
@@ -548,7 +545,7 @@ Header: [`include/quantiva/heat_index_hint_q.h`](../include/quantiva/heat_index_
 quantiva_heat_index_hint_q(int16_t air_temperature_centi_f, uint16_t relative_humidity_bp, int16_t *heat_index_centi_f);
 ```
 
-Verified contract: estimates heat index using the documented National Weather Service calculation. Temperature input/output are centi-degrees Fahrenheit, accepted temperature is 40..112 °F, and relative humidity is 0..10,000 basis points. The implementation uses fixed-point intermediates and nearest-even rounding, applies the low-heat preliminary estimate or the Rothfusz regression with the documented humidity adjustments, and returns false for invalid input or NULL output without writing. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c); this test reference does not establish a global approximation-error bound.
+Verified contract: estimates heat index using the documented National Weather Service calculation. Temperature input/output are centi-degrees Fahrenheit, accepted temperature is 40..112 Â°F, and relative humidity is 0..10,000 basis points. The implementation uses fixed-point intermediates and nearest-even rounding, applies the low-heat preliminary estimate or the Rothfusz regression with the documented humidity adjustments, and returns false for invalid input or NULL output without writing. Direct test: [`direct_coverage_gaps.c`](../tests/direct_coverage_gaps.c); this test reference does not establish a global approximation-error bound.
 
 ### `quantiva_interp_extrapolate_q`
 
@@ -558,7 +555,6 @@ Header: [`include/quantiva/interp_extrapolate_q.h`](../include/quantiva/interp_e
 quantiva_interp_extrapolate_q(int16_t y0_q15,int16_t y1_q15,int32_t t_q16,int32_t*out_q15);
 ```
 
-Verified contract: evaluates `y0 + (y1-y0)*t/65536` for Q1.15 `int16_t` endpoints and signed Q16.16 parameter `t`. Values outside [0,1] extrapolate. The result is rounded to nearest-even and returned in `int32_t` so extrapolated values may exceed the endpoint type's range. NULL output or a result outside `int32_t` fails without modifying output. Direct test: [`interp_extrapolate_q_test_candidate.c`](../tests/interp_extrapolate_q_test_candidate.c).
 
 ### `quantiva_jaccard_bits_q`
 
@@ -610,7 +606,6 @@ Header: [`include/quantiva/lagrange2_q.h`](../include/quantiva/lagrange2_q.h)
 quantiva_lagrange2_q(int16_t y_minus1_q15,int16_t y0_q15,int16_t y1_q15, uint32_t t_q0_16,int16_t *out_q15);
 ```
 
-Verified contract: evaluates the quadratic Lagrange interpolant through samples at t=-1, 0, and 1, using Q1.15 `int16_t` samples and Q0.16 `t` in [0,1]. It evaluates the exact widened polynomial and rounds once to nearest-even Q1.15. NULL output or invalid `t` fails; an unrepresentable result also fails without modifying output. Direct test: [`lagrange2_q_test_candidate.c`](../tests/lagrange2_q_test_candidate.c), using a long-double polynomial reference, systematic grid and seeded cases.
 
 ### `quantiva_lagrange3_q`
 
@@ -620,7 +615,6 @@ Header: [`include/quantiva/lagrange3_q.h`](../include/quantiva/lagrange3_q.h)
 quantiva_lagrange3_q(int16_t ym1_q15,int16_t y0_q15,int16_t y1_q15, int16_t y2_q15,uint32_t t_q0_16,int16_t *out_q15);
 ```
 
-Verified contract: evaluates the cubic Lagrange interpolant through sample nodes -1, 0, 1, and 2, using Q1.15 `int16_t` samples and Q0.16 `t` in [0,1]. Fixed-point Horner stages use nearest-even rounding, so the result follows staged evaluation rather than one exact-polynomial rounding. NULL output or invalid `t` fails; an unrepresentable result fails without modifying output. Direct test: [`lagrange3_q_test_candidate.c`](../tests/lagrange3_q_test_candidate.c), compared with a long-double Lagrange reference over systematic and seeded cases.
 
 ### `quantiva_linear_interp_ratio_i32`
 
@@ -680,7 +674,6 @@ Header: [`include/quantiva/newton_interp2_q.h`](../include/quantiva/newton_inter
 quantiva_newton_interp2_q(int16_t c0_q15,int16_t c1_q15,int16_t c2_q15, uint32_t t_q0_16,int16_t *out_q15);
 ```
 
-Verified contract: evaluates the quadratic Newton-basis polynomial `c0 + c1*t + c2*t*(t-1)` using Q1.15 `int16_t` coefficients and Q0.16 `t` in [0,1]. Horner stages round nearest-even; intermediate rounding is part of the fixed-point semantics. NULL output, invalid `t`, or an out-of-range final `int16_t` result fails without modifying output. Direct test: [`newton_interp2_q_test_candidate.c`](../tests/newton_interp2_q_test_candidate.c), checked against an independent long-double formula.
 
 ### `quantiva_newton_interp3_q`
 
@@ -690,7 +683,6 @@ Header: [`include/quantiva/newton_interp3_q.h`](../include/quantiva/newton_inter
 quantiva_newton_interp3_q(int16_t c0,int16_t c1,int16_t c2,int16_t c3,uint32_t t,int16_t*out);
 ```
 
-Verified contract: evaluates `c0 + c1*t + c2*t*(t-1) + c3*t*(t-1)*(t-2)` in Newton form, with Q1.15 `int16_t` coefficients and Q0.16 `t` in [0,1]. Horner stages use nearest-even rounding. NULL output or invalid `t` fails; a final result outside `int16_t` fails without modifying output. Direct test: [`newton_interp3_q_test_candidate.c`](../tests/newton_interp3_q_test_candidate.c), using a long-double Newton-polynomial reference and deterministic systematic/seeded cases.
 
 ### `quantiva_newton_step_q`
 
@@ -700,7 +692,6 @@ Header: [`include/quantiva/newton_step_q.h`](../include/quantiva/newton_step_q.h
 quantiva_newton_step_q(int32_t x_q16,int32_t fx_q16,int32_t dfx_q16,int32_t*out_x_q16);
 ```
 
-Computes the unbounded Q16.16 Newton proposal `x - round_even(f*65536/df)`. A zero derivative, NULL output, or result outside int32_t fails without writing output. Inputs and output share the Q16.16 coordinate/residual convention specified by the caller. Direct test: `tests/newton_step_q_test_candidate.c`.
 
 ### `quantiva_overlap_coefficient_bits_q`
 
@@ -722,7 +713,7 @@ Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 quantiva_p2_quantile_i32_estimate( const quantiva_p2_quantile_i32_state *state, double *estimate_out);
 ```
 
-Returns the current P² estimator's central marker as a `double` in the same numeric units as the `int32_t` samples. The state must have received at least five samples and `estimate_out` must be non-NULL. Before initialization or before five samples, it returns `false` without changing the output. The estimate is an online approximation, not an exact quantile for the full input history. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
+Returns the current PÂ˛ estimator's central marker as a `double` in the same numeric units as the `int32_t` samples. The state must have received at least five samples and `estimate_out` must be non-NULL. Before initialization or before five samples, it returns `false` without changing the output. The estimate is an online approximation, not an exact quantile for the full input history. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -734,7 +725,7 @@ Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 quantiva_p2_quantile_i32_init(quantiva_p2_quantile_i32_state *state, uint32_t p_q16);
 ```
 
-Initializes a caller-owned P² quantile estimator. `p_q16` encodes a probability strictly between 0 and 1 in Q0.16 and must be 1..65535. A NULL state or out-of-range probability returns `false` without modifying the state. The implementation also returns `false` on platforms whose C `double` format does not provide binary radix and at least 53 bits of precision. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
+Initializes a caller-owned PÂ˛ quantile estimator. `p_q16` encodes a probability strictly between 0 and 1 in Q0.16 and must be 1..65535. A NULL state or out-of-range probability returns `false` without modifying the state. The implementation also returns `false` on platforms whose C `double` format does not provide binary radix and at least 53 bits of precision. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -746,7 +737,7 @@ Header: [`include/quantiva/p2.h`](../include/quantiva/p2.h)
 quantiva_p2_quantile_i32_step(quantiva_p2_quantile_i32_state *state, int32_t sample);
 ```
 
-Adds one `int32_t` sample to the caller-owned P² estimator. It accepts the full `int32_t` sample range. It rejects a NULL state, a probability outside 1..65535, `init_count > 5`, or a count at least `2^53-1` before modifying the state. The first five samples are sorted exactly to seed the marker positions; subsequent estimates use the P² parabolic update with a linear fallback. This is a streaming approximation, not an exact quantile guarantee. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
+Adds one `int32_t` sample to the caller-owned PÂ˛ estimator. It accepts the full `int32_t` sample range. It rejects a NULL state, a probability outside 1..65535, `init_count > 5`, or a count at least `2^53-1` before modifying the state. The first five samples are sorted exactly to seed the marker positions; subsequent estimates use the PÂ˛ parabolic update with a linear fallback. This is a streaming approximation, not an exact quantile guarantee. Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
 Direct test: [`extended_api_coverage.c`](../tests/extended_api_coverage.c).
 
@@ -768,7 +759,6 @@ Header: [`include/quantiva/poly_derivative_eval_q.h`](../include/quantiva/poly_d
 quantiva_poly_derivative_eval_q(const int16_t *coeff_q15,size_t count,uint32_t t_q0_16,int32_t*out_q15);
 ```
 
-Verified contract: evaluates the derivative of an ascending-power polynomial with Q1.15 `int16_t` coefficients at Q0.16 `t` in [0,65536], returning the raw result in `int32_t` Q1.15 units. Coefficient count must be 2..16. Horner stages use nearest-even rounding; NULL pointers, invalid count or `t`, and an unrepresentable result fail without modifying output. Direct test: [`poly_derivative_eval_q_test_candidate.c`](../tests/poly_derivative_eval_q_test_candidate.c).
 
 ### `quantiva_poly_eval2_q`
 
@@ -778,7 +768,6 @@ Header: [`include/quantiva/poly_eval2_q.h`](../include/quantiva/poly_eval2_q.h)
 quantiva_poly_eval2_q(int16_t c0_q15,int16_t c1_q15,int16_t c2_q15, uint32_t t_q0_16,int16_t*out_q15);
 ```
 
-Verified contract: evaluates `c0 + c1*t + c2*t^2` with Q1.15 `int16_t` coefficients and Q0.16 `t` in [0,65536]. It forms the exact widened rational polynomial and rounds once to nearest-even Q1.15 output. NULL output or invalid `t` fails; a rounded result outside `int16_t` also fails, preserving output. Direct test: [`poly_eval2_q_test_candidate.c`](../tests/poly_eval2_q_test_candidate.c).
 
 ### `quantiva_poly_eval3_q`
 
@@ -788,7 +777,6 @@ Header: [`include/quantiva/poly_eval3_q.h`](../include/quantiva/poly_eval3_q.h)
 quantiva_poly_eval3_q(int16_t c0,int16_t c1,int16_t c2,int16_t c3,uint32_t t,int16_t*out);
 ```
 
-Verified contract: evaluates the cubic polynomial `c0 + c1*t + c2*t^2 + c3*t^3` with raw Q1.15 coefficients and Q0.16 `t` in [0,65536]. Horner evaluation rounds to nearest-even at each multiply stage and once for the final Q1.15 result; this is a staged fixed-point evaluation, not one exact-polynomial rounding. NULL output, invalid `t`, or final `int16_t` overflow fails without modifying output. Direct test: [`poly_eval3_q_test_candidate.c`](../tests/poly_eval3_q_test_candidate.c).
 
 ### `quantiva_poly_eval4_q`
 
@@ -798,7 +786,6 @@ Header: [`include/quantiva/poly_eval4_q.h`](../include/quantiva/poly_eval4_q.h)
 quantiva_poly_eval4_q(int16_t c0,int16_t c1,int16_t c2,int16_t c3,int16_t c4,uint32_t t,int16_t*out);
 ```
 
-Verified contract: evaluates the quartic polynomial `c0 + c1*t + c2*t^2 + c3*t^3 + c4*t^4` with raw Q1.15 coefficients and Q0.16 `t` in [0,65536]. Horner stages and the final Q1.15 conversion round to nearest-even; intermediate rounding is part of the result semantics. NULL output, invalid `t`, or final `int16_t` overflow fails without modifying output. Direct test: [`poly_eval4_q_test_candidate.c`](../tests/poly_eval4_q_test_candidate.c).
 
 ### `quantiva_poly_horner_q`
 
@@ -808,7 +795,6 @@ Header: [`include/quantiva/poly_horner_q.h`](../include/quantiva/poly_horner_q.h
 quantiva_poly_horner_q(const int16_t *coeff_q15,size_t count,uint32_t t_q0_16,int16_t*out_q15);
 ```
 
-Verified contract: evaluates an ascending-power polynomial of 1..16 raw Q1.15 `int16_t` coefficients at Q0.16 `t` in [0,65536], using Horner's method. Each multiply stage and final conversion rounds to nearest-even; the output must fit `int16_t`. NULL pointers, invalid count or `t`, and result overflow fail without modifying output. Direct test: [`poly_horner_q_test_candidate.c`](../tests/poly_horner_q_test_candidate.c).
 
 ### `quantiva_q64_reciprocal`
 
@@ -1200,7 +1186,6 @@ Header: [`include/quantiva/rational_eval_q.h`](../include/quantiva/rational_eval
 quantiva_rational_eval_q(const int16_t *num,size_t num_count,const int16_t *den,size_t den_count,int32_t x_q15,int16_t *out_q15);
 ```
 
-Verified contract: evaluates ascending-power numerator and denominator polynomials, each with 1..8 Q1.15 coefficients, at Q1.15 x in [-1,1], then returns their ratio in Q1.15. Horner stages and final ratio use nearest-even rounding. A zero evaluated denominator, NULL pointers, invalid counts/x, or an out-of-range result fails without modifying output. Direct test: [`rational_eval_q_test_candidate.c`](../tests/rational_eval_q_test_candidate.c).
 
 ### `quantiva_required_accel_q`
 
@@ -1210,7 +1195,7 @@ Header: [`include/quantiva/required_accel_q.h`](../include/quantiva/required_acc
 quantiva_required_accel_q(int32_t initial_velocity_q16_16_per_s, int32_t target_velocity_q16_16_per_s, int32_t displacement_q16_16, int32_t *acceleration_q16_16_per_s2);
 ```
 
-Solves `a = (vf² - vi²) / (2·dx)` for Q16.16 velocity and signed displacement inputs, returning Q16.16 acceleration rounded to nearest-even. Zero displacement, NULL output or a result outside `int32_t` fails without changing output. Direct tests: [`required_accel_q_api_boundaries.c`](../tests/required_accel_q_api_boundaries.c) and [`required_accel_q_driver.c`](../tests/required_accel_q_driver.c).
+Solves `a = (vfÂ˛ - viÂ˛) / (2Â·dx)` for Q16.16 velocity and signed displacement inputs, returning Q16.16 acceleration rounded to nearest-even. Zero displacement, NULL output or a result outside `int32_t` fails without changing output. Direct tests: [`required_accel_q_api_boundaries.c`](../tests/required_accel_q_api_boundaries.c) and [`required_accel_q_driver.c`](../tests/required_accel_q_driver.c).
 
 ### `quantiva_required_velocity_q`
 
@@ -1220,7 +1205,7 @@ Header: [`include/quantiva/required_velocity_q.h`](../include/quantiva/required_
 quantiva_required_velocity_q(int32_t initial_velocity_q16_16, int32_t acceleration_q16_16_per_s2, int32_t displacement_q16_16, int32_t *speed_q16_16);
 ```
 
-Computes the nonnegative Q16.16 speed magnitude `sqrt(v0² + 2·a·dx)` using signed Q16.16 velocity, acceleration and displacement inputs. A negative radicand, checked intermediate overflow, NULL output or rounded result above `INT32_MAX` fails without changing output. The integer square root is rounded to the nearest integer raw code. Direct tests: [`required_velocity_q_api_boundaries.c`](../tests/required_velocity_q_api_boundaries.c) and [`required_velocity_q_driver.c`](../tests/required_velocity_q_driver.c).
+Computes the nonnegative Q16.16 speed magnitude `sqrt(v0Â˛ + 2Â·aÂ·dx)` using signed Q16.16 velocity, acceleration and displacement inputs. A negative radicand, checked intermediate overflow, NULL output or rounded result above `INT32_MAX` fails without changing output. The integer square root is rounded to the nearest integer raw code. Direct tests: [`required_velocity_q_api_boundaries.c`](../tests/required_velocity_q_api_boundaries.c) and [`required_velocity_q_driver.c`](../tests/required_velocity_q_driver.c).
 
 ### `quantiva_residual_tolerance_q`
 
@@ -1230,7 +1215,6 @@ Header: [`include/quantiva/residual_tolerance_q.h`](../include/quantiva/residual
 quantiva_residual_tolerance_q(int32_t residual_q15,uint32_t tolerance_q15);
 ```
 
-Verified contract: returns whether the absolute signed Q15 residual is less than or equal to the unsigned Q15 tolerance. It widens before taking the magnitude, so `INT32_MIN` is handled without signed overflow. All parameter values are valid; the function has no failure path. Direct test: [`residual_tolerance_q_test_candidate.c`](../tests/residual_tolerance_q_test_candidate.c).
 
 ### `quantiva_resistive_temp_comp_q`
 
@@ -1414,7 +1398,6 @@ Header: [`include/quantiva/secant_step_q.h`](../include/quantiva/secant_step_q.h
 quantiva_secant_step_q(int16_t x0_q15,int16_t f0_q15,int16_t x1_q15,int16_t f1_q15,int32_t*out_x_q15);
 ```
 
-Computes an unbounded secant coordinate from Q15 inputs using nearest-even rounding; the returned coordinate is stored in int32_t because extrapolation can exceed the int16_t input range. Equal residuals, NULL output, or an unrepresentable result fails without modifying output. Direct test: `tests/secant_step_q_test_candidate.c`.
 
 ### `quantiva_sine_lut_interp_q`
 

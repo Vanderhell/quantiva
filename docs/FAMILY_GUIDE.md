@@ -14,5 +14,3 @@ Quantiva provides fixed-point and integer operations in several practical areas.
 The canonical API list and exact declarations are in `API_REFERENCE.md`. Input limits, rounding, failure behavior and output preservation are operation-specific. Where a public header lacks a descriptive contract comment, the reference marks that gap instead of inferring a guarantee.
 
 ## Selection guidance
-
-Include only the needed public headers and link `Quantiva::Quantiva`. For direct source integration, inspect the selected implementation's includes and calls to other Quantiva functions before compiling a minimal source set. Current compiler, sanitizer, C++ interoperability and hardware status are summarized in `TESTING.md` and `PERFORMANCE.md`.

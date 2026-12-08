@@ -45,10 +45,6 @@ For direct source integration, include the selected `<quantiva/...>` headers and
 
 ## Validation status
 
-The current tree exposes 150 public callable functions across 148 headers. GCC 16.1 strict C99 Debug and Release each pass 416/416 CTest checks on this revision. The added direct coverage test also passes in MSVC 19.42 and ClangCL 19.1.5 Debug and Release; their complete suites have not been rerun on this revision. ASan/UBSan and current ESP32-S3 validation are **NOT VERIFIED**; per-function cycles and isolated flash, static RAM, and stack measurements are **NOT MEASURED**. Remote CI for this revision has not been verified. This is not a release-readiness claim.
-
-See the [API reference](docs/API_REFERENCE.md), [functional guide](docs/FAMILY_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [testing report](docs/TESTING.md), [audit](docs/AUDIT.md), and [performance report](docs/PERFORMANCE.md).
-
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
