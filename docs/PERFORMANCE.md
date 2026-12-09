@@ -10,6 +10,8 @@ No library-only timing or footprint guarantee is inferred from this validation f
 
 Measured on the ESP32-S3 revision v0.2 at 240 MHz using ESP-IDF 5.5.1 and Xtensa GCC 14.2.0 (`-O3`). The recorded profile runs applied `-finstrument-functions` to library translation units. The hardware project now exposes this as an opt-in mode (`-D HW_PROFILE_MODE=ON`); normal hardware test builds do not compile profiler hooks or skip profile-only cases. Values are observed cycles per call (mean, minimum and maximum) for calls reached by the profile test set. The instrumentation excludes each function's own entry/exit hook work from its local interval, but nested library calls are included and their profiler hook work can affect the caller interval. Maximum values are observations, not worst-case execution-time bounds. A call count of zero means the profile test set did not reach that API.
 
+The table merges the original broad profile with a targeted follow-up for the three previously unreached APIs. The follow-up invoked each missing API 64 times with deterministic representative inputs and skipped the correctness suite to keep profiling bounded. All 150 public APIs now have a traced call; full correctness tests remain in the regular hardware suite.
+
 The uninstrumented validation link map attributes **58033 bytes of linked flash sections** and **0 bytes of linked static RAM sections** to `144` production source objects. These are source-object contributions from the test-linked build, not a universal full-library package size. Runtime, test harness and profiler sections are excluded. Stack usage was not measured.
 
 | Public API | Calls | Mean cycles | Minimum | Maximum |
