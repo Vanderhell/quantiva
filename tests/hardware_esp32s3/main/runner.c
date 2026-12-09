@@ -3,6 +3,11 @@ void hw_trace_dump(void);
 #endif
 #include <stdio.h>
 #include <stddef.h>
+#ifdef HW_PROFILE_MODE
+#include "quantiva/cpx_correlate2_q.h"
+#include "quantiva/cpx_dot_q.h"
+#include "quantiva/cpx_power_q.h"
+#endif
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -369,15 +374,40 @@ static const hw_test_case tests[] = {
 };
 void app_main(void) {
   unsigned passed=0u;
+  unsigned skipped=0u;
   const unsigned total=(unsigned)(sizeof(tests)/sizeof(tests[0]));
   printf("HW_RUNNING|total=%u\n",total);
   for(unsigned i=0u;i<total;++i){
+#ifdef HW_PROFILE_MODE
+    ++skipped;
+    continue;
+#endif
     const int rc=tests[i].run();
     if(rc==0){++passed;printf("HW_TEST_PASS|index=%u|test=%s\n",i+1u,tests[i].name);}
     else printf("HW_FAIL|index=%u|test=%s|rc=%d\n",i+1u,tests[i].name,rc);
   }
+#ifdef HW_PROFILE_MODE
+  {
+    const quantiva_cpx_q a={INT32_C(8192),INT32_C(16384)};
+    const quantiva_cpx_q b={INT32_C(-4096),INT32_C(12288)};
+    const quantiva_cpx_q pair_a[2]={{INT32_C(8192),INT32_C(16384)},{INT32_C(-5000),INT32_C(3000)}};
+    const quantiva_cpx_q pair_b[2]={{INT32_C(-4096),INT32_C(12288)},{INT32_C(7000),INT32_C(-2000)}};
+    quantiva_cpx_q result={0,0};
+    volatile uint32_t sink=0u;
+    for(unsigned i=0u;i<64u;++i){
+      (void)quantiva_cpx_dot_q(&a,&b,15u,&result); sink^=(uint32_t)result.real^(uint32_t)result.imag;
+      (void)quantiva_cpx_correlate2_q(pair_a,pair_b,15u,&result); sink^=(uint32_t)result.real^(uint32_t)result.imag;
+      (void)quantiva_cpx_power_q(&a,3u,15u,&result); sink^=(uint32_t)result.real^(uint32_t)result.imag;
+    }
+    (void)sink;
+  }
+#endif
+#ifdef HW_PROFILE_MODE
+  printf("QUANTIVA_PROFILE_CALLS_DONE|skipped_correctness=%u/%u\n",skipped,total);
+#else
   if(passed==total) printf("QUANTIVA_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
   else printf("QUANTIVA_HW_FAIL|passed=%u/%u\n",passed,total);
+#endif
 #ifdef HW_PROFILE_MODE
   hw_trace_dump();
 #endif
