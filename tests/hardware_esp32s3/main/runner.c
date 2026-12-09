@@ -1,4 +1,6 @@
-﻿void hw_trace_dump(void);
+#ifdef HW_PROFILE_MODE
+void hw_trace_dump(void);
+#endif
 #include <stdio.h>
 #include <stddef.h>
 typedef int (*hw_test_fn)(void);
@@ -376,5 +378,7 @@ void app_main(void) {
   }
   if(passed==total) printf("QUANTIVA_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
   else printf("QUANTIVA_HW_FAIL|passed=%u/%u\n",passed,total);
+#ifdef HW_PROFILE_MODE
   hw_trace_dump();
+#endif
 }
